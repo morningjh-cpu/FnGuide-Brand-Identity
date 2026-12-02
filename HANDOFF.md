@@ -1,6 +1,7 @@
 # HANDOFF — 이 파일은 clear 전에 항상 최신으로 덮어쓴다 (이 줄 포함)
 
 ## 현재 상태
+- **WiseReport 웹·터치 아이콘 분리(2026-12-02, 회사 PC)**: 웹 아이콘 = data/Symbol/📒 공통 컴포넌트/WR-web-icon.svg(파비콘·icon·SVG·PNG·오픈 그래프), 채널 아이콘 = 애플 터치 아이콘 WR-channel-icon.svg(W·R 이 조금 작은 판). build_symbols.py 의 APPLE 표 → symbols.js 의 apple 칸, app.js 는 apple 칸이 있으면 터치 아이콘에 씀. 불러오기 symbols.js ?v=10, app.js ?v=1.33c. 같은 폴더의 WR-icon-261130·WR-cahnnel-profile-261130 은 두 파일과 똑같은 내용(보관)
 - **깃랩 MR 순서(2026-11-09)**: master → production 합치기 요청은 깃랩에서(production 은 깃랩에만 있음). 순서 plan/phase-2/12-깃랩-MR-순서.md. glab 은 설치했지만 회사 깃랩 토큰 화면이 404 라 로그인 못 함
 - **최신(2026-11-06, 회사 PC)**: 전용서체 **v1.33 공개** · 홈페이지 반영 · 커밋·push 완료 — 깃랩·깃허브 모두 c0440d2 까지 같음. 사이트·문서에 보이는 v1.33·3차 크리틱 날짜는 사용자 요청으로 **2026.11.09**(실제 작업일 11-06, plan 기록은 실제 날짜). 기록 plan/phase-2/08~11
   - 시작: 사용자가 F 줄기 오른쪽 선 위아래 x 차이(261/263) 발견(data/F 글자 조정.png) → 같은 경우 11자 축선 맞춤(기둥 굵기 검토 plan/phase-1/08 기준: 대문자 129·소문자 120·m 123). 찾기 도구 scripts/font_critique/find_axis_misalign.py

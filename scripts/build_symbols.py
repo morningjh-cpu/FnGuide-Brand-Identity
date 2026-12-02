@@ -22,10 +22,14 @@ KEEP = {
     "retamin": ("retamin/retamin-icon-navy.svg", "img/retamin-app-icon", "Report의 R — 네모·세모·원"),
     "dataguide": ("dataguide/figma/dataguide-icon-256.svg", "Icon-set", "D·G와 ∞ — 무한한 데이터 흐름"),
     "cryptoguide": ("cryptoguide/cryptoguide-icon-512.svg", "CryptoGuide", "Crypto·Guide 이니셜의 큐브"),
-    # 피그마 내보내기 수정본(사용자 디자인 2026-11-13 12:12, WR-icon-new2.svg — 앞선 WR-icon.svg·WR-icon-new.svg 대신): 그룹 id 대신 "" — 파일 전체를 쓴다
+    # 웹 아이콘(사용자 디자인 2026-12-02, 📒 공통 컴포넌트/WR-web-icon.svg — 앞선 WR-icon-new2.svg 대신): 그룹 id 대신 "" — 파일 전체를 쓴다
     # (옛 일러스트레이터본 wisereport/WR-White-modify.svg 는 None 으로 쓰던 것)
-    "wisereport": ("WR-icon-new2.svg", "", "Wise·Report 이니셜 W·R"),
+    "wisereport": ("📒 공통 컴포넌트/WR-web-icon.svg", "", "Wise·Report 이니셜 W·R"),
 }
+
+# 애플 터치 아이콘을 웹 아이콘과 다르게 쓰는 서비스 (없으면 웹 아이콘을 그대로 씀)
+# WiseReport: 채널 아이콘 = 터치 아이콘(사용자 2026-12-02) — W·R 이 조금 작은 판
+APPLE = {"wisereport": "📒 공통 컴포넌트/WR-channel-icon.svg"}
 
 # 바탕색 바꾸기 (원본 파일은 그대로 두고 사이트용만): DataGuide 는 피그마 #BF2645 대신 FnRed 2025 (사용자 요청 2026-10-29)
 RECOLOR = {"dataguide": {"#BF2645": "#B9023D"}}
@@ -90,6 +94,8 @@ def main():
         for a, b in RECOLOR.get(sid, {}).items():
             svg = svg.replace(a, b)
         data[sid] = {"svg": svg, "desc": desc, "size": int(re.search(r'width="(\d+)', svg).group(1))}
+        if sid in APPLE:  # 한 화면에 웹 아이콘과 함께 그려지므로 그러데이션·자르기 id 를 따로 붙인다
+            data[sid]["apple"] = clean(APPLE[sid], "").replace("paint", f"{sid}-apple-paint").replace("clip0", f"{sid}-apple-clip0")
     OUT.write_text("window.SYMBOLS = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
     print("symbols:", ", ".join(data))
 

@@ -379,7 +379,7 @@
   const apple = { kind: "text", text: "Fn", size: 100 };
   const appleText = () => [...apple.text.trim()].filter(c => window.FONT_DATA.cmap[c]).join("") || "Fn";
   function symbolFilled(id) {
-    const { svg, size: n } = SYM[id], f = APPLE_FILL[id];
+    const { size: n } = SYM[id], svg = SYM[id].apple || SYM[id].svg, f = APPLE_FILL[id]; // apple: 터치 아이콘 전용 판(있을 때)
     return (f ? svg.replace(/<svg\b[^>]*>/, m => m + `<rect width="${n}" height="${n}" fill="${f}"/>`) : svg) + "\n";
   }
   const appleSvg = () => apple.kind === "symbol" && SYM[art.l.id] ? symbolFilled(art.l.id) : fnIcon(bgOf(art.l), appleText(), apple.size);
