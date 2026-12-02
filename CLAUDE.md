@@ -12,3 +12,5 @@ HANDOFF.md 에 현재 상태와 다음 할 일을 적어 두고, clear 하기 �
 
 Apply skills Ver/: 정식 사이트(index.html)의 모양(style.css)·동작(app.js). 서체·로고는 out/brand-site/ 를 불러온다. 기록 plan/phase-2/.
 .taste-skill/: taste-skill 검사 도구가 만든 화면 캡처·방향 기록(다시 만들 수 있음).
+
+docs/: AI 협업 문서(코덱스·안티그라비티와 주고받는 브리핑·의견·크리틱). 규칙은 맨 위 AGENTS.md. 다른 AI가 쓴 파일은 사용자 승인 없이 고치지 않는다.
