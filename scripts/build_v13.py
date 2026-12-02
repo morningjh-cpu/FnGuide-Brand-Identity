@@ -11,6 +11,7 @@ v1.200 서체(out/font-update/v1.200/fonts)의 글자·여백·커닝을 그대�
         포함 금지(fsType 2) · 사용 조건 문구 · woff2
         (대각선 18쌍은 처음 Inter 비율로 냈다가 너무 촘촘하다는 검토 의견으로 Avenir 로 바꿈. 별도 버전을 두지 않고 v1.32 에 포함 — plan/phase-2/07)
       py scripts/build_v13.py --v133 : v1.32 + 세로 줄기 축선 맞춤(AXIS_FIX, 찾기는 font_critique/find_axis_misalign.py)
+      py scripts/build_v13.py --v134 : v1.33 + 4차 크리틱 반영(font_critique/v134_edits.py, plan/phase-2/13)
 """
 import os, sys, re
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "font_critique"))
@@ -30,10 +31,11 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 SRC = os.path.join(ROOT, "out/font-update/v1.200/fonts/FnGuideLogotype-Regular.otf")
 FEA = os.path.join(ROOT, "out/font-update/work/kerning.fea")
 CONTROL = "--control" in sys.argv
-V133 = "--v133" in sys.argv
+V134 = "--v134" in sys.argv
+V133 = "--v133" in sys.argv or V134
 V132 = "--v132" in sys.argv or V133
 V131 = "--v131" in sys.argv or V132
-VERSION = "1.200" if CONTROL else ("1.33" if V133 else "1.32" if V132 else ("1.31" if V131 else "1.3"))
+VERSION = "1.200" if CONTROL else ("1.34" if V134 else "1.33" if V133 else "1.32" if V132 else ("1.31" if V131 else "1.3"))
 OUTDIR = os.path.join(ROOT, "out/font-update", "control" if CONTROL else "v" + VERSION, "fonts")
 FAMILY, STYLE, PS = "FnGuide Logotype", "Regular", "FnGuideLogotype-Regular"
 
@@ -233,6 +235,11 @@ if V133:   # 3차 크리틱 전체 반영(font_critique/v133_edits.py) — 최�
         CS[g] = cs; EDITED.add(g)
     print("v1.33 윤곽 고침:", len(EDITED), "글자")
 
+if V134:   # 4차 크리틱 반영 — v1.33 윤곽을 다 만든 뒤 고친다
+    import v134_edits as ED4
+    E4 = ED4.apply(CS, glyphs, changed, cmap)
+    print("v1.34 윤곽 고침:", len(E4), "글자", sorted(E4))
+
 # ---- 글자 쌍 간격·합자·선택 기능 ----
 fea = open(FEA, encoding="utf-8").read()
 if not CONTROL:
@@ -278,6 +285,13 @@ if not CONTROL:
             if m: extra.append(f"    pos {m.group(1)} {'ellipsis' if m.group(2) == 'period' else 'perthousand'} {m.group(3)};")
             m = re.match(r"\s*pos percent (\S+) (-?\d+);", line)
             if m: extra.append(f"    pos perthousand {m.group(1)} {m.group(2)};")
+        i = fea.rindex("} kern;")
+    if V134:   # 4차 크리틱: 개별 쌍(있으면 고치고 없으면 더함)
+        extra.append("    # v1.34: 4차 크리틱")
+        for (a, b), kv in ED4.KERN.items():
+            fea, n = re.subn(r"(\n\s*pos " + a + " " + b + r") -?\d+;", r"\g<1> " + str(kv) + ";", fea)
+            if n == 0: extra.append(f"    pos {a} {b} {kv};")
+            else: assert n == 1, (a, b)
         i = fea.rindex("} kern;")
     fea = fea[:i] + "\n    # v1.3: 이어 쓰기 글자 f_t f_j\n" + "\n".join(extra) + "\n" + fea[i:]
     fea = fea.replace("    sub f i by f_i;", "    sub f i by f_i;\n    sub f t by f_t;\n    sub f j by f_j;")

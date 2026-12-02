@@ -1,0 +1,100 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FnGuide Logotype 4차 크리틱</title><style>
+  @font-face { font-family: "FnGuide Logotype"; src: url("../font-update/v1.33/fonts/FnGuideLogotype-Regular.woff") format("woff"); }
+  :root {
+    --bg: #ffffff; --soft: #f5f6f7; --line: #e3e5e8; --ink: #17181a; --ink-2: #4a4f55; --ink-3: #80868d;
+    --red: #B9023D; --must: #B9023D; --rec: #c77700; --keep: #2f7d4f;
+    --text: "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); line-height: 1.7; font-size: 15.5px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 24px 96px; }
+  header .kicker { color: var(--red); font-weight: 700; letter-spacing: .04em; font-size: 13px; }
+  header h1 { font-family: "FnGuide Logotype", var(--text); font-weight: 400; font-size: 46px; line-height: 1.15; margin: 8px 0 6px; }
+  header h1 small { display: block; font-family: var(--text); font-size: 22px; font-weight: 700; margin-top: 8px; }
+  header .meta { color: var(--ink-3); font-size: 13.5px; }
+  h2 { font-size: 22px; margin: 64px 0 16px; padding-top: 20px; border-top: 2px solid var(--ink); }
+  h3 { font-size: 17px; margin: 28px 0 8px; }
+  p { margin: 8px 0; }
+  .note { background: var(--soft); border-radius: 10px; padding: 14px 18px; color: var(--ink-2); font-size: 14px; }
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  .stat { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .stat b { font-size: 30px; display: block; line-height: 1.2; }
+  .stat.must b { color: var(--must); } .stat.rec b { color: var(--rec); } .stat.keep b { color: var(--keep); }
+  .stat span { color: var(--ink-2); font-size: 14px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; color: #fff; vertical-align: 2px; white-space: nowrap; }
+  .badge.must { background: var(--must); } .badge.rec { background: var(--rec); } .badge.keep { background: var(--keep); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-weight: 700; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hl { color: var(--red); font-weight: 700; }
+  .experts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .expert { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .expert h4 { margin: 0 0 6px; font-size: 15px; }
+  .expert p { font-size: 14px; color: var(--ink-2); }
+  .issue { border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin: 18px 0; }
+  .issue h3 { margin-top: 0; }
+  .voice { margin: 10px 0; padding-left: 14px; border-left: 3px solid var(--line); font-size: 14.5px; }
+  .voice b { color: var(--ink); }
+  .agree { margin-top: 12px; padding: 10px 14px; background: var(--soft); border-radius: 8px; font-size: 14.5px; }
+  figure { margin: 14px 0; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  figcaption { color: var(--ink-3); font-size: 13px; margin-top: 4px; }
+  ol.final li { margin: 6px 0; }
+  .toc { columns: 2; font-size: 14px; padding-left: 18px; }
+  a { color: var(--red); }
+  @media (max-width: 760px) {
+    .summary, .experts { grid-template-columns: 1fr; }
+    header h1 { font-size: 34px; }
+    .toc { columns: 1; }
+    table { display: block; overflow-x: auto; }
+    .wrap { padding: 36px 16px 72px; }
+  }
+  .vs { display: inline-block; font-variant-numeric: tabular-nums; }
+  .user { border-left-color: var(--red); background: #fbf2f5; padding: 8px 14px; border-radius: 0 8px 8px 0; }
+
+.badge.rec{background:#FFF4E0;color:#9A5B00}.badge.keep{background:#E8F3EC;color:#1E6B3A}
+.badge.hold{background:#EEF0F4;color:#4A5468}.badge.drop{background:#F3F3F3;color:#888;text-decoration:line-through}
+td:first-child{white-space:nowrap}td{vertical-align:top;font-size:13.5px}td code{font-size:12.5px}
+figure img{max-width:100%;border:1px solid #eee}
+.fig2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.fig2{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header>
+  <div class="kicker">DESIGN CRITIQUE · 4차 · 2026-12-03</div>
+  <h1>FnGuide Logotype v1.33<small>전용서체 4차 디자인 크리틱 — 세 AI 따로 크리틱 + 종합</small></h1>
+  <div class="meta">전문가: 타이포그라퍼 · 그래픽 디자이너 · 폰트 디자이너 · 브랜드 전문가 · 참여: 클로드(C, 진행·종합) · 코덱스(X) · 안티그라비티(A) · 이전 보고서: <a href="FnGuide-Logotype-v1.200-critique.html">1차</a> · <a href="FnGuide-Logotype-v1.31-critique.html">2차</a> · <a href="FnGuide-Logotype-v1.33-critique.html">3차</a></div>
+</header>
+<p class="note" style="margin-top:24px">세 AI가 같은 방법(<code>docs/critique4/03-합의된-방법.md</code>)과 같은 표본으로 서로의 결과를 보지 않고 따로 크리틱했습니다. 클로드가 세 결과를 묶은 뒤, 엇갈리거나 혼자 낸 지적을 <b>같은 방법으로 다시 재고 화면에서 다시 그려</b> 등급을 정했습니다. 등급은 동의 수가 아니라 다시 해 봐도 나타나는지와 쓰임 영향으로 정했습니다. 전문가 4명은 AI가 관점을 나눠 맡은 것이며 실제 디자이너 검수를 대신하지 않습니다. 서체·사이트는 고치지 않았습니다. 원문: <code>docs/critique4/20·21·22</code>, 종합 <code>30-종합.md</code>.</p>
+
+<h2>1. 한눈에 보기</h2>
+<div class="summary">
+  <div class="stat must"><b>4건</b><span>수정 필요 — 모두 합자·겹친 윤곽. 한 번의 정리 작업으로 끝나고 로고 영향이 거의 없음</span></div>
+  <div class="stat rec"><b>17건</b><span>개선 권장 — 로고 쌍 간격, 숫자·기호, & 곡선, 사용 안내</span></div>
+  <div class="stat keep"><b>5건</b><span>확인 보류 · 다시 확인해 보니 나타나지 않은 지적 5건은 종합에서 뺌</span></div>
+</div>
+<h3>먼저 다듬으면 효과가 큰 것</h3>
+<ul><li><b>S-01~S-04 합자·겹친 윤곽 정리 (수정 필요 4건)</b><ul><li>내용: 겹친 조각 합치기, ff 이음 돌기, fi 안의 남은 조각, 합자 속 l 꼬리·높이</li><li>한 번의 작업으로 끝난다. 로고는 거의 다시 만들 필요가 없다.</li></ul></li><li><b>S-05 Index 녹색 바탕 흰 글자</b><ul><li>대비 2.49:1 이다. 웹 접근성 큰 글씨 기준 3:1 에 못 미친다.</li><li>서체가 아니라 사용 규칙으로 푼다.</li></ul></li><li><b>S-06 F–G (PFGuide) · S-07 E–S (FnARES)</b><ul><li>비교 서체보다 확실히 좁다. 두 AI가 따로 찾았다.</li></ul></li><li><b>S-09 고정폭 숫자 1 의 성김</b><ul><li>금융 표 <code>1,110,111</code> 에서 숫자 사이가 끊겨 보인다. 두 AI가 따로 찾았다.</li></ul></li><li><b>S-11 &amp; 의 직선 조각</b><ul><li>곡선이 하나도 없다(직선 234개). 큰 제목에서 각진다. C·A 개선 권장, X 유지.</li></ul></li></ul>
+
+<h2>2. 종합 목록</h2>
+<p>동의: ● 직접 지적 · ◐ 같은 자리를 다른 말로 · ○ 그 조건을 보았지만 문제를 못 찾음 · – 살펴보지 않음. 재현: ✔ 다시 해 봐도 나타남 · △ 약하게 · ✘ 나타나지 않음</p>
+<table><tr><th>번호</th><th>종합 등급</th><th>대상 · 현상</th><th>쓰는 조건</th><th>원래 번호(첫 등급)</th><th>동의 C/X/A</th><th>재현</th><th>근거 강도·다시 확인한 것</th><th>로고 영향</th></tr><tr><td>S-01</td><td><span class="badge must">수정 필요</span></td><td>겹친 윤곽 13자(E H L N T * fi fl fb fh fk ffi ffl)의 이음 자리에 가는 선 자국</td><td>크롬 24~64px</td><td>C-01(수정), X-01(수정), X-02(수정)</td><td>●/●/◐(A-01 원인으로 언급)</td><td>✔ 64px &quot;LATTE·ETF·TAVERN&quot; 에서 E·L·N 자국 보임</td><td>강함 — 겹침 검사 + 화면</td><td>미확인(서체로 조판한 로고 SVG 도 겹친 윤곽이면 같음)</td></tr><tr><td>S-02</td><td><span class="badge must">수정 필요</span></td><td>ff·ffi·ffl 의 둘째 f 머리 앞 작은 돌기</td><td>28~64px 문장</td><td>C-02(수정), X-01 일부</td><td>●/◐/–</td><td>✔ 64px &quot;stuff·coffee·offer&quot;</td><td>강함 — 좌표 x622 vs 616</td><td>없음</td></tr><tr><td>S-03</td><td><span class="badge must">수정 필요</span></td><td>f_i·f_f_i 안에 남은 5×56 작은 윤곽 조각</td><td>liga 켬</td><td>A-01(수정)</td><td>–/–/●</td><td>✔ 윤곽 좌표 (372,435)–(377,491) 확인</td><td>강함 — 좌표</td><td>없음</td></tr><tr><td>S-04</td><td><span class="badge must">수정 필요</span></td><td>합자 fl·ffl 속 l 에 꼬리가 없음, fb·fh·fk 윗높이 680·fl 702 (단독 697)</td><td>liga 켬</td><td>A-02(수정)</td><td>–/–/●</td><td>✔ 좌표 확인, 64px 에서 l 과 fl 모양 차이 보임</td><td>강함 — 좌표 + 화면</td><td>없음</td></tr><tr><td>S-05</td><td><span class="badge rec">개선 권장</span></td><td>Index 녹색(#45B792) 바탕 흰 글자 대비 2.49:1</td><td>헤더 20px 흰색 판</td><td>X-04(개선), A-14(개선)</td><td>○/●/●</td><td>✔ 계산</td><td>강함 — 대비 계산. 서체가 아니라 <b>사용 규칙</b>(작은 크기는 흰 바탕 컬러 판)</td><td>FnIndex·WiseIndex 등 Index 계열</td></tr><tr><td>S-06</td><td><span class="badge rec">개선 권장</span></td><td>F–G 가 좁아 PFGuide 에서 P 만 떨어져 보임</td><td>로고</td><td>X-16(개선), A-17(개선)</td><td>–/●/●</td><td>✔ 다시 잼 0.89 (비교 서체 1.29~1.60)</td><td>강함</td><td>PFGuide</td></tr><tr><td>S-07</td><td><span class="badge rec">개선 권장</span></td><td>E–S 가 좁아 FnARES 아래쪽이 뭉침</td><td>로고·대문자</td><td>X-09(개선), A-04 일부</td><td>–/●/◐</td><td>✔ 다시 잼 0.91 (비교 서체 1.27~1.52)</td><td>강함</td><td>FnARES</td></tr><tr><td>S-08</td><td><span class="badge rec">개선 권장</span></td><td>FnGuide.com 의 마침표가 e 쪽에 붙고 c 에서 떨어짐</td><td>로고</td><td>X-10(개선), A-09 일부</td><td>–/●/◐</td><td>△ 좌우 최소 69 vs 116</td><td>중간</td><td>FnGuide.com</td></tr><tr><td>S-09</td><td><span class="badge rec">개선 권장</span></td><td>고정폭 숫자 1 좌우 여백 90/90 — <code>1,110,111</code> 이 성김 (4 는 17/14 로 빽빽)</td><td>금융 표 24px</td><td>X-05(개선), A-11(개선)</td><td>○(C-07 정렬만 봄)/●/●</td><td>✔ 두 AI 측정 같음</td><td>강함</td><td>없음</td></tr><tr><td>S-10</td><td><span class="badge rec">개선 권장</span></td><td>‰ 폭 1300(M·W 보다 넓음), 아래 두 원 사이 31</td><td>보고서 24~32px</td><td>X-12(개선), A-13(개선)</td><td>–/●/●</td><td>✔ 폭 확인, 64px 에서 무거움 보임</td><td>강함</td><td>없음</td></tr><tr><td>S-11</td><td><span class="badge rec">개선 권장</span></td><td>&amp; 몸통이 직선 234개·곡선 0개(X 29·z 39 직선도 같은 결)</td><td>큰 제목·포스터</td><td>C④(개선), X-26(유지), A④·②(개선)</td><td>●/○/●</td><td>✔ 윤곽 집계</td><td>중간 — 240px 에서는 매끈, 더 크게 쓸 때 문제</td><td>없음</td></tr><tr><td>S-12</td><td><span class="badge rec">개선 권장(낮음)</span></td><td>W 앞 간격 — QuantiWise(iW)·CompanyWise(yW) 가 살짝 벌어짐</td><td>로고</td><td>C-03(개선 iW), X-06(개선 yW), A-09 일부(yW)</td><td>●/●/◐</td><td>△ 다시 잼: iW 1.06(비교 0.91~0.99), yW 1.31(비교 1.13~1.37 안), iV 1.24(비교 0.97~1.13)</td><td>약함 — 세 AI가 다 짚었지만 어느 쌍인지 갈렸고 다시 잰 값은 작다</td><td>QuantiWise·CompanyWise</td></tr><tr><td>S-13</td><td><span class="badge rec">개선 권장(낮음)</span></td><td>PI 아래쪽이 비어 FnAPI·KOSPI 에서 I 가 떨어져 보임</td><td>로고·대문자</td><td>X-03(개선), A-17(개선)</td><td>○(C-10 표본 2 무난)/●/●</td><td>△ 평균 1.03(비교 1.09~1.18, 숫자로는 정상), 64px 에서 아래 빈 곳은 보임</td><td>중간 — 숫자보다 눈으로 보이는 문제</td><td>FnAPI</td></tr><tr><td>S-14</td><td><span class="badge rec">개선 권장</span></td><td>® 가 ™ 보다 훨씬 크고(높이 560 vs 317) 아래로 내려옴</td><td>상표 표기</td><td>A-05(수정)</td><td>–/–/●</td><td>✔ 좌표 확인</td><td>강함. 다만 큰 ® 는 흔한 선택이라 수정 필요까지는 아님</td><td>없음</td></tr><tr><td>S-15</td><td><span class="badge rec">개선 권장</span></td><td>… 점 사이가 점 폭의 0.52배로 좁음</td><td>문장·화면</td><td>A-08(수정)</td><td>–/–/●</td><td>△ 비교 서체 0.77~1.88. 24px 에서 뭉쳐 보이지는 않음</td><td>중간</td><td>없음</td></tr><tr><td>S-16</td><td><span class="badge rec">개선 권장</span></td><td>f 뒤 a·e 가 벌어짐(coffee·after), f_f·f_k 오른쪽 여백 음수</td><td>문장</td><td>A-10(개선)</td><td>–/–/●</td><td>△ 64px 에서 약하게 보임</td><td>중간</td><td>없음</td></tr><tr><td>S-17</td><td><span class="badge rec">개선 권장</span></td><td>▲▼ 가 숫자보다 낮고(중심 299 vs 322~327) 폭 640 이 고정폭 숫자 600 과 다름</td><td>금융 표</td><td>A-12(개선), X-22(보류)</td><td>–/◐/●</td><td>다시 안 잼</td><td>중간</td><td>없음</td></tr><tr><td>S-18</td><td><span class="badge rec">개선 권장</span></td><td>* 별표가 작고 세 막대가 겹침</td><td>문장 각주</td><td>X-13(개선), C-01 에 겹침으로 포함</td><td>◐/●/–</td><td>다시 안 잼(겹침은 ✔)</td><td>중간</td><td>없음</td></tr><tr><td>S-19</td><td><span class="badge rec">개선 권장</span></td><td>°C 에서 ° 와 C 사이가 벌어짐</td><td>보고서</td><td>X-11(개선)</td><td>–/●/–</td><td>다시 안 잼</td><td>단독</td><td>없음</td></tr><tr><td>S-20</td><td><span class="badge rec">개선 권장</span></td><td>₩ 뒤 숫자 간격</td><td>보고서</td><td>X-15(개선)</td><td>–/●/–</td><td>다시 안 잼</td><td>단독</td><td>없음</td></tr><tr><td>S-21</td><td><span class="badge rec">개선 권장</span></td><td>16px 이하·반전에서 가는 가로획(e·o·c 55~60, E·L 63)이 1px 안팎</td><td>작은 크기·반전</td><td>X-14(개선), A-14·A-15(개선)</td><td>○(C-06 13~16px 유지)/●/●</td><td>△ 끊기지는 않지만 옅음</td><td>중간 — 윤곽을 바꾸기보다 <b>사용 안내에 최소 크기</b>를 적는 쪽</td><td>헤더 크기 로고</td></tr><tr><td>S-22</td><td><span class="badge hold">확인 보류</span></td><td>소문자 a·d·y 뒤 G 가 좁음</td><td>로고 Guide</td><td>X-07(개선)</td><td>○/●/○(A-18 G–u 유지)</td><td>△ aG 0.90·dG 0.64 (비교 1.00~1.06·0.71~0.80)</td><td>원본 로고 리듬과 이어져 있어 손대면 로고 8종이 바뀜</td><td>Guide 계열 8종</td></tr><tr><td>S-23</td><td><span class="badge hold">확인 보류</span></td><td>q–u·ft–y·r–u 최소 간격 6~18</td><td>16~56px</td><td>A-06(수정)</td><td>○/–/●</td><td>✘ 24·64px 에서 붙어 보이지 않음</td><td>수치만 있음</td><td>FnSpectrum</td></tr><tr><td>S-24</td><td><span class="badge hold">확인 보류</span></td><td>숫자 1 기둥 139 가 H 129 보다 굵음, 숫자 높이 644</td><td>연도·지수</td><td>A-16(개선)</td><td>–/–/●</td><td>다시 안 잼</td><td>단독</td><td>없음</td></tr><tr><td>S-25</td><td><span class="badge hold">확인 보류</span></td><td>I 와 l 구분</td><td>헤더 20px</td><td>X-21(보류), A-07 일부</td><td>–/●/◐</td><td>—</td><td>읽는 사람 시험이 필요</td><td>FnIndex·WiseIndex</td></tr><tr><td>S-26</td><td><span class="badge hold">확인 보류</span></td><td>앞으로 생길 서비스 이름</td><td>Fn+영단어·약어</td><td>C-10(보류)</td><td>●/–/◐(A-17)</td><td>—</td><td>후보 이름이 없음</td><td>—</td></tr></table>
+
+<h2>3. 다시 확인해 보니 나타나지 않은 것</h2>
+<table><tr><th>원래 번호(첫 등급)</th><th>지적</th><th>다시 확인한 결과</th><th>종합</th></tr><tr><td>A-03(수정)</td><td>N 의 두 세로 기둥 80 이 가늘어 대문자 제목이 끊김</td><td>기둥 80 은 맞다. 그러나 굵기 대비가 큰 서체에서 N 은 <b>세로가 가늘고 사선이 굵은 것이 전통적인 짜임</b>이다. 64px &quot;TAVERN·FINANCIAL&quot; 에서 사선이 무게를 채워 끊겨 보이지 않았다. C·X 도 N 을 보았지만 굵기는 짚지 않았다(○)</td><td><span class="badge keep">유지</span></td></tr><tr><td>A-04(수정)</td><td>T–E·T–F·E–R 등 대문자 쌍 최소 거리 29~37 로 뭉침</td><td>최소 거리는 깃발·가로줄 끝끼리 잰 값이다. 64px &quot;LATTE·ETF·PLATFORM·REPORT&quot; 에서 뭉쳐 보이지 않았다. X-19(TT 유지)·C-09(HH·NN 고름)와 같은 판단</td><td><span class="badge keep">유지 (단 E–S 는 S-07)</span></td></tr><tr><td>A-07(수정)</td><td>FnIndex 의 n–I 가 벌어져 둘로 끊김</td><td>다시 잼 nI 0.97 — 비교 서체(0.97~1.01)와 같다</td><td><span class="badge keep">유지</span></td></tr><tr><td>C-04(개선)</td><td>C 와 I 가 거의 닿음(최소 8)</td><td>다시 잼 최소 60 — HH(57)와 같다. 처음 잰 값이 틀렸다</td><td><span class="badge drop">철회</span></td></tr><tr><td>X-08(개선)</td><td>Ty 가 벌어짐</td><td>다시 잼 1.28 — 비교 서체 1.22~1.54 안</td><td><span class="badge keep">유지</span></td></tr></table>
+
+<h2>4. 3차 범위 밖 5묶음 — 필수 판정</h2>
+<table><tr><th>묶음</th><th>C</th><th>X</th><th>A</th><th>종합</th><th>이유</th></tr><tr><td>① G 아래 모서리</td><td><span class="badge keep">유지</span></td><td>유지</td><td>유지</td><td><span class="badge keep">유지</span></td><td>셋 다 같음. 원본 로고에도 있는 모양</td></tr><tr><td>② 사선 끝 깎인 모서리</td><td><span class="badge keep">유지</span></td><td>유지</td><td>일부 개선(X·z 직선 조각)</td><td><span class="badge keep">유지 (X·z 직선 조각은 S-11 에 함께)</span></td><td>끝 깎임 2~5 단위는 세 AI 모두 실제 크기에서 안 보임</td></tr><tr><td>③ 5 의 짧은 사선</td><td><span class="badge keep">유지</span></td><td>유지</td><td>유지</td><td><span class="badge keep">유지</span></td><td>셋 다 같음</td></tr><tr><td>④ &amp; 몸통 직선 조각</td><td>개선</td><td>유지</td><td>개선</td><td><span class="badge rec">개선 권장 (S-11)</span></td><td>곡선 0개·직선 234개. 지금 크기에선 매끈하나 더 크게 쓰면 드러남</td></tr><tr><td>⑤ 숫자·괄호·@·~ 꺾임</td><td><span class="badge keep">유지</span></td><td>유지</td><td>일부 개선(~ @ ( ))</td><td><span class="badge keep">유지</span></td><td>240px 에서도 꺾임이 보이지 않음. ~ 는 곡선 14개로 다각형이 아님</td></tr></table>
+
+<h2>5. 모두 유지로 본 것</h2>
+<table><tr><th>대상</th><th>원래 번호</th></tr><tr><td>사업 색 바탕 흰 글자(Index 빼고) 굵기 느낌</td><td>C-05, A-14 일부</td></tr><tr><td>고정폭 숫자 정렬 자체</td><td>C-07, X-18, A-20</td></tr><tr><td>원본 로고 22자의 조형 언어 계승</td><td>C-08, A-18</td></tr><tr><td>대문자 기둥 여백·깃발 쪽 리듬</td><td>C-09, X-19</td></tr><tr><td>둥근 글자 넘침 보정</td><td>A-19</td></tr><tr><td>브랜드 깃발 · Q 꼬리</td><td>X-17, X-20</td></tr></table>
+
+<h2>6. 그림</h2>
+<figure><img src="img/critique4/S-재현.png" alt=""><figcaption>종합하며 다시 그림 — 크롬 64px·24px. stuff·coffee 의 ff 돌기, LATTE·ETF·TAVERN 의 E·L·N 자국, fl 속 l 꼬리 없음, ® 크기, ‰ 폭</figcaption></figure>
+<div class="fig2"><figure><img src="img/critique4/C-01.png" alt="S-01 겹친 윤곽 자국 (클로드)"><figcaption>S-01 겹친 윤곽 자국 (클로드)</figcaption></figure><figure><img src="img/critique4/X-01.png" alt="S-01·S-02 ff·N 의 흰 이음 (코덱스)"><figcaption>S-01·S-02 ff·N 의 흰 이음 (코덱스)</figcaption></figure><figure><img src="img/critique4/A-01.png" alt="S-03·S-04 fi 안 남은 조각, fl 꼬리·높이 (안티그라비티)"><figcaption>S-03·S-04 fi 안 남은 조각, fl 꼬리·높이 (안티그라비티)</figcaption></figure><figure><img src="img/critique4/C-02.png" alt="S-02 ff 이음 돌기 (클로드)"><figcaption>S-02 ff 이음 돌기 (클로드)</figcaption></figure><figure><img src="img/critique4/A-11.png" alt="S-09 고정폭 숫자 여백 (안티그라비티)"><figcaption>S-09 고정폭 숫자 여백 (안티그라비티)</figcaption></figure><figure><img src="img/critique4/A-05.png" alt="S-10·S-14·S-15·S-17 기호 (안티그라비티)"><figcaption>S-10·S-14·S-15·S-17 기호 (안티그라비티)</figcaption></figure><figure><img src="img/critique4/A-14.png" alt="S-05·S-21 Index 녹색 대비·가는 획 (안티그라비티)"><figcaption>S-05·S-21 Index 녹색 대비·가는 획 (안티그라비티)</figcaption></figure><figure><img src="img/critique4/A-S5.png" alt="범위 밖 5묶음 확대 (안티그라비티)"><figcaption>범위 밖 5묶음 확대 (안티그라비티)</figcaption></figure></div>
+
+<h2>7. 세 AI의 차이</h2>
+<ul><li>지적 수: C 4건(수정 2·개선 2) · X 16건(수정 2·개선 14) · A 17건(수정 8·개선 9)</li><li>세 AI 모두 짚은 곳: 겹친 윤곽·합자 계열(S-01~04), W 앞 간격(S-12, 어느 쌍인지는 갈림)</li><li>두 AI가 따로 찾은 곳: Index 대비, F–G, E–S, 마침표, 고정폭 1, ‰, &amp;, PI, 가는 획</li><li>첫 등급이 가장 엇갈린 곳: A 의 수정 필요 8건 중 4건(N·대문자 쌍·n–I·소문자 좁은 쌍)은 다시 확인해 보니 나타나지 않거나 약했다. 최소 거리 한 숫자로 판단하면 깃발 끝이 값을 좌우한다</li><li>클로드는 지적 수가 가장 적었고, C-04 는 잘못 잰 값이었다</li></ul>
+
+<h2>8. 반영 고르기</h2>
+<ul><li>이번 크리틱에서는 서체·사이트·<code>plan/</code> 을 고치지 않았다</li><li>반영할 번호를 고르면 v1.34 계획을 <code>plan/</code> 에 새 번호로 만든다</li><li>묶음 제안<ul><li><b>가:</b> S-01~S-04 — 합자·윤곽 정리. 로고 영향이 거의 없다</li><li><b>나:</b> S-06·S-07·S-08·S-12·S-13 — 로고 쌍 간격. 로고를 다시 만들어야 한다</li><li><b>다:</b> S-09·S-10·S-14·S-15·S-17~S-20 — 숫자·기호</li><li><b>라:</b> S-05·S-21 — 사용 안내만 고친다</li><li><b>마:</b> S-11·S-16 — 곡선을 다시 그리고 f 간격을 조정한다</li></ul></li></ul>
+</div></body></html>

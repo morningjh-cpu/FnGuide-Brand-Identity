@@ -1,11 +1,16 @@
 # HANDOFF — 이 파일은 clear 전에 항상 최신으로 덮어쓴다 (이 줄 포함)
 
 ## 현재 상태
-- **4차 디자인 크리틱 진행 중(2026-12-02, 회사 PC) — 다음 할 일 여기부터**: 대상 v1.33. 전문가 4명(타이포그라퍼·그래픽 디자이너·폰트 디자이너·브랜드 전문가), 클로드·코덱스·안티그라비티가 따로 크리틱하고 클로드가 종합(사용자 요청, 진행 담당 클로드). 파일 docs/critique4/
+- **v1.34 만듦·사용자 확인 대기(2026-12-03, 회사 PC) — 다음 할 일 여기부터**: 사용자가 4차 크리틱 수정 필요+개선 권장 21건 반영 결정 → 계획·결과 plan/phase-2/13. 만들기 py scripts/build_v13.py --v134(고칠 목록 font_critique/v134_edits.py), 확인 font_critique/check_v134.py(겹침 0·닿음 0), 전후 비교 out/font-update/v1.34-preview/index.html
+  - 다음: 사용자가 전후 비교 확인 → 공개(zip·옛 zip 백업·로고타입 19종 다시·사이트 서체/버전/4차 보고서 연결·S-05·S-21 사용 안내 문구). 아직 공개 안 함
+- **4차 디자인 크리틱 종합 완료(2026-12-03, 회사 PC)**: 대상 v1.33. 전문가 4명(타이포그라퍼·그래픽 디자이너·폰트 디자이너·브랜드 전문가), 클로드·코덱스·안티그라비티가 따로 크리틱하고 클로드가 종합(사용자 요청, 진행 담당 클로드). 파일 docs/critique4/
   - 끝난 것: 01-브리핑 · 02-방법-제안(클로드) · 10-방법-의견-코덱스 · 11-방법-의견-안티그라비티 · 03-합의된-방법(초안, 두 의견 모두 반영. 갈린 곳 1개는 합쳐서 정리 — 03 끝 "고친 기록"). 협업 규칙 AGENTS.md(새로 만듦), CLAUDE.md 에 docs/ 줄
-  - 대기: **사용자가 03 을 확인** → 확인되면 3단계
-  - 3단계 순서: 공통 표본(03 의 8장 — 가 묶음 5종 + 나 묶음 1종, docs/critique4/sample/) → 클로드 20-크리틱-클로드.md 먼저 저장 → 코덱스(codex:codex-rescue 에이전트)·안티그라비티에 크리틱 요청(21·22) → 30-종합.md + out/font-critique/FnGuide-Logotype-v1.33-critique4.html → 사용자가 반영 고름
-  - 커밋 안 함(AGENTS.md·docs/·CLAUDE.md·HANDOFF.md 변경 있음, cmt 대기)
+  - 사용자가 03 확인(12-02) → 3단계 시작. 공통 표본 docs/critique4/sample/(만들기 py scripts/critique4/make_samples.py)
+  - 끝난 것: **20-크리틱-클로드**(수정 필요 2·개선 권장 2·유지 5·보류 1, & 개선 권장) · **21-크리틱-코덱스**(수정 필요 2·개선 권장 14·유지 9·보류 2, 범위 밖 5묶음 모두 유지). 그림 img/C-*·X-*
+  - **22-크리틱-안티그라비티** 도착(12-03, 수정 필요 8·개선 권장 9·유지 3). 앞으로 안티그라비티 요청은 클로드가 `agy -p` 로 직접(사용자 붙여넣기 안 시킴)
+  - **종합 끝**: docs/critique4/30-종합.md + 보고서 out/font-critique/FnGuide-Logotype-v1.33-critique4.html (만들기 py scripts/critique4/report.py, 다시 잰 간격 scripts/critique4/measure_pairs.py)
+    - 수정 필요 4(S-01~04 합자·겹친 윤곽) · 개선 권장 17 · 확인 보류 5 · 재현 안 돼 뺀 것 5(A-03 N, A-04 대문자 쌍, A-07 n–I, C-04 CI 철회, X-08 Ty)
+  - 커밋 안 함(docs/critique4 20·21·22·30·sample·img·codex·antigravity·요청-2, scripts/critique4, out/font-critique 보고서·img/critique4, plan/phase-2/13, out/font-update/v1.34·v1.34-preview, build_v13.py·v134_edits·check_v134·preview_v134, HANDOFF.md — cmt 대기)
 - **WiseReport 웹·터치 아이콘 분리(2026-12-02, 회사 PC)**: 웹 아이콘 = data/Symbol/📒 공통 컴포넌트/WR-web-icon.svg(파비콘·icon·SVG·PNG·오픈 그래프), 채널 아이콘 = 애플 터치 아이콘 WR-channel-icon.svg(W·R 이 조금 작은 판). build_symbols.py 의 APPLE 표 → symbols.js 의 apple 칸, app.js 는 apple 칸이 있으면 터치 아이콘에 씀. 불러오기 symbols.js ?v=10, app.js ?v=1.33c. 같은 폴더의 WR-icon-261130·WR-cahnnel-profile-261130 은 두 파일과 똑같은 내용(보관)
 - **깃랩 MR 순서(2026-11-09)**: master → production 합치기 요청은 깃랩에서(production 은 깃랩에만 있음). 순서 plan/phase-2/12-깃랩-MR-순서.md. glab 은 설치했지만 회사 깃랩 토큰 화면이 404 라 로그인 못 함
 - **최신(2026-11-06, 회사 PC)**: 전용서체 **v1.33 공개** · 홈페이지 반영 · 커밋·push 완료 — 깃랩·깃허브 모두 c0440d2 까지 같음. 사이트·문서에 보이는 v1.33·3차 크리틱 날짜는 사용자 요청으로 **2026.11.09**(실제 작업일 11-06, plan 기록은 실제 날짜). 기록 plan/phase-2/08~11
