@@ -1,7 +1,8 @@
 # HANDOFF — 이 파일은 clear 전에 항상 최신으로 덮어쓴다 (이 줄 포함)
 
 ## 현재 상태
-- **v1.34 만듦·사용자 확인 대기(2026-12-03, 회사 PC) — 다음 할 일 여기부터**: 사용자가 4차 크리틱 수정 필요+개선 권장 21건 반영 결정 → 계획·결과 plan/phase-2/13. 만들기 py scripts/build_v13.py --v134(고칠 목록 font_critique/v134_edits.py), 확인 font_critique/check_v134.py(겹침 0·닿음 0), 전후 비교 out/font-update/v1.34-preview/index.html
+- **v1.34 공개(2026-12-03, 회사 PC)**: zip·사이트 서체·로고타입 6종 다시·홈페이지(폰트 업데이트·4차 크리틱·사용 규칙 최소 크기/녹색 바탕)·공유 문서. 기록 plan/phase-2/13 끝 "공개". 커밋 전 — cmt 받으면 올리고 깃허브 페이지(https://morningjh-cpu.github.io/FnGuide-Brand-Identity/)에서 확인. 깃랩 production 은 MR 순서(plan/phase-2/12)
+- **v1.34 만듦(2026-12-03, 회사 PC)**: 사용자가 4차 크리틱 수정 필요+개선 권장 21건 반영 결정 → 계획·결과 plan/phase-2/13. 만들기 py scripts/build_v13.py --v134(고칠 목록 font_critique/v134_edits.py), 확인 font_critique/check_v134.py(겹침 0·닿음 0), 전후 비교 out/font-update/v1.34-preview/index.html
   - 79177cf 커밋 뒤 사용자 의견으로 보완(커밋 안 함): 숫자 1 받침, E–S −15(중간값), ‰ 원 모양 % 그대로·폭 1324, * 크기 되돌림, ® A안(지름 470·테 62·폭 570), … 점 사이 중간값(폭 777), & X z 는 사용자 SVG(data/glyph-svg/)로 교체. ® 선택지 scripts/critique4/registered_options.py
   - 다음: 사용자가 전후 비교 확인 → 공개(zip·옛 zip 백업·로고타입 19종 다시·사이트 서체/버전/4차 보고서 연결·S-05·S-21 사용 안내 문구). 아직 공개 안 함
 - **4차 디자인 크리틱 종합 완료(2026-12-03, 회사 PC)**: 대상 v1.33. 전문가 4명(타이포그라퍼·그래픽 디자이너·폰트 디자이너·브랜드 전문가), 클로드·코덱스·안티그라비티가 따로 크리틱하고 클로드가 종합(사용자 요청, 진행 담당 클로드). 파일 docs/critique4/
