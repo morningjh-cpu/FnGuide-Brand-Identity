@@ -1,21 +1,23 @@
 # HANDOFF — 이 파일은 clear 전에 항상 최신으로 덮어쓴다 (이 줄 포함)
 
 ## 현재 상태
-- **DS 를 BIM 안에 공개(2026-12-03)**: 계획·결과 plan/phase-2/14. `ds/` = DS 사이트 사본(py scripts/sync_ds.py), BIM 푸터 ↔ DS 상단·푸터 링크, Dockerfile·.dockerignore 에 ds/·누락 보고서 추가(docker 빌드 시험 못 함). 깃랩 production 합치기 때 회사 사이트에서 /ds/ 와 2·3·4차 보고서가 열리는지 확인
-- **Plane 업무관리(2026-12-03)**: 프로젝트 "FnGuide Brand Identity 운영"(짧은 이름 BRAND) 만듦. 작업 BRAND-1 "전용서체 FnGuide Logotype v1.34 업데이트"(완료, 12-02~12-03). Plane 글에는 BIM·DS 줄임말 대신 원래 이름을 쓴다
-- **깃랩 production 반영 대기(2026-12-03 사용자 결정)**: v1.34 는 master 에만 올림(깃허브·깃랩 413f65c). 와이즈리포트 디자인시스템이 완성되면 브랜드 사이트에 디자인시스템 링크를 추가하는 작업이 있고, 그때 production 합치기 요청(plan/phase-2/12)을 같이 한다. 그 전에는 production 합치기를 제안하지 않는다
-- **v1.34 공개(2026-12-03, 회사 PC)**: zip·사이트 서체·로고타입 6종 다시·홈페이지(폰트 업데이트·4차 크리틱·사용 규칙 최소 크기/녹색 바탕)·공유 문서. 기록 plan/phase-2/13 끝 "공개". 커밋 전 — cmt 받으면 올리고 깃허브 페이지(https://morningjh-cpu.github.io/FnGuide-Brand-Identity/)에서 확인. 깃랩 production 은 MR 순서(plan/phase-2/12)
-- **v1.34 만듦(2026-12-03, 회사 PC)**: 사용자가 4차 크리틱 수정 필요+개선 권장 21건 반영 결정 → 계획·결과 plan/phase-2/13. 만들기 py scripts/build_v13.py --v134(고칠 목록 font_critique/v134_edits.py), 확인 font_critique/check_v134.py(겹침 0·닿음 0), 전후 비교 out/font-update/v1.34-preview/index.html
-  - 79177cf 커밋 뒤 사용자 의견으로 보완(커밋 안 함): 숫자 1 받침, E–S −15(중간값), ‰ 원 모양 % 그대로·폭 1324, * 크기 되돌림, ® A안(지름 470·테 62·폭 570), … 점 사이 중간값(폭 777), & X z 는 사용자 SVG(data/glyph-svg/)로 교체. ® 선택지 scripts/critique4/registered_options.py
-  - 다음: 사용자가 전후 비교 확인 → 공개(zip·옛 zip 백업·로고타입 19종 다시·사이트 서체/버전/4차 보고서 연결·S-05·S-21 사용 안내 문구). 아직 공개 안 함
-- **4차 디자인 크리틱 종합 완료(2026-12-03, 회사 PC)**: 대상 v1.33. 전문가 4명(타이포그라퍼·그래픽 디자이너·폰트 디자이너·브랜드 전문가), 클로드·코덱스·안티그라비티가 따로 크리틱하고 클로드가 종합(사용자 요청, 진행 담당 클로드). 파일 docs/critique4/
-  - 끝난 것: 01-브리핑 · 02-방법-제안(클로드) · 10-방법-의견-코덱스 · 11-방법-의견-안티그라비티 · 03-합의된-방법(초안, 두 의견 모두 반영. 갈린 곳 1개는 합쳐서 정리 — 03 끝 "고친 기록"). 협업 규칙 AGENTS.md(새로 만듦), CLAUDE.md 에 docs/ 줄
-  - 사용자가 03 확인(12-02) → 3단계 시작. 공통 표본 docs/critique4/sample/(만들기 py scripts/critique4/make_samples.py)
-  - 끝난 것: **20-크리틱-클로드**(수정 필요 2·개선 권장 2·유지 5·보류 1, & 개선 권장) · **21-크리틱-코덱스**(수정 필요 2·개선 권장 14·유지 9·보류 2, 범위 밖 5묶음 모두 유지). 그림 img/C-*·X-*
-  - **22-크리틱-안티그라비티** 도착(12-03, 수정 필요 8·개선 권장 9·유지 3). 앞으로 안티그라비티 요청은 클로드가 `agy -p` 로 직접(사용자 붙여넣기 안 시킴)
-  - **종합 끝**: docs/critique4/30-종합.md + 보고서 out/font-critique/FnGuide-Logotype-v1.33-critique4.html (만들기 py scripts/critique4/report.py, 다시 잰 간격 scripts/critique4/measure_pairs.py)
-    - 수정 필요 4(S-01~04 합자·겹친 윤곽) · 개선 권장 17 · 확인 보류 5 · 재현 안 돼 뺀 것 5(A-03 N, A-04 대문자 쌍, A-07 n–I, C-04 CI 철회, X-08 Ty)
-  - 커밋 안 함(docs/critique4 20·21·22·30·sample·img·codex·antigravity·요청-2, scripts/critique4, out/font-critique 보고서·img/critique4, plan/phase-2/13, out/font-update/v1.34·v1.34-preview, build_v13.py·v134_edits·check_v134·preview_v134, HANDOFF.md — cmt 대기)
+기준: 2026-12-03 저녁 (회사 PC IMORNING02). 모두 커밋·push 끝 — 깃허브·깃랩 master 488e155. 깃허브 페이지 https://morningjh-cpu.github.io/FnGuide-Brand-Identity/ 반영 확인
+
+### 다음 할 일
+- **깃랩 production 반영은 대기(사용자 결정)**: DS 가 완성되면 그때 합치기 요청(순서 plan/phase-2/12)을 한다. 그 전에는 제안하지 않는다
+  - 반영할 때 회사 사이트에서 확인: /ds/ 열림, 2·3·4차 크리틱 보고서 열림(Dockerfile·.dockerignore 에 새로 넣음, 이 PC 에 docker 가 없어 빌드 시험은 못 함)
+- DS 를 고쳐 공개할 때마다: `py scripts/sync_ds.py` → BIM 커밋. DS 일 자체는 DS 대화에서 한다(사용자, 두 곳에서 동시에 고치지 않기)
+- 전용서체를 다시 업데이트하면 DS 웹폰트도 같이(CLAUDE.md "폰트가 업데이트되면" ④)
+
+### 오늘 한 일 (2026-12-02~03)
+- **4차 디자인 크리틱**: 대상 v1.33, 전문가 4명(타이포그라퍼·그래픽 디자이너·폰트 디자이너·브랜드 전문가), 클로드·코덱스·안티그라비티 따로 → 클로드 종합. docs/critique4/30-종합.md, 보고서 out/font-critique/FnGuide-Logotype-v1.33-critique4.html. 수정 필요 4·개선 권장 17·확인 보류 5. 안티그라비티 요청은 클로드가 `agy -p` 로 직접
+- **전용서체 v1.34 만듦·공개**: 21건 반영 + 사용자 의견 보완(숫자 1, E–S 중간값, ‰, *, ® A안 470, … 중간값, & X z 는 사용자 SVG data/glyph-svg/). 만들기 `py scripts/build_v13.py --v134`, 확인 check_v134.py(겹침 0·닿음 0). 공개: out/FnGuideLogotype-v1.34.zip, 사이트 서체, 로고타입 6종 다시, 홈페이지(폰트 업데이트·4차 크리틱(전문가 총평 4칸)·사용 규칙 최소 크기/Index 녹색 바탕), 공유 문서. 기록 plan/phase-2/13
+- **DS 웹폰트**: WiseReport-DS site/assets/fonts/FnGuide/ 를 v1.200 → v1.34 woff2·woff 로(otf·ttf 뺌)
+- **DS 를 BIM 안에 공개**: `ds/` = DS 사이트 사본(원본 WiseReport-DS site/, 지금 eea118c). BIM 머리(메뉴 가운데 · "Design System ↗" · 서체 다운로드)·푸터 바로가기 ↔ DS 머리·푸터 "Brand Identity". 메뉴 글자 16px·간격 +10 (BIM·DS 같이). 기록 plan/phase-2/14
+- **Plane**: 프로젝트 "FnGuide Brand Identity 운영"(BRAND, 공개) · BRAND-1 v1.34 업데이트(완료, 담당 사용자). Plane 글에는 줄임말 대신 원래 이름
+- 줄임말: DS = 디자인시스템, BIM = 브랜드 아이덴티티 운영(전역 규칙에 넣음)
+
+### 이전 기록
 - **WiseReport 웹·터치 아이콘 분리(2026-12-02, 회사 PC)**: 웹 아이콘 = data/Symbol/📒 공통 컴포넌트/WR-web-icon.svg(파비콘·icon·SVG·PNG·오픈 그래프), 채널 아이콘 = 애플 터치 아이콘 WR-channel-icon.svg(W·R 이 조금 작은 판). build_symbols.py 의 APPLE 표 → symbols.js 의 apple 칸, app.js 는 apple 칸이 있으면 터치 아이콘에 씀. 불러오기 symbols.js ?v=10, app.js ?v=1.33c. 같은 폴더의 WR-icon-261130·WR-cahnnel-profile-261130 은 두 파일과 똑같은 내용(보관)
 - **깃랩 MR 순서(2026-11-09)**: master → production 합치기 요청은 깃랩에서(production 은 깃랩에만 있음). 순서 plan/phase-2/12-깃랩-MR-순서.md. glab 은 설치했지만 회사 깃랩 토큰 화면이 404 라 로그인 못 함
 - **최신(2026-11-06, 회사 PC)**: 전용서체 **v1.33 공개** · 홈페이지 반영 · 커밋·push 완료 — 깃랩·깃허브 모두 c0440d2 까지 같음. 사이트·문서에 보이는 v1.33·3차 크리틱 날짜는 사용자 요청으로 **2026.11.09**(실제 작업일 11-06, plan 기록은 실제 날짜). 기록 plan/phase-2/08~11
