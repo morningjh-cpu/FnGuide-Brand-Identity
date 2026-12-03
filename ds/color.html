@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic Colors · 와이즈리포트 디자인시스템</title>
+<meta name="description" content="와이즈리포트 의미 색 토큰 — 라이트·다크 값과 연결된 기초 색">
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t!=='light'&&t!=='dark'){t=null;try{t=localStorage.getItem('wr-ds-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=null}document.documentElement.dataset.theme=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="icon" href="assets/favicon/wr.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/wanted-sans/WantedSansVariable.css">
+<link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
+<link rel="stylesheet" href="assets/site.css?v=20261203s">
+</head>
+<body data-page="color">
+<div id="app-header"></div>
+<div class="mx-auto flex max-w-page">
+  <aside id="app-side"></aside>
+  <main id="main" class="min-w-0 flex-1 px-4 py-12 md:px-12" tabindex="-1">
+    <div class="mx-auto max-w-content">
+      <p class="eyebrow">Foundations</p>
+      <h1 class="page-title">Semantic Colors</h1>
+      <p class="lead">화면에서 색을 고를 때는 이 쪽의 의미 색을 써요. 이름이 쓰임을 말해 주고 다크 모드로 바뀌면 같은 이름이 알맞은 값으로 바뀌어요. 이름이나 값(#…)을 누르면 복사돼요.</p>
+
+      <div class="mt-8 space-y-3">
+        <div class="chip-row flex items-center gap-2" id="filters-base" aria-label="부위로 거르기"></div>
+        <div class="chip-row flex items-center gap-2" id="filters-comp" aria-label="부품으로 거르기"></div>
+      </div>
+      <p class="mt-4 text-[14px] text-tx-tertiary" id="result-count" aria-live="polite"></p>
+      <details class="mt-2 text-[14px] text-tx-tertiary">
+        <summary class="cursor-pointer select-none hover:text-tx-primary">대비 표시는 무엇인가요?</summary>
+        <p class="mt-2 leading-[1.6]">글자(tx)와 아이콘(ic) 색을 기본 바탕(bg-primary: 라이트 #FFFFFF · 다크 #141414) 위에 놓았을 때의 대비예요. 글자는 4.5, 아이콘은 3.0 이상이면 초록, 낮으면 빨강이에요. 비활성 · 보조 글자처럼 일부러 흐리게 만든 색은 낮게 나올 수 있어요. 흰 글자처럼 색 바탕 위에 쓰는 색은 재지 않아요.</p>
+      </details>
+
+      <div id="groups" class="mt-4">
+        <div class="space-y-3" aria-hidden="true"><div class="skeleton h-14"></div><div class="skeleton h-14"></div><div class="skeleton h-14"></div></div>
+      </div>
+      <div id="empty" class="empty mt-8 hidden">
+        <i data-lucide="search-x" class="mx-auto h-6 w-6 text-tx-tertiary"></i>
+        <p class="mt-2 font-semibold">찾는 이름이 없어요</p>
+        <p class="mt-1 text-[15px] text-tx-secondary">bg · tx · bd · ic 처럼 앞부분으로 찾거나 거르기를 "전체"로 바꿔 보세요.</p>
+        <button id="reset" class="mt-4 inline-flex h-9 items-center rounded-lg border border-bd-default px-4 text-[15px] font-semibold hover:bg-bg-secondary">처음 상태로</button>
+      </div>
+      <div id="pairs" class="mt-16"></div>
+    </div>
+  </main>
+</div>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="data/tokens.js?v=20261203b"></script>
+<script src="assets/app.js?v=20261203j"></script>
+<script src="assets/pages/color.js?v=20261202hq"></script>
+<script src="assets/pages/contrast.js?v=20261202fz"></script>
+</body>
+</html>

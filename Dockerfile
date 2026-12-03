@@ -15,6 +15,12 @@ COPY --chown=nginx:nginx out/FnGuideLogotype-v*.zip /usr/share/nginx/html/out/
 COPY --chown=nginx:nginx out/font-critique/img/ /usr/share/nginx/html/out/font-critique/img/
 COPY --chown=nginx:nginx out/font-critique/FnGuide-Logotype-v1.200-critique.html out/font-critique/FnGuide-Logotype-v1.200-proposal.html /usr/share/nginx/html/out/font-critique/
 COPY --chown=nginx:nginx out/font-update/v1.200/fonts/FnGuideLogotype-Regular.woff /usr/share/nginx/html/out/font-update/v1.200/fonts/
+COPY --chown=nginx:nginx out/font-critique/FnGuide-Logotype-v1.31-critique.html out/font-critique/FnGuide-Logotype-v1.33-critique.html out/font-critique/FnGuide-Logotype-v1.33-critique4.html /usr/share/nginx/html/out/font-critique/
+COPY --chown=nginx:nginx out/font-update/v1.31/fonts/FnGuideLogotype-Regular.woff /usr/share/nginx/html/out/font-update/v1.31/fonts/
+COPY --chown=nginx:nginx out/font-update/v1.33/fonts/FnGuideLogotype-Regular.woff /usr/share/nginx/html/out/font-update/v1.33/fonts/
+COPY --chown=nginx:nginx out/font-update/v1.33-preview/ /usr/share/nginx/html/out/font-update/v1.33-preview/
+# 디자인시스템 공개용 사본 (원본 WiseReport-DS site/, py scripts/sync_ds.py 로 갱신)
+COPY --chown=nginx:nginx ds/ /usr/share/nginx/html/ds/
 
 USER nginx
 ENV TZ=Asia/Seoul

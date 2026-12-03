@@ -1,6 +1,7 @@
 # HANDOFF — 이 파일은 clear 전에 항상 최신으로 덮어쓴다 (이 줄 포함)
 
 ## 현재 상태
+- **DS 를 BIM 안에 공개(2026-12-03)**: 계획·결과 plan/phase-2/14. `ds/` = DS 사이트 사본(py scripts/sync_ds.py), BIM 푸터 ↔ DS 상단·푸터 링크, Dockerfile·.dockerignore 에 ds/·누락 보고서 추가(docker 빌드 시험 못 함). 깃랩 production 합치기 때 회사 사이트에서 /ds/ 와 2·3·4차 보고서가 열리는지 확인
 - **Plane 업무관리(2026-12-03)**: 프로젝트 "FnGuide Brand Identity 운영"(짧은 이름 BRAND) 만듦. 작업 BRAND-1 "전용서체 FnGuide Logotype v1.34 업데이트"(완료, 12-02~12-03). Plane 글에는 BIM·DS 줄임말 대신 원래 이름을 쓴다
 - **깃랩 production 반영 대기(2026-12-03 사용자 결정)**: v1.34 는 master 에만 올림(깃허브·깃랩 413f65c). 와이즈리포트 디자인시스템이 완성되면 브랜드 사이트에 디자인시스템 링크를 추가하는 작업이 있고, 그때 production 합치기 요청(plan/phase-2/12)을 같이 한다. 그 전에는 production 합치기를 제안하지 않는다
 - **v1.34 공개(2026-12-03, 회사 PC)**: zip·사이트 서체·로고타입 6종 다시·홈페이지(폰트 업데이트·4차 크리틱·사용 규칙 최소 크기/녹색 바탕)·공유 문서. 기록 plan/phase-2/13 끝 "공개". 커밋 전 — cmt 받으면 올리고 깃허브 페이지(https://morningjh-cpu.github.io/FnGuide-Brand-Identity/)에서 확인. 깃랩 production 은 MR 순서(plan/phase-2/12)

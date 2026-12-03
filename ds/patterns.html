@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Components · 와이즈리포트 디자인시스템</title>
+<meta name="description" content="와이즈리포트 페이지별 부품 목록">
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t!=='light'&&t!=='dark'){t=null;try{t=localStorage.getItem('wr-ds-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=null}document.documentElement.dataset.theme=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="icon" href="assets/favicon/wr.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/wanted-sans/WantedSansVariable.css">
+<link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
+<link rel="stylesheet" href="assets/site.css?v=20261203s">
+</head>
+<body data-page="patterns" data-tier="pattern">
+<div id="app-header"></div>
+<div class="mx-auto flex max-w-page">
+  <aside id="app-side"></aside>
+  <main id="main" class="min-w-0 flex-1 px-4 py-12 md:px-12" tabindex="-1">
+    <div class="mx-auto max-w-content">
+      <p class="eyebrow">Screen Components</p>
+      <h1 class="page-title">Screen Components</h1>
+      <p class="lead">서비스 화면에서만 쓰는 부품을 쓰임새별로 모았어요. 데이터를 보여 주는 부품, 플랜 · 결제 부품, 공지 · 홍보 부품, 그 안에 들어가는 작은 조각으로 나눴어요. 여러 화면에서 두루 쓰는 버튼 · 입력 · 표 같은 기본 부품은 <a class="font-semibold text-tx-brand hover:underline" href="components.html">Components</a>에 있어요.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-2" id="filters" aria-label="쓰임새로 거르기"></div>
+      <p class="mt-4 text-[14px] text-tx-tertiary" id="result-count" aria-live="polite"></p>
+      <div id="list" class="mt-2"><div class="grid gap-4 sm:grid-cols-2" aria-hidden="true"><div class="skeleton h-56"></div><div class="skeleton h-56"></div><div class="skeleton h-56"></div><div class="skeleton h-56"></div></div></div>
+      <div id="empty" class="empty mt-8 hidden">
+        <i data-lucide="search-x" class="mx-auto h-6 w-6 text-tx-tertiary"></i>
+        <p class="mt-2 font-semibold">찾는 부품이 없어요</p>
+        <p class="mt-1 text-[15px] text-tx-secondary">메뉴 이름(Charts · Banners)이나 부품 이름(chart · banner)으로 찾아보세요.</p>
+        <p class="mt-1 text-[15px] text-tx-secondary">거르기를 "전체"로 바꿔 보세요.</p>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="data/tokens.js?v=20261203b"></script>
+<script src="data/components.js?v=20261202hm"></script>
+<script src="data/patterns.js?v=20261202hk"></script>
+<script src="assets/live.js?v=20261203p"></script>
+<script src="assets/live-patterns.js?v=12011902"></script>
+<script src="assets/app.js?v=20261203j"></script>
+<script src="assets/pages/components.js?v=20261202hp"></script>
+</body>
+</html>

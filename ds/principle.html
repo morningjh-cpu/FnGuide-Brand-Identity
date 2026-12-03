@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Principles · 와이즈리포트 디자인시스템</title>
+<meta name="description" content="와이즈리포트 디자인시스템의 핵심 가치와 디자인 원칙">
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t!=='light'&&t!=='dark'){t=null;try{t=localStorage.getItem('wr-ds-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=null}document.documentElement.dataset.theme=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="icon" href="assets/favicon/wr.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/wanted-sans/WantedSansVariable.css">
+<link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
+<link rel="stylesheet" href="assets/site.css?v=20261203s">
+</head>
+<body data-page="principle">
+<div id="app-header"></div>
+<div class="mx-auto flex max-w-page">
+  <aside id="app-side"></aside>
+  <main id="main" class="min-w-0 flex-1 px-4 py-12 md:px-12" tabindex="-1">
+    <!-- 원문: data/와이즈리포트 디자인 시스템 원칙.md (ChatGPT · Gemini 초안을 사용자가 정리). 참고: 쏘카프레임 Principle 쪽 구조(핵심 가치 → 원칙 4 → 기대 효과).
+         2026-12-01 사용자와 정한 고침: ② 영어 이름 · 문장을 우리 말로(쏘카 문구와 같아서), ③ 모바일 언급 뺌(반응형 서비스 아님), 기대 효과 3은 협업 · 공통 언어로. 원칙마다 「사이트에서 보기」 링크. -->
+    <div class="mx-auto max-w-content">
+      <p class="eyebrow">WiseReport</p>
+      <h1 class="page-title">Design Principles</h1>
+      <p class="mt-2 text-[14px] text-tx-tertiary">Design System Principle</p>
+
+      <h2 class="h2">핵심 가치</h2>
+      <p class="mt-4 text-[24px] font-bold leading-[1.45] tracking-[-0.01em] text-tx-brand md:text-[28px]">“복잡한 시장의 언어를<br class="sm:hidden"> 명쾌한 투자의 기준으로”</p>
+      <p class="mt-4 text-[17px] leading-[1.7] text-tx-secondary">방대한 증권사 리포트를 개인투자자가 직관적으로 이해할 수 있는 경험으로 바꿉니다. 동시에 제품팀이 일관된 기준으로 서비스를 빠르고 유연하게 확장하도록 돕습니다.</p>
+
+      <h2 class="h2">Design Principles</h2>
+      <p class="desc">와이즈리포트의 모든 화면과 부품은 다음 4가지 기준으로 설계하고 의사결정합니다.</p>
+      <ol class="mt-6 grid gap-4">
+        <li class="card p-6">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="text-[16px] font-bold text-tx-brand tabular-nums">01</span><h3 class="text-[19px] font-bold">직관적인 맥락</h3><span class="text-[14px] text-tx-tertiary">Clarity over Density</span></div>
+          <p class="mt-3 text-[17px] font-semibold">금융 데이터의 본질에 집중합니다.</p>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">수많은 수치와 차트를 단순히 나열하지 않습니다. 목표주가 변화나 컨센서스 추이처럼 투자 판단에 꼭 필요한 핵심 정보가 가장 먼저 읽히도록 시각적 위계를 설계합니다.</p>
+          <p class="mt-4 flex flex-wrap items-center gap-2 text-[14px]"><span class="text-tx-tertiary">사이트에서 보기</span><a class="chip" href="typography.html">Typography</a><a class="chip" href="component.html?name=th-lines">Table Headers</a><a class="chip" href="component.html?name=cell-num">Number Cells</a></p>
+        </li>
+        <li class="card p-6">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="text-[16px] font-bold text-tx-brand tabular-nums">02</span><h3 class="text-[19px] font-bold">검증된 익숙함</h3><span class="text-[14px] text-tx-tertiary">Familiar First</span></div>
+          <p class="mt-3 text-[17px] font-semibold">투자자가 이미 아는 경험 위에서 진화합니다.</p>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">낡은 화면은 걷어내되, 투자자에게 익숙한 금융 표기법과 탐색 흐름은 그대로 지킵니다. 화면을 새로 배우게 하기보다 불편한 곳만 고칩니다.</p>
+          <p class="mt-4 flex flex-wrap items-center gap-2 text-[14px]"><span class="text-tx-tertiary">사이트에서 보기</span><a class="chip" href="writing.html">UX Writing</a><a class="chip" href="component.html?name=cell-with-sign">Change Cells</a></p>
+        </li>
+        <li class="card p-6">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="text-[16px] font-bold text-tx-brand tabular-nums">03</span><h3 class="text-[19px] font-bold">신뢰를 주는 일관성</h3><span class="text-[14px] text-tx-tertiary">Trustworthy Consistency</span></div>
+          <p class="mt-3 text-[17px] font-semibold">어디서 보든 같은 기준으로 읽히게 합니다.</p>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">금융 서비스의 생명은 신뢰입니다. 검색, 상세, 뷰어 어느 화면에서든 같은 수치와 정보는 같은 규칙과 부품으로 보여 주어 오해의 여지를 없앱니다.</p>
+          <p class="mt-4 flex flex-wrap items-center gap-2 text-[14px]"><span class="text-tx-tertiary">사이트에서 보기</span><a class="chip" href="color.html">Semantic Colors</a><a class="chip" href="design-token.html">Design Tokens</a></p>
+        </li>
+        <li class="card p-6">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="text-[16px] font-bold text-tx-brand tabular-nums">04</span><h3 class="text-[19px] font-bold">유연한 확장성</h3><span class="text-[14px] text-tx-tertiary">Modular Scalability</span></div>
+          <p class="mt-3 text-[17px] font-semibold">다양한 금융 콘텐츠를 담아내는 그릇을 만듭니다.</p>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">PDF 리포트부터 요약 콘텐츠, 기업 정보까지 새로운 투자 데이터가 더해져도 전체 구조가 흔들리지 않도록 유연한 모듈형 구조로 설계합니다.</p>
+          <p class="mt-4 flex flex-wrap items-center gap-2 text-[14px]"><span class="text-tx-tertiary">사이트에서 보기</span><a class="chip" href="components.html">Components</a><a class="chip" href="components.html#sec-element">Component Parts</a></p>
+        </li>
+      </ol>
+
+      <h2 class="h2">Expected Outcomes</h2>
+      <p class="desc">우리가 디자인 시스템을 만드는 이유입니다.</p>
+      <div class="tbl mt-6">
+        <div class="tbl-row px-5 py-5">
+          <div class="flex flex-wrap items-baseline gap-x-3"><span class="text-[15px] font-bold text-tx-brand tabular-nums">1</span><h3 class="text-[18px] font-bold">투자자의 탐색 비용 절감</h3><span class="text-[14px] text-tx-tertiary">User Experience</span></div>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">원하는 종목과 핵심 인사이트를 찾는 시간이 줄어들고, 여러 증권사의 의견을 같은 기준으로 쉽고 정확하게 비교할 수 있습니다.</p>
+        </div>
+        <div class="tbl-row px-5 py-5">
+          <div class="flex flex-wrap items-baseline gap-x-3"><span class="text-[15px] font-bold text-tx-brand tabular-nums">2</span><h3 class="text-[18px] font-bold">일관된 금융 UX 품질 유지</h3><span class="text-[14px] text-tx-tertiary">Scalability &amp; Quality</span></div>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">새로운 콘텐츠나 화면이 추가되어도 정해진 디자인 규칙을 통해 서비스 전반의 완성도를 균일하게 유지합니다.</p>
+        </div>
+        <div class="tbl-row px-5 py-5">
+          <div class="flex flex-wrap items-baseline gap-x-3"><span class="text-[15px] font-bold text-tx-brand tabular-nums">3</span><h3 class="text-[18px] font-bold">같은 언어로 하는 협업</h3><span class="text-[14px] text-tx-tertiary">Collaboration</span></div>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">디자이너와 개발자가 피그마와 코드에서 같은 토큰 · 부품 이름으로 대화합니다. 오해와 반복 구현이 줄어든 만큼, 개발팀은 <strong class="font-semibold text-tx-primary">‘개인투자자에게 어떤 가치를 줄 것인가’</strong>라는 본질에 집중할 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="data/tokens.js?v=20261203b"></script>
+<script src="assets/app.js?v=20261203j"></script>
+</body>
+</html>

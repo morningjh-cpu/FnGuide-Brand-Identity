@@ -1,0 +1,44 @@
+// 바뀐 기록 쪽 — 개발 안내서(WiseReport-DS/out/…) 요약
+(function () {
+  const { esc } = WRU;
+  // 12-01 부터 부품 · 글 변경도 적음. 확인된 이력만, 항목에 「옛 → 새 · 영향」(최종안 1-3, plan/phase-6/21)
+  const LOG = [
+    { date: '2026-12-01', title: 'Data Formatting 쪽 추가', tag: '글',
+      summary: '금액 · 비율 · 날짜 같은 금융 숫자 표기를 한 쪽에 모았어요. 피그마 화면 다섯 묶음(리포트 · 시장 시그널 · 기업분석 · 종목 발굴 · ETF)의 실제 표기를 조사해 정리했어요.',
+      items: [['새 쪽', 'Foundations > Data Formatting'], ['정한 규칙', '빈 값 「-」 · 기간 물결 띄어 쓰기 · 소수 기본 2자리'], ['재무 음수', '빼기표 + 빨강, 소수 2자리(-939.50), 지표 하락은 파랑'], ['피그마 확인 필요', '2곳 · ETF 랭킹 부호와 색, 「0.59 %」']] },
+    { date: '2026-12-01', title: 'service-main 모습 정리', tag: '부품',
+      summary: '모양이 같던 default 와 listing 가운데 쓰는 화면이 없던 default 를 지웠어요.',
+      items: [['삭제', 'type=default'], ['남은 모습', 'list-view · listing · date-range'], ['기본 모습', 'default → listing'], ['영향', '없음 · 쓰는 화면이 없었어요']] },
+    { date: '2026-12-01', title: '플랜 뱃지 색 토큰 추가', tag: '색',
+      summary: '서비스 소개의 「가장 많이 선택해요」 뱃지 바탕 색을 토큰으로 만들었어요. 다크 값은 브랜드 바탕과 같은 규칙을 따라요.',
+      items: [['새로 추가', '1개 · bg-plan-badge'], ['라이트', '#7e7aff (기초 색에 없어 값 그대로)'], ['다크', '#6a5dcd · iris-indigo-600'], ['부품 연결', '서비스 소개 뱃지 바탕']] },
+    { date: '2026-11-26', title: '컬러 토큰 이름 정리 v1', tag: '이름',
+      summary: '그때그때 지어 쓰던 색 토큰 이름을 "부위-대상-변형-상태" 규칙 하나로 정리했어요. 색 값은 바뀌지 않아요.',
+      items: [['이름만 바뀜', '67개'], ['합침', '4개'], ['새로 추가', '1개 · tx-calendar-holiday'], ['부품 연결 변경', '2곳 · 달력 휴일 글자, 표 하락 아이콘']] },
+    { date: '2026-11-26', title: '옆 메뉴 바탕 · 안 쓰는 저장값 정리', tag: '색',
+      summary: '옆 메뉴 바탕 전용 회색 gray-light 를 더하고 쓰는 곳이 없는 저장값을 지웠어요.',
+      items: [['새로 추가', '1개 · gray-light (#FAFAFB / #18181A)'], ['연결 변경', '2개 · bg-sidemenu-main, bg-sidemenu-sub'], ['삭제', '39개']] },
+    { date: '2026-11-25', title: '회색 15단계로 정리', tag: '색',
+      summary: '기초 회색을 31단계에서 15단계로 줄였어요. 번호는 메인 색과 같게(0 · 50 · 100 … 900 · 1000) 맞췄고 색은 쓰던 색 가운데서 골랐어요.',
+      items: [['회색 단계', '31 → 15'], ['같은 이름인데 색이 바뀐 단계', '8개']] },
+    { date: '2026-11-25', title: '다크 모드 색', tag: '다크',
+      summary: '다크 모드 값을 새로 설계했어요. 라이트 값과 메인 색 iris-indigo 는 그대로예요.',
+      items: [['dark 값 새로 설계', '210개'], ['페이지 바탕', '#0B0C0E'], ['카드 바탕', '#141414'], ['기본 글자', '#E4E6EB']] },
+    { date: '2026-11-20', title: '메인 색 iris-indigo 14단계', tag: '색',
+      summary: '메인 색을 와이즈리포트 전용 14단계(50 ~ 1000)로 다시 만들었어요.',
+      items: [['단계', '14개 · 50 100 150 200 250 300 350 400 500 600 700 800 900 1000']] },
+  ];
+  document.getElementById('log').innerHTML = `<ol class="relative mt-12 border-l border-bd-light">` + LOG.map((e, i) => `
+    <li class="relative pb-12 pl-6 last:pb-0 md:pl-8">
+      <span class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full ${i === 0 ? 'bg-bg-brand' : 'bg-bd-default'}" aria-hidden="true"></span>
+      <h2 id="log-${i}" class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[20px] font-bold tracking-[-0.01em]" data-toc="${esc(e.date)} ${esc(e.title)}">
+        <time class="text-[15px] font-semibold tabular-nums text-tx-tertiary" datetime="${e.date}">${e.date}</time>${esc(e.title)}
+        <span class="rounded bg-bg-secondary px-1.5 py-0.5 text-[12px] font-semibold text-tx-secondary">${esc(e.tag)}</span>
+      </h2>
+      <p class="mt-2 text-[16px] text-tx-secondary">${esc(e.summary)}</p>
+      <dl class="mt-4 grid gap-px overflow-hidden rounded-xl border border-bd-light bg-bd-light sm:grid-cols-2">
+        ${e.items.map(([k, v], j) => `<div class="bg-bg-primary px-4 py-3 ${j === e.items.length - 1 && j % 2 === 0 ? 'sm:col-span-2' : ''}"><dt class="text-[13px] text-tx-tertiary">${esc(k)}</dt><dd class="mt-0.5 text-[15px] font-semibold tabular-nums">${esc(v)}</dd></div>`).join('')}
+      </dl>
+    </li>`).join('') + `</ol>`;
+  buildToc(); icons();
+})();
