@@ -149,7 +149,7 @@
       <a href="${FN ? 'fnguide.html' : 'index.html'}" class="flex shrink-0 items-center gap-2 lg:w-[243.2px]" aria-label="${FN ? 'FnGuide.com 디자인시스템 처음으로' : '와이즈리포트 디자인시스템 처음으로'}">
         <span class="text-[22px] font-normal leading-none tracking-tight lg:text-[31px]"><span class="text-tx-brand">Design</span> <span class="logo-sys">System</span></span>
       </a>
-      <nav class="hidden items-center gap-6 lg:flex" aria-label="주 메뉴">
+      <nav class="hidden items-center gap-[34px] lg:flex" aria-label="주 메뉴">
         <div class="relative">
           <button type="button" id="svc-btn" class="hd-svc inline-flex items-center gap-1" data-svc="${FN ? 'fn' : 'wr'}" aria-haspopup="true" aria-expanded="false" aria-controls="svc-menu" ${isTop(MENU[0]) ? 'aria-current="page"' : ''}>${svc.label}<i data-lucide="chevron-down" class="h-4 w-4"></i></button>
           <div id="svc-menu" class="absolute left-0 top-full z-50 mt-2 hidden w-56 border border-bd-light bg-bg-primary p-1.5 shadow-modal" role="menu" aria-label="서비스 고르기">
