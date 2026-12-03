@@ -605,7 +605,7 @@ feature kern {
     pos E T -45;
     pos E J -45;
     pos E Z -45;
-    pos E S 15;
+    pos E S -15;
     pos W T -45;
     pos W comma -45;
     pos R Z -45;
@@ -1847,8 +1847,6 @@ feature kern {
     pos period c -30;
     pos P I -80;
     pos degree C -45;
-    pos f asterisk 30;
-    pos f_f asterisk 30;
     pos i W -25;
     pos i V -45;
     pos l W -25;

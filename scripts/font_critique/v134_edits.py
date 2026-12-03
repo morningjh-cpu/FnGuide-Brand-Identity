@@ -122,6 +122,46 @@ def smooth_contour(c, err=0.7, long_line=60, corner=28):
         i = j + 1
     return [c[0]] + out
 
+# ---------------------------------------------------------------- SVG 가져오기 (S-11)
+import os, re
+SVG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "glyph-svg")
+
+def from_svg(path, old_b):
+    """SVG 경로 → 윤곽. 높이를 old_b 높이에 맞추고 왼쪽 아래를 old_b 의 (xMin, yMin) 에 둔다(SVG 는 y 가 아래로)"""
+    from fontTools.svgLib.path import parse_path
+    from fontTools.pens.boundsPen import BoundsPen
+    d = re.search(r' d="([^"]+)"', open(path, encoding="utf-8").read()).group(1)
+    r = RecordingPen(); parse_path(d, r)
+    bp = BoundsPen(None); parse_path(d, bp); x0, y0, x1, y1 = bp.bounds
+    s = (old_b[3] - old_b[1]) / (y1 - y0)
+    cs = from_rec(r.value)
+    return [[(o, tuple((round(old_b[0] + (x - x0) * s), round(old_b[3] - (y - y0) * s)) for x, y in pts)) for o, pts in c] for c in cs]
+
+# ---------------------------------------------------------------- ® 다시 만들기 (S-14)
+REG_D = 470          # ® 지름(v1.33 560, ™ 높이 317). 선택지 그림 docs/critique4/img/S-14-선택지.png 에서 A(사용자 선택)
+REG_RING = 62        # 원 테 굵기 — ™ 가는 획 57·굵은 획 75 사이
+
+def _fatten(cs, d):
+    """윤곽을 바깥으로 d 만큼 부풀림(구멍 윤곽이면 구멍이 d 만큼 작아짐)"""
+    if d <= 0: return cs
+    p = to_path(cs); p.simplify(fix_winding=True)
+    st = to_path(cs); st.stroke(2 * d, pathops.LineCap.BUTT_CAP, pathops.LineJoin.ROUND_JOIN, 4); st.convertConicsToQuads()
+    p = pathops.op(p, st, pathops.PathOp.UNION, fix_winding=True)
+    r = RecordingPen(); p.draw(r); return from_rec(r.value)
+
+def registered(cs, D=REG_D, ring=REG_RING, r_fat=0.35, top=710):
+    """v1.33 ® 를 지름 D 로 줄이고, 원 테만 ring 굵기로 부풀림. 안의 R 은 조금만(r_fat × 원 테 부풀림) 부풀려 속공간을 지킴"""
+    b = bbox(cs); s = D / (b[3] - b[1]); cx = (b[0] + b[2]) / 2
+    small = mapc(cs, lambda x, y: (cx + (x - cx) * s, top - (top - y) * s))
+    big2 = sorted(small, key=lambda c: -abs(to_path([c]).area))
+    ring_cs = sorted(small, key=lambda c: -(bbox([c])[2] - bbox([c])[0]))[:2]       # 가장 넓은 둘 = 원 테 바깥·안
+    r_cs = [c for c in small if c not in ring_cs]
+    d = (ring - 50 * s) / 2                                    # v1.33 원 테 50
+    out = _fatten(ring_cs, d) + _fatten(r_cs, d * r_fat)
+    out = [[(o, tuple((round(x), round(y)) for x, y in pts)) for o, pts in c] for c in out]
+    nb = bbox(out); dy = top - nb[3]
+    return mapc(out, lambda x, y: (x, y + dy))
+
 # ---------------------------------------------------------------- 고칠 것
 OVERLAP_CHECK = True   # S-01·S-02: 겹친 윤곽이 있는 글자는 모두 합친다(모양 그대로)
 
@@ -150,45 +190,31 @@ def apply(CS, glyphs, changed, cmap):
         b = bbox(CS[g]); adv(g, (b[2] + 32) - adv(g))          # 오른쪽 여백은 단독 l 과 같은 32
         E.add(g)
 
-    # S-09 고정폭 1: 받침을 좌우 20 씩 넓힘(칸 600 그대로)
-    g = "one.tf"; b = bbox(CS[g])
-    CS[g] = mapc(CS[g], lambda x, y: (x - 20 if x < 300 else x + 20, y) if y <= 136 else (x, y)); E.add(g)
+    # S-09 고정폭 1: 받침 양 끝만 늘림(기둥 231~370 은 그대로, 받침 곡선을 바깥쪽으로 비례해 늘림)
+    g = "one.tf"; K = 1.14
+    def widen(x, y):
+        if y > 75: return (x, y)
+        if x < 231: return (round(231 - (231 - x) * K), y)
+        if x > 370: return (round(370 + (x - 370) * K), y)
+        return (x, y)
+    CS[g] = mapc(CS[g], widen); E.add(g)
 
-    # S-10 ‰: 동그라미 0.82 배, 아래 두 원 사이 60, 폭 줄임
+    # S-10 ‰: % 와 같은 원 그대로(모양을 바꾸면 % 와 다른 글꼴처럼 보임 — 사용자 의견). 아래 두 원 사이만 31 → 55
     g = G("‰"); cs = CS[g]
-    parts = []   # (윤곽, 넓이) — 원은 바깥+안 짝
-    rings, other = [], []
-    for c in cs:
-        bx = bbox([c]); w, h = bx[2] - bx[0], bx[3] - bx[1]
-        (rings if abs(w - h) < 0.35 * max(w, h) and h < 420 else other).append(c)
-    groups = {}
-    for c in rings:
-        bx = bbox([c]); key = (round((bx[0] + bx[2]) / 2 / 60), round((bx[1] + bx[3]) / 2 / 60))
-        groups.setdefault(key, []).append(c)
-    gl = sorted(groups.values(), key=lambda cs_: (bbox(cs_)[1], bbox(cs_)[0]))   # 아래 원 2개 먼저(왼→오), 그다음 위 원
-    S = 0.82; newcs = list(other)
-    low = sorted([g_ for g_ in gl if bbox(g_)[3] < 400], key=lambda g_: bbox(g_)[0])
-    up = [g_ for g_ in gl if bbox(g_)[3] >= 400]
-    def scale(cs_, cx, cy, nx):
-        return mapc(cs_, lambda x, y: (round(nx + (x - cx) * S), round(cy + (y - cy) * S)))
-    for g_ in up:
-        b_ = bbox(g_); cx, cy = (b_[0] + b_[2]) / 2, (b_[1] + b_[3]) / 2; newcs += scale(g_, cx, cy, cx)
-    b0 = bbox(low[0]); cx0, cy0 = (b0[0] + b0[2]) / 2, (b0[1] + b0[3]) / 2
-    newcs += scale(low[0], cx0, cy0, cx0)
-    w = (b0[2] - b0[0]) * S
-    b1 = bbox(low[1]); cx1, cy1 = (b1[0] + b1[2]) / 2, (b1[1] + b1[3]) / 2
-    newcs += scale(low[1], cx1, cy1, cx0 + w + 60)
-    CS[g] = newcs; b = bbox(newcs); adv(g, (b[2] + 30) - adv(g)); E.add(g)
+    right = [c for c in cs if bbox([c])[0] >= 880]            # 맨 오른쪽 원(바깥+안 2개)
+    assert len(right) == 2, [bbox([c]) for c in cs]
+    CS[g] = [c for c in cs if c not in right] + mapc(right, lambda x, y: (x + 24, y))
+    adv(g, 24); E.add(g)
 
-    # S-14 ®: ™ 와 짝 — 높이 560 → 380, 윗끝 710, 가로 가운데 유지
-    g = G("®"); b = bbox(CS[g]); s = 380 / (b[3] - b[1]); cx = (b[0] + b[2]) / 2
-    CS[g] = mapc(CS[g], lambda x, y: (round(cx + (x - cx) * s), round(710 - (710 - y) * s)))
-    nb = bbox(CS[g]); lsb_ = 40
-    CS[g] = mapc(CS[g], lambda x, y: (x - nb[0] + lsb_, y)); adv(g, (nb[2] - nb[0] + 2 * lsb_) - adv(g)); E.add(g)
+    # S-14 ®: 크기를 줄이되 획 굵기는 ™ 에 맞춤(줄이기만 하면 획이 가늘어져 ™ 보다 약해 보임 — 사용자 의견)
+    g = G("®"); CS[g] = registered(CS[g], REG_D); b = bbox(CS[g])
+    CS[g] = mapc(CS[g], lambda x, y: (x - b[0] + 40, y)); adv(g, (b[2] - b[0] + 80) - adv(g)); E.add(g)
 
-    # S-15 …: 점 사이를 점 폭의 0.9 배로
+    # S-15 …: 점 사이 = v1.33 간격과 점 폭 0.9 배의 중간 (사용자 의견: 기존안·변경안 중간값)
     g = G("…"); dots = sorted(CS[g], key=lambda c: bbox([c])[0]); assert len(dots) == 3
-    dw = bbox([dots[0]])[2] - bbox([dots[0]])[0]; gap = round(dw * 0.9); x0 = bbox([dots[0]])[0]
+    dw = bbox([dots[0]])[2] - bbox([dots[0]])[0]; x0 = bbox([dots[0]])[0]
+    old_gap = bbox([dots[1]])[0] - bbox([dots[0]])[2]; gap = round((old_gap + dw * 0.9) / 2)
+    print(f"  … 점 폭 {dw} · 간격 v1.33 {old_gap} → {gap} (0.9배안 {round(dw * 0.9)})")
     new = []
     for i, c in enumerate(dots):
         dxi = x0 + i * (dw + gap) - bbox([c])[0]; new += mapc([c], lambda x, y, d=dxi: (x + d, y))
@@ -198,13 +224,15 @@ def apply(CS, glyphs, changed, cmap):
     for ch in "▲▼":
         g = G(ch); CS[g] = mapc(CS[g], lambda x, y: (x, y + 23)); E.add(g)
 
-    # S-18 * : 1.15 배(가운데 기준)
-    g = G("*"); b = bbox(CS[g]); cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-    CS[g] = mapc(CS[g], lambda x, y: (round(cx + (x - cx) * 1.15), round(cy + (y - cy) * 1.15))); E.add(g)
+    # S-18 * : 키우면 주변 글자보다 무거워 보여(사용자 의견) 크기는 그대로, 겹친 막대만 합침(아래 겹침 합치기)
 
-    # S-11 & · X · z: 직선 조각을 곡선으로
+    # S-11 & · X · z: 사용자가 준 SVG(svg/&.svg·X.svg·z.svg, 2026-12-03)로 바꿈
+    #   높이를 v1.33 글자 높이에 맞춰 같은 배율로 줄이고, 왼쪽 여백·오른쪽 여백은 v1.33 그대로(z 는 폭이 7 좁아 글자 폭도 7 줄어듦)
+    #   (처음에는 smooth_contour 로 직선을 곡선으로 맞췄지만 사용자 SVG 로 대체)
     for ch in "&Xz":
-        g = G(ch); CS[g] = [smooth_contour(c) for c in CS[g]]; E.add(g)
+        g = G(ch); old_b = bbox(CS[g]); rsb = adv(g) - old_b[2]
+        CS[g] = from_svg(SVG_DIR + f"/{ch}.svg", old_b); nb = bbox(CS[g])
+        adv(g, (nb[2] + rsb) - adv(g)); E.add(g)
 
     # S-16 f_f·f_k 오른쪽 여백을 +10 으로
     for g in ("f_f", "f_k"):
@@ -222,13 +250,11 @@ def apply(CS, glyphs, changed, cmap):
 # 값은 scripts/critique4/measure_pairs.py 로 비교 서체와 맞춰 보고 눈으로 정함(어림값)
 KERN = {
     ("F", "G"): 10,             # S-06 −70 → (평균 간격 0.89 → 1.13, 비교 서체 1.29~1.60 보다는 조금 조임)
-    ("E", "S"): 15,             # S-07 −45 → (0.91 → 1.09)
+    ("E", "S"): -15,            # S-07 −45 → v1.33(−45)과 첫 v1.34(+15)의 가운데(사용자 의견)
     ("e", "period"): 15,        # S-08 마침표 앞뒤 고르게
     ("period", "c"): -30,
     ("P", "I"): -80,            # S-13 −65 →
     ("degree", "C"): -45,       # S-19
-    ("f", "asterisk"): 30,      # S-18 로 * 를 키워 f 갈고리에 닿음 → 띄움
-    ("f_f", "asterisk"): 30,
 }
 for a in ("i", "l", "d", "f_i", "f_f_i", "f_l", "f_f_l"):     # S-12 소문자 기둥 뒤 W·V
     KERN[(a, "W")] = -25; KERN[(a, "V")] = -45
