@@ -347,10 +347,10 @@ main { background: var(--paper); position: relative; z-index: 2; padding-bottom:
     paper.style.clipPath = 'path("' + d + '")';
   }
 
-  function easeInOutQuart(t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+  function easeInOutQuart(t) { return t < .5 ? Math.pow(2, 3.8) * Math.pow(t, 4.8) : 1 - Math.pow(-2 * t + 2, 4.8) / 2; } // 이징 20% 세게(4 → 4.8)
   function easeInOutCubic(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-  var DUR = 1450, HOLD = 1200;
+  var DUR = 1210, HOLD = 1200; // 회전 20% 빠르게(1450 → 1210)
   function scheduleNext() {
     clearTimeout(holdTimer);
     holdTimer = setTimeout(runTransition, HOLD);
