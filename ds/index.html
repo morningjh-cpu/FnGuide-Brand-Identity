@@ -3,182 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overview · 와이즈리포트 디자인시스템</title>
-<meta name="description" content="와이즈리포트 화면을 만드는 색·글자·모서리·부품의 기준">
-<script>document.documentElement.dataset.theme='light'</script>
+<title>FnGuide Design System</title>
+<meta name="description" content="FnGuide 서비스 디자인시스템 — 와이즈리포트 · FnGuide.com">
+<!-- 2026-12-04 사용자: 디자인시스템 인트로(새 첫 화면), BIM 첫 화면 짜임을 따름. 옛 와이즈 첫 화면은 wisereport.html.
+     글: 사용자가 쓴 운영 목적 문장 바탕 → plan/phase-8/11 -->
 <link rel="icon" href="assets/favicon/wr.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/fonts/wanted-sans/WantedSansVariable.css">
 <link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
-<link rel="stylesheet" href="assets/site.css?v=20261204l">
-<!-- 첫 화면(2026-12-04, plan/phase-8/10): 3번 시안 — 브랜드 색 14단계 띠 + 숫자 띠, 지키는 것 · 둘러보기 · 토큰 이름 읽는 법 · 어디서 시작할까요 · 피그마 원본 -->
+<link rel="stylesheet" href="assets/fonts/wanted-sans/WantedSansVariable.css">
 <style>
-  .fd-hero .hero-word { font-size: clamp(64px, 10vw, 148px); overflow: hidden; padding-bottom: .06em; }
-  .fd-hero .hero-word span { display: inline-block; transform: translateY(105%); animation: fd-rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
-  .fd-hero .hero-word span + span { animation-delay: .11s; }
-  @keyframes fd-rise { to { transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .fd-hero .hero-word span { animation: none; transform: none; } }
-  .fd-hero .page-title { margin-top: 16px; }
-  .fd-hero .lead { max-width: 36em; }
-  /* 기억에 남는 한 가지: iris-indigo 14단계 */
-  .fd-ramp { display: grid; grid-template-columns: repeat(14, minmax(0,1fr)); align-items: end; height: 180px; margin-top: 56px; }
-  .fd-ramp button { position: relative; height: var(--h); display: flex; flex-direction: column; justify-content: space-between; padding: 10px 8px; text-align: left; transform-origin: bottom; transition: transform .25s cubic-bezier(.2,.8,.2,1), filter .15s; cursor: pointer; }
-  .fd-ramp button span { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .fd-ramp button small { font-size: 12px; opacity: 0; transition: opacity .15s; word-break: break-all; }
-  .fd-ramp button:hover small, .fd-ramp button:focus-visible small { opacity: 1; }
-  .fd-ramp button:hover, .fd-ramp button:focus-visible { transform: translateY(-8px); }
-  .fd-ramp button:active { filter: brightness(.94); }
-  .fd-ramp button:focus-visible { outline: 2px solid #1c1c3a; outline-offset: 2px; z-index: 1; }
-  .fd-ramp button.brand { height: 100%; }
-  .fd-ramp button.brand small { opacity: 1; }
-  .fd-ramp-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 0; font-size: 14px; color: var(--tx-secondary); }
-  .fd-ramp-cap b { color: var(--tx-primary); }
-  @media (max-width: 767.98px) { .fd-ramp { grid-template-columns: repeat(7, minmax(0,1fr)); height: auto; } .fd-ramp button { height: 88px !important; } .fd-ramp button small { font-size: 11px; word-break: normal; white-space: nowrap; } }
-  @media (prefers-reduced-motion: reduce) { .fd-ramp button { transition: none; } }
-  /* 숫자 띠: 칸마다 그 쪽으로 가는 링크(BIM 남색 띠) */
-  .stat-band > div { padding: 0; }
-  .stat-band a { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 24px clamp(16px,2vw,28px) 26px; color: inherit; transition: background-color .2s; }
-  .stat-band a:hover { background: rgba(255,255,255,.06); }
-  .stat-band a:hover .k { color: #fff; }
-  .stat-band a:focus-visible { outline: 2px solid #b5adf6; outline-offset: -4px; }
-  .stat-band .k { margin-top: 10px; font-size: 14px; color: #c9c7d6; }
-  .stat-band .v { font-family: "FnGuideLogotype", serif; font-size: clamp(32px,3.2vw,44px); line-height: 1; font-variant-numeric: tabular-nums; }
-  /* 어디서 시작할까요(5-combined 에서 가져옴) */
-  .fd-start .ux-role { margin-top: 32px; gap: 16px; }
-  .fd-start .ux-role a { gap: 10px; padding: 36px 32px 34px; }
-  .fd-start .ux-role span { line-height: 1.65; }
-  .fd-start .ux-role em { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 14px; }
-  .fd-start .ux-role em svg { width: 15px; height: 15px; transition: transform .2s; }
-  .fd-start .ux-role a:hover em svg { transform: translateX(3px); } /* 설명 줄 수가 달라도 링크는 칸 바닥에 맞춤 */
-  .ux-role { display: grid; gap: 12px; margin-top: 24px; }
-  @media (min-width: 768px) { .ux-role { grid-template-columns: repeat(3, minmax(0,1fr)); } }
-  .ux-role a { display: flex; flex-direction: column; gap: 6px; min-height: 44px; padding: 22px 24px; border: 1px solid var(--bd-light); border-radius: 12px; transition: border-color .2s, background-color .2s; } /* taste-skill-ignore: 테두리 카드는 사용자 결정(이미지 22) */
-  .ux-role a:hover { border-color: #594fc8; background: #faf9fe; }
-  .ux-role b { display: flex; align-items: center; gap: 8px; font-size: 17px; }
-  .ux-role b svg { width: 18px; height: 18px; color: #594fc8; }
-  .ux-role span { font-size: 15px; color: var(--tx-secondary); }
-  .ux-role em { margin-top: 8px; font-style: normal; font-size: 14px; font-weight: 600; color: var(--tx-brand); }
-  /* 4) 둘러보기: 13개를 세 묶음으로 */
-  .im-ix { display: grid; gap: 40px; margin-top: 28px; }
-  @media (min-width: 1024px) { .im-ix { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; } }
-  .im-ix h3 { font-size: 14px; font-weight: 700; color: var(--tx-brand); padding-bottom: 10px; border-bottom: 2px solid var(--tx-brand); }
-  .im-ix a { display: block; padding: 14px 0; border-bottom: 1px solid var(--bd-light); } /* taste-skill-ignore: 사용자 결정(이미지 25, 1번 시안 목록) */
-  .im-ix a b { display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 600; }
-  .im-ix a b svg { width: 16px; height: 16px; color: var(--tx-tertiary); transition: transform .2s, color .2s; }
-  .im-ix a span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.55; color: var(--tx-secondary); }
-  .im-ix a:hover b { color: var(--tx-brand); }
-  .im-ix a:hover b svg { color: var(--tx-brand); transform: translateX(3px); }
-  /* 토큰 이름 읽는 법: 이름을 가운데 · 여백 넉넉히 */
-  .fd-rule { padding: 48px 20px 40px; }
-  @media (min-width: 768px) { .fd-rule { padding: 72px 56px 56px; } }
-  .fd-rule-name { font-size: 17px; } @media (min-width: 768px) { .fd-rule-name { font-size: 30px; } }
-  .fd-rule-parts { margin-top: 56px; row-gap: 28px; column-gap: 32px; }
-  /* 제목 단계: 큰 글자 148 → 쪽 제목 34 → 구역 제목 28 → 본문 16 */
-  @media (min-width: 768px) { main .h2 { font-size: 28px; } }
-  /* 지키는 것: 네 칸 여백 넉넉히 */
-  .pr-grid { gap: 16px; margin-top: 32px; }
-  .pr-grid > div { padding: 36px 32px 40px; }
-  .pr-grid > div > p + p { margin-top: 14px; line-height: 1.65; }
-  .fd-end { margin-top: 80px; padding: 40px clamp(20px,3vw,40px); background: #1c1c3a; color: #fff; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
-  .fd-end p { font-size: 18px; } .fd-end p span { display: block; margin-top: 4px; font-size: 15px; color: #c9c7d6; }
-  .fd-end a { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; background: #fff; color: #1c1c3a; font-weight: 700; border-radius: 8px; }
-  .fd-end a:hover { background: #e7e4fc; }
+@font-face { font-family: "FnGuideLogotype"; src: url("assets/fonts/FnGuide/FnGuideLogotype-Regular.woff2?v=1.34") format("woff2"), url("assets/fonts/FnGuide/FnGuideLogotype-Regular.woff?v=1.34") format("woff"); font-display: swap; }
+:root {
+  --paper: #fff; --field: #F4F2F1; --ink: #1C1C3A; --ink-2: #45435A;
+  --accent: #B9023D; --wr: #594fc8; --fn: #bf2b3a;
+  --brand: "FnGuideLogotype", serif;
+  --text: "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif;
+  --t-h2: clamp(28px, 2.6vw, 40px); --t-statement: clamp(22px, 2vw, 30px);
+  --m: clamp(16px, 2.4vw, 36px); --gap: clamp(96px, 12vw, 200px); --bar-h: 68px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--text); letter-spacing: -.01em; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.bar { position: sticky; top: 0; z-index: 10; height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--m); background: rgba(255,255,255,.92); backdrop-filter: blur(8px); }
+/* 로고: BIM 머리와 같게(FnGuide 로고 그림 + 전용서체 글자) */
+.mark { display: flex; align-items: baseline; gap: 10px; color: var(--ink-2); }
+.mark img { height: 22px; width: auto; display: block; transform: translateY(1.6%); }
+.mark span { font: 22px/1 var(--brand); white-space: nowrap; }
+.mark:hover { color: var(--ink); }
+.bar nav { display: flex; gap: 24px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.bar nav a:hover { color: var(--accent); }
+.bar nav .ext { display: inline-flex; align-items: center; gap: 4px; }
+
+.hero { min-height: calc(100svh - var(--bar-h)); display: grid; grid-template-rows: 1fr auto auto; padding-bottom: 36px; }
+.hero-stage { --sq: clamp(180px, 19vw, 300px); position: relative; height: clamp(300px, 46svh, 520px); overflow: hidden; align-self: center; }
+.square { position: absolute; left: 50%; top: 50%; width: var(--sq); height: var(--sq); transform: translate(-50%, -50%); background: var(--sqc, var(--accent)); transition: background-color 1.2s ease; }
+.line { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; pointer-events: none; }
+.line.paper { color: #fff; clip-path: inset(calc(50% - var(--sq) / 2) calc(50% - var(--sq) / 2)); }
+.track { display: flex; white-space: nowrap; font: 400 clamp(110px, 15vw, 230px)/1 var(--brand); letter-spacing: -.02em; animation: slide 60s linear infinite; will-change: transform; }
+.track span { display: inline-flex; align-items: center; }
+.track span::after { content: ""; width: .1em; height: .1em; border-radius: 50%; background: currentColor; margin: 0 .38em; transform: translateY(-.25em); }
+@keyframes slide { to { transform: translateX(-50%); } }
+.hero:hover .track { animation-play-state: paused; }
+.hero-copy { text-align: center; padding: 28px var(--m) 0; }
+.say { font: 600 var(--t-statement)/1.3 var(--text); letter-spacing: -.02em; }
+.fact { color: var(--ink-2); margin-top: 12px; }
+.hero-foot { display: flex; justify-content: center; gap: 12px; padding: 40px var(--m) 0; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; font-weight: 600; background: var(--field); }
+.btn i { width: 10px; height: 10px; display: inline-block; }
+.btn:hover { background: #EAE7E5; }
+
+.intro { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding: var(--gap) var(--m) 0; align-items: start; }
+.intro h2, .wrap h2 { font: 700 var(--t-h2)/1.25 var(--text); letter-spacing: -.02em; }
+.intro-head { grid-column: 1 / span 5; }
+.intro-head .sub { color: var(--ink-2); margin-top: 16px; }
+.intro-text { grid-column: 7 / span 6; }
+.statement { font: 500 var(--t-statement)/1.45 var(--text); letter-spacing: -.02em; }
+.aims { margin: 0; }
+.aims dt { font: 700 var(--t-statement)/1.3 var(--text); letter-spacing: -.02em; }
+.aims dt:not(:first-child) { margin-top: 36px; }
+.aims dd { margin: 10px 0 0; color: var(--ink-2); }
+.statement + .statement { margin-top: 24px; }
+.statement b { font-weight: 700; }
+
+.wrap { padding: var(--gap) var(--m) 0; }
+.wrap > .sub { color: var(--ink-2); margin-top: 12px; max-width: 46em; }
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.why > div { background: var(--field); padding: 32px 28px 36px; }
+.why h3 { font: 700 21px/1.35 var(--text); letter-spacing: -.02em; }
+.why ul { margin: 16px 0 0; padding: 0; list-style: none; color: var(--ink-2); }
+.why li { padding: 8px 0 0 14px; position: relative; }
+/* 서비스 색 견본 */
+.sw { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.sw > div { background: var(--field); }
+.sw .chip { height: 140px; display: flex; align-items: flex-end; padding: 20px 24px; color: #fff; font: 400 clamp(28px, 3vw, 40px)/1 var(--brand); }
+.sw .ramp { display: flex; height: 16px; } .sw .ramp i { flex: 1; }
+.sw .info { padding: 24px 24px 28px; }
+.sw dl { display: grid; grid-template-columns: 7em 1fr; gap: 8px 12px; margin: 0; }
+.sw dt { color: var(--ink-2); } .sw dd { margin: 0; font-variant-numeric: tabular-nums; }
+.sw .ex { margin-top: 24px; padding-top: 20px; border-top: 1px solid #EAE7E5; }
+.sw .ex .t { font: 400 28px/1.2 var(--brand); }
+.sw .ex .b { margin-top: 8px; }
+.sw .go { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; font-size: 15px; font-weight: 600; }
+.sw .go a { border-bottom: 1px solid currentColor; } .sw .go a:hover { color: var(--accent); }
+.why li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 5px; height: 5px; background: currentColor; }
+
+.svc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.svc a { display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(260px, 22vw, 340px); padding: 36px 36px 32px; color: #fff; transition: filter .2s; }
+.svc a:hover { filter: brightness(1.08); }
+.svc .wr { background: var(--wr); } .svc .fn { background: var(--fn); }
+.svc .body { display: contents; }
+.svc h3 .lt { font: 400 clamp(32px, 3.2vw, 48px)/1 var(--brand); letter-spacing: -.01em; font-synthesis: none; }
+.svc h3 { font: 700 var(--t-h2)/1.2 var(--text); letter-spacing: -.02em; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.svc h3 span { font-size: 16px; font-weight: 600; color: #fff; opacity: .85; white-space: nowrap; }
+.svc p { color: #fff; opacity: .9; margin-top: 40px; font-size: 18px; max-width: 30em; }
+
+/* 머리 그림자·꼬리: BIM 과 같게(떠 있을 때만 그림자, 어두운 꼬리가 본문 아래에서 드러남) */
+.bar { background: var(--paper); transition: box-shadow .3s cubic-bezier(.16, 1, .3, 1); }
+.bar.lift { box-shadow: 0 6px 18px -10px rgba(28, 28, 58, .25); }
+body { background: var(--ink); }
+main { background: var(--paper); position: relative; z-index: 2; padding-bottom: var(--gap); display: flow-root; }
+.foot { position: sticky; bottom: 0; z-index: 1; background: var(--ink); color: #fff; min-height: 86svh; display: grid; grid-template-rows: auto 1fr auto; padding: 48px var(--m) 24px; }
+.foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.foot-cols div { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.foot-cols b { color: #fff; margin-bottom: 6px; }
+.foot-cols a, .foot-cols span { color: #C5C3D6; padding: 2px 0; }
+.foot-cols a:hover { color: #fff; text-decoration: underline; }
+.foot :focus-visible { outline-color: #fff; }
+.foot-mark { grid-row: 3; padding-top: 48px; }
+.foot-mark img { width: 100%; height: auto; display: block; opacity: .1; }
+@media (max-width: 900px) { .foot-cols { grid-template-columns: 1fr 1fr; } }
+
+@media (max-width: 900px) {
+  .sw { grid-template-columns: 1fr; }
+  .intro-head, .intro-text { grid-column: 1 / -1; }
+  .intro-text { margin-top: 32px; }
+  .why, .svc { grid-template-columns: 1fr; }
+  .bar nav a:not(.ext) { display: none; }
+}
+@media (max-width: 640px) { .track { font-size: 34vw; } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; transform: translateX(calc(50vw - 25%)); } }
 </style>
 </head>
-<body data-page="home">
-<div id="app-header"></div>
-<div class="mx-auto flex max-w-page">
-  <aside id="app-side"></aside>
-  <main id="main" class="min-w-0 flex-1 px-4 py-12 md:px-12 lg:pt-6" tabindex="-1">
-    <div class="mx-auto max-w-content">
-      <div class="fd-hero">
-        <p class="hero-word" aria-hidden="true"><span>Wise</span><span>Report</span></p>
-        <h1 class="page-title">와이즈리포트 디자인시스템</h1>
-        <p class="lead">와이즈리포트 화면을 그릴 때 쓰는 색과 글자, 모서리, 부품을 한곳에 모았어요. 이름과 값은 피그마 원본과 똑같아요.</p>
-      </div>
+<body>
+<header class="bar">
+  <a href="index.html" class="mark" aria-label="FnGuide Design System 처음으로"><img src="assets/logos/fnguide.svg" alt="" width="116" height="22"><span>Design System</span></a>
+  <nav aria-label="주 메뉴">
+    <a href="wisereport.html">WiseReport</a>
+    <a href="fnguide.html">FnGuide.com</a>
+    <a class="ext" href="../index.html" target="_blank" rel="noopener" title="FnGuide Brand Identity (새 창)">Brand Identity<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+  </nav>
+</header>
 
-      <div class="fd-ramp" id="fd-ramp" role="group" aria-label="브랜드 색 iris-indigo 14단계 — 누르면 값 복사"></div>
-      <nav class="stat-band" id="stats" aria-label="토큰 수" style="margin-top:0"></nav>
-      <p class="fd-ramp-cap"><span><b>iris-indigo</b> 14단계 · 누르면 값이 복사돼요</span><span>브랜드 색 <b>700 · #594fc8</b></span></p>
-
-
-      <section aria-labelledby="value">
-        <h2 id="value" class="h2">이 디자인시스템이 지키는 것</h2>
-        <p class="desc">화면을 고민할 때 기준이 되는 네 가지예요. 자세한 이야기는 <a class="font-semibold text-tx-brand hover:underline" href="principle.html">Design Principles</a>에 있어요.</p>
-        <div class="pr-grid">
-          <div><p class="font-semibold">명확한 핵심 정보</p><p class="mt-1 text-[15px] text-tx-secondary">투자자가 먼저 확인할 지표를 위치와 글자 크기로 눈에 띄게 둬요.</p></div>
-          <div><p class="font-semibold">익숙한 사용자 경험</p><p class="mt-1 text-[15px] text-tx-secondary">상승은 빨강, 하락은 파랑처럼 국내 증시의 표기 관례와 익숙한 흐름을 따라요.</p></div>
-          <div><p class="font-semibold">신뢰받는 일관성</p><p class="mt-1 text-[15px] text-tx-secondary">같은 지표는 어느 화면에서나 같은 기준으로, 목표주가에는 출처와 기준일을 함께 보여 줘요.</p></div>
-          <div><p class="font-semibold">유연한 확장성</p><p class="mt-1 text-[15px] text-tx-secondary">역할이 같은 요소는 공통 컴포넌트를 조합해 새 콘텐츠를 담아요.</p></div>
-        </div>
-      </section>
-
-      <h2 id="explore" class="h2">둘러보기</h2>
-      <p class="desc">기초 값에서 시작해 글쓰기 규칙, 부품 순서로 쌓여 있어요.</p>
-      <div class="im-ix">
-        <section><h3>Foundations · 기초 값</h3>
-          <a href="design-token.html"><b>Design Tokens <i data-lucide="arrow-right"></i></b><span>실제 값이 Base 를 거쳐 Semantic 토큰이 되기까지</span></a>
-          <a href="palette.html"><b>Base Colors <i data-lucide="arrow-right"></i></b><span>메인 · 뉴트럴 · 서브 세 묶음의 뿌리 색</span></a>
-          <a href="color.html"><b>Semantic Colors <i data-lucide="arrow-right"></i></b><span>바탕 · 글자처럼 쓰임으로 이름 붙은 색</span></a>
-          <a href="typography.html"><b>Typography <i data-lucide="arrow-right"></i></b><span>Wanted Sans 한 가지로 만든 글자 스타일</span></a>
-          <a href="radius.html"><b>Corner Radius <i data-lucide="arrow-right"></i></b><span>카드 · 버튼 · 입력칸의 모서리</span></a>
-          <a href="shadow.html"><b>Shadows <i data-lucide="arrow-right"></i></b><span>뜨는 높이에 따라 달라지는 그림자</span></a>
-          <a href="blur.html"><b>Blur <i data-lucide="arrow-right"></i></b><span>유리처럼 비치거나 가리는 흐림</span></a>
-          <a href="gradient.html"><b>Gradients <i data-lucide="arrow-right"></i></b><span>차트 오름 · 내림 영역과 배너, 게이지</span></a>
-        </section>
-        <section><h3>Writing · 글과 숫자</h3>
-          <a href="writing.html"><b>UX Writing <i data-lucide="arrow-right"></i></b><span>버튼 · 안내 · 오류 문구를 한 사람이 쓴 것처럼</span></a>
-          <a href="formatting.html"><b>Data Formatting <i data-lucide="arrow-right"></i></b><span>금액 · 비율 · 날짜의 정렬 · 단위 · 부호와 색</span></a>
-        </section>
-        <section><h3>Components · 부품</h3>
-          <a href="components.html"><b>Components <i data-lucide="arrow-right"></i></b><span>여러 화면이 함께 쓰는 부품, 상태별로 눌러 보기</span></a>
-          <a href="patterns.html"><b>Screen Components <i data-lucide="arrow-right"></i></b><span>메인 · 리포트 · 결제 한 화면 전용 부품</span></a>
-          <a href="states.html"><b>Screen States <i data-lucide="arrow-right"></i></b><span>결과 없음 · 로그인 · 플랜 필요 · 오류 화면</span></a>
-        </section>
-      </div>
-
-      <h2 id="rule" class="h2">토큰 이름 읽는 법</h2>
-      <p class="desc">의미 색 이름은 <b class="text-tx-primary">부위 - 대상 - 변형 - 상태</b> 순서예요. 이름만 보고도 어디에 쓰는지 알 수 있어요.</p>
-      <div class="fd-rule mt-6 rounded-xl bg-bg-area">
-        <p class="fd-rule-name flex flex-wrap justify-center gap-x-1 font-mono font-semibold" aria-label="bg-btn-fill-primary-hover"><!-- taste-skill-ignore: 토큰 이름은 실제 코드라 고정폭 글꼴 -->
-          <span class="border-b-2 pb-0.5" style="border-color:#594fc8">bg</span><span class="text-tx-tertiary">-</span><span class="border-b-2 pb-0.5" style="border-color:#138a96">btn</span><span class="text-tx-tertiary">-</span><span class="border-b-2 pb-0.5" style="border-color:#ffa000">fill-primary</span><span class="text-tx-tertiary">-</span><span class="border-b-2 pb-0.5" style="border-color:#e75279">hover</span>
-        </p>
-        <dl class="fd-rule-parts grid grid-cols-2 gap-4 text-[15px] md:grid-cols-4">
-          <div><dt class="flex items-center gap-2 font-semibold"><span class="h-2 w-2 rounded-full" style="background:#594fc8"></span>부위</dt><dd class="mt-1 text-tx-secondary">bg 바탕 · tx 글자 · bd 테두리 · ic 아이콘 · divider 구분선</dd></div>
-          <div><dt class="flex items-center gap-2 font-semibold"><span class="h-2 w-2 rounded-full" style="background:#138a96"></span>대상</dt><dd class="mt-1 text-tx-secondary">btn 버튼 · input 입력 · ddl 펼침 목록 · 없으면 생략</dd></div>
-          <div><dt class="flex items-center gap-2 font-semibold"><span class="h-2 w-2 rounded-full" style="background:#ffa000"></span>변형</dt><dd class="mt-1 text-tx-secondary">fill 채움 · ot 테두리형 · primary · secondary</dd></div>
-          <div><dt class="flex items-center gap-2 font-semibold"><span class="h-2 w-2 rounded-full" style="background:#e75279"></span>상태</dt><dd class="mt-1 text-tx-secondary">hover · selected · disabled · 기본은 생략</dd></div>
-        </dl>
-      </div>
-
-      <section class="fd-start" aria-labelledby="start">
-        <h2 id="start" class="h2">어디서 시작할까요?</h2>
-        <p class="desc">하는 일에 맞춰 디자인시스템을 둘러보세요.</p>
-        <div class="ux-role">
-          <a href="components.html"><b><i data-lucide="pen-tool"></i>화면을 그려요</b><span>디자이너 · 부품의 상태와 쓰는 때를 먼저 보세요.</span><em>Components <i data-lucide="arrow-right"></i></em></a>
-          <a href="color.html"><b><i data-lucide="code-2"></i>화면을 만들어요</b><span>개발자 · 토큰 이름과 라이트 · 다크 값을 복사하세요.</span><em>Semantic Colors <i data-lucide="arrow-right"></i></em></a>
-          <a href="writing.html"><b><i data-lucide="type"></i>문구를 써요</b><span>기획 · 버튼과 안내, 오류 문구의 말투를 맞추세요.</span><em>UX Writing <i data-lucide="arrow-right"></i></em></a>
-        </div>
-      </section>
-
-      <div class="fd-end" id="source"><p>데이터는 와이즈리포트 디자인시스템 피그마 파일에서 가져왔어요.<span>둘이 다르게 보이면 디자인 파트에 문의해주세요.</span></p><a id="figma-link" target="_blank" rel="noopener noreferrer">피그마에서 열기 <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></div>
+<main>
+  <section class="hero">
+    <div class="hero-stage">
+      <div class="square" aria-hidden="true"></div>
+      <h1 class="line"><span class="track" id="t1"><span>Design System</span></span></h1>
+      <div class="line paper" aria-hidden="true"><span class="track" id="t2"></span></div>
     </div>
-  </main>
-</div>
-<script src="assets/vendor/lucide.min.js"></script>
-<script src="data/tokens.js?v=20261204l"></script>
-<script src="assets/app.js?v=20261204l"></script>
+    <div class="hero-copy">
+      <p class="say">서비스 화면의 기준, 이제 여기서 확인하세요.</p>
+      <p class="fact">브랜드 컬러 · 전용서체 · 컴포넌트 · 화면 구성 · 와이즈리포트와 FnGuide.com</p>
+    </div>
+    <div class="hero-foot">
+      <a class="btn" href="fnguide.html"><i style="background:var(--fn)"></i>FnGuide.com 디자인시스템</a>
+      <a class="btn" href="wisereport.html"><i style="background:var(--wr)"></i>WiseReport 디자인시스템</a>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="intro-head">
+      <h2>운영 목적</h2>
+      <p class="sub">Brand Identity Management의 연장선에서, 모든 서비스 화면의 기준을 세웁니다.</p>
+    </div>
+    <dl class="intro-text aims">
+      <dt>브랜드 정체성 구현</dt><dd>서비스별 고유 브랜드 컬러와 전용서체로 에프앤가이드의 브랜드 인상을 일관되게 드러냅니다.</dd>
+      <dt>익숙한 공통 경험</dt><dd>검색 · 표 · 차트처럼 공통으로 쓰이는 화면 요소는 어느 서비스에서나 같은 방식으로 사용하도록 설계합니다.</dd>
+      <dt>신규 · AI 서비스의 기준점</dt><dd>새 서비스를 기획하거나 AI로 화면을 만들 때 검증된 색상 · 서체 규칙과 컴포넌트를 재사용해, 반복 작업은 줄이고 화면 품질을 일정하게 유지합니다.</dd>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>브랜드에서 화면까지</h2>
+    <p class="sub">같은 컬러와 서체에서 출발해, 브랜드 자료부터 서비스 화면까지 인상이 끊기지 않게 합니다.</p>
+    <div class="why">
+      <div>
+        <h3>브랜드 컬러</h3>
+        <ul>
+          <li>Brand Identity는 서비스별 대표 색을, 디자인시스템은 그 색이 버튼 · 메뉴 · 강조에서 쓰이는 자리를 정합니다.</li>
+          <li>서비스마다 색은 달라도 bg-brand · tx-brand처럼 역할 이름은 같이 씁니다.</li>
+          <li>브랜드 색과 등락 · 오류 같은 정보 색을 나눠, 서비스를 옮겨 다녀도 뜻이 헷갈리지 않게 합니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>전용서체</h3>
+        <ul>
+          <li>서비스 이름 · 큰 제목 · 대표 숫자에는 전용서체 FnGuide Logotype을 씁니다.</li>
+          <li>본문 · 표 · 입력칸에는 화면용 서체(와이즈리포트 Wanted Sans, FnGuide.com Pretendard)를 씁니다.</li>
+          <li>서체 파일과 사용 규칙은 Brand Identity 페이지 한 곳에서 받습니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>AI 서비스 확장</h3>
+        <ul>
+          <li>토큰 값 · 컴포넌트 이름과 상태 · 실제 화면 예시를 AI가 읽을 수 있는 자료로 함께 둡니다.</li>
+          <li>AI가 만든 화면도 같은 규칙으로 색 대비 · 표기 · 출처 표시를 검수합니다.</li>
+          <li>한 서비스에서 검증한 컴포넌트를 다음 서비스가 이어받습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>서비스별 브랜드 컬러와 서체</h2>
+    <p class="sub">대표 색은 서비스마다 다르고, 큰 제목은 같은 전용서체로 씁니다. 본문은 서비스별 화면용 서체로 씁니다.</p>
+    <div class="sw">
+      <div>
+        <div class="chip" style="background:#d0414f;font-family:'Pretendard Variable',Pretendard,sans-serif;font-weight:700">에프앤가이드닷컴</div>
+        <div class="ramp" aria-hidden="true"><i style="background:#fcf3f5"></i><i style="background:#f2c3c7"></i><i style="background:#eba6ac"></i><i style="background:#e27d86"></i><i style="background:#dd646f"></i><i style="background:#d0414f"></i><i style="background:#bf2b3a"></i><i style="background:#9a232f"></i><i style="background:#752229"></i><i style="background:#591a20"></i></div>
+        <div class="info">
+          <dl><dt>대표 색</dt><dd>rose 500 · #d0414f</dd><dt>색 단계</dt><dd>rose 10단계</dd><dt>제목 서체</dt><dd>FnGuide Logotype</dd><dt>화면용 서체</dt><dd>Pretendard</dd></dl>
+          <div class="ex"><p class="t" style="color:#bf2b3a;font-family:'Pretendard Variable',Pretendard,sans-serif;font-weight:700">Pretendard</p><p class="b" style="font-family:'Pretendard Variable',Pretendard,sans-serif">종목별 컨센서스 · 2026.12.04 기준</p></div>
+          <p class="go"><a href="fn-palette.html">Base Colors</a><a href="fn-color.html">Colors</a><a href="fn-typography.html">Typography</a></p>
+        </div>
+      </div>
+      <div>
+        <div class="chip" style="background:#594fc8;font-family:'Wanted Sans Variable',sans-serif;font-weight:700">와이즈리포트</div>
+        <div class="ramp" aria-hidden="true"><i style="background:#f4f3fe"></i><i style="background:#e7e4fc"></i><i style="background:#d0cbf9"></i><i style="background:#b5adf6"></i><i style="background:#968bf2"></i><i style="background:#796aee"></i><i style="background:#594fc8"></i><i style="background:#3d38a1"></i><i style="background:#26257a"></i><i style="background:#181954"></i></div>
+        <div class="info">
+          <dl><dt>대표 색</dt><dd>iris-indigo 700 · #594fc8</dd><dt>색 단계</dt><dd>iris-indigo 10단계</dd><dt>제목 서체</dt><dd>FnGuide Logotype</dd><dt>화면용 서체</dt><dd>Wanted Sans</dd></dl>
+          <div class="ex"><p class="t" style="color:#594fc8;font-family:'Wanted Sans Variable',sans-serif;font-weight:700">Wanted Sans</p><p class="b" style="font-family:'Wanted Sans Variable',sans-serif">종목별 컨센서스 · 2026.12.04 기준</p></div>
+          <p class="go"><a href="palette.html">Base Colors</a><a href="color.html">Colors</a><a href="typography.html">Typography</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>서비스별 디자인시스템</h2>
+    <div class="svc">
+      <a class="fn" href="fnguide.html">
+        <div class="body"><h3><b class="lt">FnGuide.com</b> <span>바로가기</span></h3><p>투자 전문가를 위한 B2B 금융 데이터 서비스. Foundations · Components · Screen Components.</p></div>
+      </a>
+      <a class="wr" href="wisereport.html">
+        <div class="body"><h3><b class="lt">WiseReport</b> <span>바로가기</span></h3><p>개인투자자를 위한 리포트 서비스. Foundations · Components · Screen Components, 라이트 · 다크.</p></div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-cols">
+    <div><b>이 사이트</b><a href="index.html">처음</a><a href="wisereport.html">WiseReport 디자인시스템</a><a href="fnguide.html">FnGuide.com 디자인시스템</a></div>
+    <div><b>바로가기</b><a href="https://corp.fnguide.com/" target="_blank" rel="noopener">회사소개 (새 창)</a><a href="https://gw.fnguide.com/" target="_blank" rel="noopener">그룹웨어 (새 창)</a><a href="https://www.fnguide.com/" target="_blank" rel="noopener">FnGuide.com (새 창)</a><a href="../index.html" target="_blank" rel="noopener">FnGuide Brand Identity (새 창)</a></div>
+    <div><b>담당</b><span>웹&amp;모바일팀 디자인 파트</span></div>
+    <div><b>사내 전용</b><span>FnGuide 임직원만 사용할 수 있습니다.</span><span>site update 2026-12-04</span></div>
+  </div>
+  <div class="foot-mark" aria-hidden="true"><img src="assets/logos/fnguide-white.svg" alt=""></div>
+</footer>
+
 <script>
-(() => {
-  const steps = WR.base.filter(c => /^iris-indigo-\d+$/.test(c.name)).sort((a, b) => +a.name.split('-').pop() - +b.name.split('-').pop());
-  const L = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0); };
-  const onWhite = h => 1.05 / (L(h) + .05), onInk = h => (L(h) + .05) / (L('#17181c') + .05);
-  document.getElementById('fd-ramp').innerHTML = steps.map((c, i) => {
-    const st = c.name.split('-').pop(), dark = onWhite(c.light.hex) >= onInk(c.light.hex);
-    return `<button type="button" class="${st === '700' ? 'brand' : ''}" style="--h:${38 + i * 3.5}%;background:${c.light.hex};color:${dark ? '#fff' : '#17181c'}" data-copy="${c.light.hex}" aria-label="iris-indigo-${st} ${c.light.hex} 복사"><span>${st}</span><small>${c.light.hex}</small></button>`;
-  }).join('');
-  const items = [['색 토큰', WR.colors.length, 'color.html'], ['글자 스타일', WR.text.length, 'typography.html'], ['모서리', WR_RADIUS.length, 'radius.html'], ['그림자', WR_SHADOWS.length, 'shadow.html'], ['그라데이션', WR_GRADIENTS.length, 'gradient.html']];
-  document.getElementById('stats').innerHTML = items.map(([k, v, h]) => `<div><a href="${h}" aria-label="${k} ${v}개 — ${k} 쪽으로"><span class="k">${k}</span><span class="v">${v}</span></a></div>`).join('');
-  document.getElementById('figma-link').href = 'https://www.figma.com/design/' + WR_META.figmaFile + '/';
+// 흐르는 글자: 화면 폭을 두 번 넘게 채운 뒤 절반만큼 흘림(BIM 첫 화면과 같은 방식)
+(function () {
+  var t1 = document.getElementById('t1'), t2 = document.getElementById('t2');
+  var unit = t1.innerHTML, html = unit;
+  for (var i = 0; i < 7; i++) html += unit.replace('<span>', '<span aria-hidden="true">');
+  t1.innerHTML = html; t2.innerHTML = html;
+  // 네모 색: BIM 사업별 컬러 중 무작위(바로 전 색과 겹치지 않게). 움직임 줄이기 설정이면 처음 한 번만
+  var C = ["#B9023D", "#94243A", "#1C1C3A", "#0C3178", "#45B792", "#594FC8", "#2457C5"];
+  var sq = document.querySelector(".square"), last = -1;
+  function pick() { var i; do { i = Math.floor(Math.random() * C.length); } while (i === last); last = i; sq.style.setProperty("--sqc", C[i]); }
+  pick();
+  var bar = document.querySelector(".bar");
+  addEventListener("scroll", function () { bar.classList.toggle("lift", scrollY > 8); }, { passive: true });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(pick, 2400);
 })();
 </script>
 </body>

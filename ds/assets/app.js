@@ -5,7 +5,7 @@ window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래�
   // 위 메뉴 = 구역. 왼쪽 메뉴는 지금 구역 것만 보여 줌(SEED 처럼, 2026-11-30)
   // 서비스 고르기(12-02 사용자): 위 메뉴 첫 칸을 펼침 목록으로 — WiseReport · FnGuide.com(시험, 준비 중 쪽)
   const SERVICES = [
-    { key: 'start', label: 'WiseReport', href: 'index.html' },
+    { key: 'start', label: 'WiseReport', href: 'wisereport.html' },
     { key: 'fnguide', label: 'FnGuide.com', href: 'fnguide.html' },
   ];
   // FnGuide.com 도 위 메뉴 구조는 같게(12-02 사용자). 시험이라 구역마다 fnguide.html?sec= 준비 중 쪽
@@ -17,7 +17,7 @@ window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래�
   const KO = { 'Foundations': '파운데이션', 'Components': '컴포넌트', 'Screen Components': '스크린 컴포넌트' };
   const ko = t => KO[t.label] || t.label;
   const TOP = [
-    { key: 'start', label: 'WiseReport', href: 'index.html', ids: ['home', 'principle', 'changelog'] },
+    { key: 'start', label: 'WiseReport', href: 'wisereport.html', ids: ['home', 'principle', 'changelog'] },
     { key: 'foundations', label: 'Foundations', href: 'foundations.html', ids: ['foundations', 'design-token', 'color', 'palette', 'typography', 'radius', 'shadow', 'blur', 'gradient', 'writing', 'formatting'] },
     { key: 'components', label: 'Components', href: 'components.html', ids: ['components', 'component'] },
     // 페이지별 부품(SEED 의 Patterns 처럼 위 메뉴를 따로, 2026-12-01 사용자). 상세는 component.html 을 같이 쓰고, 묶음 tier 로 구역을 정함
@@ -57,7 +57,7 @@ window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래�
       return out;
     })(),
     start: [{ items: [
-      { id: 'home', label: 'Overview', href: 'index.html' }, // 옛 이름 「소개」 — 다른 구역 Overview 와 맞춤(사용자, 2026-12-01)
+      { id: 'home', label: 'Overview', href: 'wisereport.html' }, // 옛 이름 「소개」 — 다른 구역 Overview 와 맞춤(사용자, 2026-12-01)
       { id: 'principle', label: 'Design Principles', href: 'principle.html' }, // 디자인 시스템 원칙(2026-12-01, 쏘카프레임 참고). 12-02 사용자: Overview 다음으로
       { id: 'changelog', label: 'Changelog', href: 'changelog.html' },
     ] }],
@@ -148,7 +148,7 @@ window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래�
     <div class="mx-auto flex h-16 max-w-page items-center gap-4 px-4 md:gap-8 md:pl-[0.8rem] md:pr-6">
       <button id="menu-open" class="icon-btn -ml-2 lg:hidden" aria-label="메뉴 열기" aria-controls="app-side" aria-expanded="false"><i data-lucide="menu" class="h-5 w-5"></i></button>
       <!-- 넓은 화면: 위 메뉴 첫 글자를 본문 시작선에 맞춤 = 옆 메뉴 240 + 본문 여백 48 − 머리 왼쪽 여백 12.8(0.8rem) − 사이 32 (2026-12-01 · 12-03 사용자) -->
-      <a href="${FN ? 'fnguide.html' : 'index.html'}" class="flex shrink-0 items-center gap-2 lg:w-[243.2px]" aria-label="${FN ? 'FnGuide.com 디자인시스템 처음으로' : '와이즈리포트 디자인시스템 처음으로'}">
+      <a href="${FN ? 'fnguide.html' : 'wisereport.html'}" class="flex shrink-0 items-center gap-2 lg:w-[243.2px]" aria-label="${FN ? 'FnGuide.com 디자인시스템 처음으로' : '와이즈리포트 디자인시스템 처음으로'}">
         <span class="text-[22px] font-normal leading-none tracking-tight lg:text-[31px]"><span class="text-tx-brand">Design</span> <span class="logo-sys">System</span></span>
       </a>
       <span class="hd-svc-name -ml-2 whitespace-nowrap text-[14px] font-semibold text-tx-secondary lg:hidden">${svc.label}</span>

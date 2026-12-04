@@ -61,7 +61,7 @@
     ['Screen Components', 'fn-patterns.html', 'screen components 화면 부품 페이지 부품 패턴 patterns'],
     ['Screen States', 'fn-states.html', '상태 화면 빈 화면 결과 없음 데이터 없음 로그인 이용권 구독 권한 오류 에러 404 403 500 로딩 empty'],
   ] : [ // 이름 · 순서는 메뉴(app.js NAV)와 같게(12-02 사용자)
-    ['Overview', 'index.html', 'home 소개 시작 디자인시스템 overview'],
+    ['Overview', 'wisereport.html', 'home 소개 시작 디자인시스템 overview'],
     ['Design Principles', 'principle.html', 'principle 원칙 디자인 원칙 핵심 가치 기대 효과 핵심 정보의 우선순위 명확한 핵심 정보 익숙한 표기와 탐색 방식 익숙한 사용자 경험 일관된 표기와 명확한 출처 신뢰를 주는 일관성 신뢰받는 일관성 재사용할 수 있는 화면 구성 직관적인 맥락 검증된 익숙함 일관성 확장성'],
     ['Changelog', 'changelog.html', 'changelog 변경 기록'],
     ['Foundations', 'foundations.html', 'foundations overview 기초 개요'],

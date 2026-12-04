@@ -60,7 +60,7 @@
     <ul class="mt-4 space-y-2 text-[16px] text-tx-secondary">
       <li>· 색은 피그마 토큰 묶음 <span class="font-mono text-[14px]">wisereport</span> 에 라이트 · 다크 두 모드로 들어 있어요. Base 는 <span class="font-mono text-[14px]">base/…</span>, Semantic 은 <span class="font-mono text-[14px]">semantic/…</span> 폴더예요.</li>
       <li>· 모서리는 토큰 묶음 <span class="font-mono text-[14px]">wisereport-size</span> 에 있어요.</li>
-      <li>· 이름은 <b class="text-tx-primary">부위 - 대상 - 변형 - 상태</b> 순서예요. 자세한 읽는 법은 <a class="text-tx-brand underline underline-offset-4" href="index.html#rule">소개 쪽</a>에 있어요.</li>
+      <li>· 이름은 <b class="text-tx-primary">부위 - 대상 - 변형 - 상태</b> 순서예요. 자세한 읽는 법은 <a class="text-tx-brand underline underline-offset-4" href="wisereport.html#rule">소개 쪽</a>에 있어요.</li>
     </ul>`;
   buildToc(); icons();
 })();
