@@ -1,5 +1,5 @@
 // 와이즈리포트 디자인시스템 사이트 — 공통 틀(머리·왼쪽 메뉴·목차)과 도우미
-window.DS_V = '20261204n';
+window.DS_V = '20261204p';
 window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래에 피그마에서 뽑은 날과 나눠 보임 // 자료·도구 판 번호 한 곳(S-23). 고치면 쪽 <script ?v=> 도 scripts 로 같이
 (function () {
   // 위 메뉴 = 구역. 왼쪽 메뉴는 지금 구역 것만 보여 줌(SEED 처럼, 2026-11-30)
@@ -148,7 +148,7 @@ window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래�
     <div class="mx-auto flex h-16 max-w-page items-center gap-4 px-4 md:gap-8 md:pl-[0.8rem] md:pr-6">
       <button id="menu-open" class="icon-btn -ml-2 lg:hidden" aria-label="메뉴 열기" aria-controls="app-side" aria-expanded="false"><i data-lucide="menu" class="h-5 w-5"></i></button>
       <!-- 넓은 화면: 위 메뉴 첫 글자를 본문 시작선에 맞춤 = 옆 메뉴 240 + 본문 여백 48 − 머리 왼쪽 여백 12.8(0.8rem) − 사이 32 (2026-12-01 · 12-03 사용자) -->
-      <a href="${FN ? 'fnguide.html' : 'wisereport.html'}" class="flex shrink-0 items-center gap-2 lg:w-[243.2px]" aria-label="${FN ? 'FnGuide.com 디자인시스템 처음으로' : '와이즈리포트 디자인시스템 처음으로'}">
+      <a href="index.html" class="flex shrink-0 items-center gap-2 lg:w-[243.2px]" aria-label="FnGuide 디자인시스템 처음으로">
         <span class="text-[22px] font-normal leading-none tracking-tight lg:text-[31px]"><span class="text-tx-brand">Design</span> <span class="logo-sys">System</span></span>
       </a>
       <span class="hd-svc-name -ml-2 whitespace-nowrap text-[14px] font-semibold text-tx-secondary lg:hidden">${svc.label}</span>
@@ -264,7 +264,7 @@ window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래�
   // 쪽 아래
   const main = document.getElementById('main');
   main.insertAdjacentHTML('beforeend', `<footer class="mx-auto mt-24 flex max-w-content flex-wrap justify-between gap-2 border-t border-bd-light pt-6 text-[14px] text-tx-tertiary">
-    <span class="flex flex-wrap gap-x-4"><span class="font-semibold text-tx-secondary">${FN ? 'FnGuide.com 디자인시스템' : '와이즈리포트 디자인시스템'}</span><span>figma <span class="tabular-nums">${esc(FN && window.FN_META ? FN_META.asof : WR_META.asof)}</span> · site update <span class="tabular-nums">${window.DS_UPDATED}</span></span></span><a href="../index.html" class="inline-flex items-center gap-1 font-semibold text-tx-secondary transition-colors hover:text-tx-brand" title="FnGuide Brand Identity">FnGuide Brand Identity<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a></footer>`);
+    <span class="flex flex-wrap gap-x-4"><span class="font-semibold text-tx-secondary">${FN ? 'FnGuide.com 디자인시스템' : '와이즈리포트 디자인시스템'}</span><span>figma <span class="tabular-nums">${esc(FN && window.FN_META ? FN_META.asof : WR_META.asof)}</span> · site update <span class="tabular-nums">${window.DS_UPDATED}</span></span></span><a href="../index.html" class="inline-flex items-center gap-1 font-semibold text-tx-secondary transition-colors hover:text-[#B9023D]" title="FnGuide Brand Identity">FnGuide Brand Identity<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a></footer>`);
 
   // 주소 #이름 → 그 자리로 옮겨 가 잠깐 강조
   let revealed = false;
