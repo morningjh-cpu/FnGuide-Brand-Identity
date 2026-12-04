@@ -1,5 +1,5 @@
 // 와이즈리포트 디자인시스템 사이트 — 공통 틀(머리·왼쪽 메뉴·목차)과 도우미
-window.DS_V = '20261204l';
+window.DS_V = '20261204n';
 window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래에 피그마에서 뽑은 날과 나눠 보임 // 자료·도구 판 번호 한 곳(S-23). 고치면 쪽 <script ?v=> 도 scripts 로 같이
 (function () {
   // 위 메뉴 = 구역. 왼쪽 메뉴는 지금 구역 것만 보여 줌(SEED 처럼, 2026-11-30)
@@ -163,7 +163,7 @@ window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래�
         ${MENU.slice(1).map(t => `<a class="hd-link" href="${t.href}" ${isTop(t) ? 'aria-current="page"' : ''}>${ko(t)}</a>`).join('')}
       </nav>
       <div class="ml-auto flex items-center gap-2">
-        <a href="../index.html" target="_blank" rel="noopener" class="hd-bim mr-2 hidden items-center gap-1 whitespace-nowrap px-1 text-[15px] font-semibold text-tx-secondary transition-colors hover:text-tx-brand md:inline-flex" title="FnGuide Brand Identity (새 창)">Brand Identity<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a>
+        <a href="../index.html" class="hd-bim mr-2 hidden items-center gap-1 whitespace-nowrap px-1 text-[15px] font-semibold text-[#B9023D] underline-offset-4 hover:underline xl:inline-flex" title="FnGuide Brand Identity">FnGuide Brand Identity<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a>
         <button id="search-open" class="icon-btn sm:hidden" aria-label="찾기 열기" aria-controls="gsearch" aria-expanded="false"><i data-lucide="search" class="h-[18px] w-[18px]"></i></button>
         <form id="gsearch" class="search-box relative hidden h-9 w-56 items-center gap-2 bg-bg-secondary px-3 text-tx-tertiary sm:flex" role="search">
           <i data-lucide="search" class="h-4 w-4 shrink-0"></i>
@@ -264,7 +264,7 @@ window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래�
   // 쪽 아래
   const main = document.getElementById('main');
   main.insertAdjacentHTML('beforeend', `<footer class="mx-auto mt-24 flex max-w-content flex-wrap justify-between gap-2 border-t border-bd-light pt-6 text-[14px] text-tx-tertiary">
-    <span class="flex flex-wrap gap-x-4"><span class="font-semibold text-tx-secondary">${FN ? 'FnGuide.com 디자인시스템' : '와이즈리포트 디자인시스템'}</span><span>figma <span class="tabular-nums">${esc(FN && window.FN_META ? FN_META.asof : WR_META.asof)}</span> · site update <span class="tabular-nums">${window.DS_UPDATED}</span></span></span><a href="../index.html" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-semibold text-tx-secondary transition-colors hover:text-tx-brand" title="FnGuide Brand Identity (새 창)">FnGuide Brand Identity<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a></footer>`);
+    <span class="flex flex-wrap gap-x-4"><span class="font-semibold text-tx-secondary">${FN ? 'FnGuide.com 디자인시스템' : '와이즈리포트 디자인시스템'}</span><span>figma <span class="tabular-nums">${esc(FN && window.FN_META ? FN_META.asof : WR_META.asof)}</span> · site update <span class="tabular-nums">${window.DS_UPDATED}</span></span></span><a href="../index.html" class="inline-flex items-center gap-1 font-semibold text-tx-secondary transition-colors hover:text-tx-brand" title="FnGuide Brand Identity">FnGuide Brand Identity<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a></footer>`);
 
   // 주소 #이름 → 그 자리로 옮겨 가 잠깐 강조
   let revealed = false;
