@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FnGuide Design System</title>
+<meta name="description" content="FnGuide 서비스 디자인시스템 — 와이즈리포트 · FnGuide.com">
+<!-- 2026-12-04 사용자: 디자인시스템 인트로(새 첫 화면), BIM 첫 화면 짜임을 따름. 옛 와이즈 첫 화면은 wisereport.html.
+     글: 사용자가 쓴 운영 목적 문장 바탕 → plan/phase-8/11 -->
+<link rel="icon" href="assets/favicon/wr.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
+<link rel="stylesheet" href="assets/fonts/wanted-sans/WantedSansVariable.css">
+<style>
+@font-face { font-family: "FnGuideLogotype"; src: url("assets/fonts/FnGuide/FnGuideLogotype-Regular.woff2?v=1.34") format("woff2"), url("assets/fonts/FnGuide/FnGuideLogotype-Regular.woff?v=1.34") format("woff"); font-display: swap; }
+:root {
+  --paper: #fff; --field: #F4F2F1; --ink: #1C1C3A; --ink-2: #45435A;
+  --accent: #B9023D; --wr: #594fc8; --fn: #bf2b3a;
+  --brand: "FnGuideLogotype", serif;
+  --text: "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif;
+  --t-h2: clamp(28px, 2.6vw, 40px); --t-statement: clamp(22px, 2vw, 30px);
+  --m: clamp(16px, 2.4vw, 36px); --gap: clamp(96px, 12vw, 200px); --bar-h: 68px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--text); letter-spacing: -.01em; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.bar { position: sticky; top: 0; z-index: 10; height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--m); background: rgba(255,255,255,.92); backdrop-filter: blur(8px); }
+/* 로고: BIM 머리와 같게(FnGuide 로고 그림 + 전용서체 글자) */
+.mark { display: flex; align-items: baseline; gap: 10px; color: var(--ink-2); }
+.mark img { height: 22px; width: auto; display: block; transform: translateY(1.6%); }
+.mark span { font: 22px/1 var(--brand); white-space: nowrap; }
+.mark:hover { color: var(--ink); }
+.bar nav { display: flex; gap: 24px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.bar nav a:hover { color: var(--accent); }
+.bar nav .ext { display: inline-flex; align-items: center; gap: 4px; }
+
+.hero { min-height: calc(100svh - var(--bar-h)); display: grid; grid-template-rows: 1fr auto auto; padding-bottom: 36px; }
+.hero-stage { --sq: clamp(180px, 19vw, 300px); position: relative; height: max(clamp(300px, 46svh, 520px), calc(var(--sq) * 1.5)); overflow: hidden; align-self: center; }
+.hero-shape { position: absolute; inset: 0; pointer-events: none; background: var(--shape-color, var(--accent)); clip-path: var(--shape-clip, inset(calc(50% - var(--sq) / 2) calc(50% - var(--sq) / 2))); }
+.line { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; pointer-events: none; }
+.line.paper { color: #fff; }
+.track { display: flex; white-space: nowrap; font: 400 clamp(110px, 15vw, 230px)/1 var(--brand); letter-spacing: -.02em; animation: slide 60s linear infinite; will-change: transform; }
+.track span { display: inline-flex; align-items: center; }
+.track span::after { content: ""; width: .1em; height: .1em; border-radius: 50%; background: currentColor; margin: 0 .38em; transform: translateY(-.25em); }
+@keyframes slide { to { transform: translateX(-50%); } }
+.hero:hover .track { animation-play-state: paused; }
+.hero-copy { text-align: center; padding: 28px var(--m) 0; }
+.say { font: 600 var(--t-statement)/1.3 var(--text); letter-spacing: -.02em; }
+.fact { color: var(--ink-2); margin-top: 12px; }
+.hero-foot { display: flex; justify-content: center; gap: 12px; padding: 40px var(--m) 0; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; font-weight: 600; background: var(--field); }
+.btn i { width: 10px; height: 10px; display: inline-block; }
+.btn:hover { background: #EAE7E5; }
+
+.intro { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding: var(--gap) var(--m) 0; align-items: start; }
+.intro h2, .wrap h2 { font: 700 var(--t-h2)/1.25 var(--text); letter-spacing: -.02em; }
+.intro-head { grid-column: 1 / span 5; }
+.intro-head .sub { color: var(--ink-2); margin-top: 16px; }
+.intro-text { grid-column: 7 / span 6; }
+.statement { font: 500 var(--t-statement)/1.45 var(--text); letter-spacing: -.02em; }
+.aims { margin: 0; }
+.aims dt { font: 700 var(--t-statement)/1.3 var(--text); letter-spacing: -.02em; }
+.aims dt:not(:first-child) { margin-top: 36px; }
+.aims dd { margin: 10px 0 0; color: var(--ink-2); }
+.statement + .statement { margin-top: 24px; }
+.statement b { font-weight: 700; }
+
+.wrap { padding: var(--gap) var(--m) 0; }
+.wrap > .sub { color: var(--ink-2); margin-top: 12px; max-width: 46em; }
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.why > div { background: var(--field); padding: 32px 28px 36px; }
+.why h3 { font: 700 21px/1.35 var(--text); letter-spacing: -.02em; }
+.why ul { margin: 16px 0 0; padding: 0; list-style: none; color: var(--ink-2); }
+.why li { padding: 8px 0 0 14px; position: relative; }
+/* 서비스 색 견본 */
+.sw { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.sw > div { background: var(--field); }
+.sw .chip { height: 140px; display: flex; align-items: flex-end; padding: 20px 24px; color: #fff; font: 400 clamp(28px, 3vw, 40px)/1 var(--brand); }
+.sw .ramp { display: flex; height: 16px; } .sw .ramp i { flex: 1; }
+.sw .info { padding: 24px 24px 28px; }
+.sw dl { display: grid; grid-template-columns: 7em 1fr; gap: 8px 12px; margin: 0; }
+.sw dt { color: var(--ink-2); } .sw dd { margin: 0; font-variant-numeric: tabular-nums; }
+.sw .ex { margin-top: 24px; padding-top: 20px; border-top: 1px solid #EAE7E5; }
+.sw .ex .t { font: 400 28px/1.2 var(--brand); }
+.sw .ex .b { margin-top: 8px; }
+.sw .go { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; font-size: 15px; font-weight: 600; }
+.sw .go a { border-bottom: 1px solid currentColor; } .sw .go a:hover { color: var(--accent); }
+.why li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 5px; height: 5px; background: currentColor; }
+
+.svc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.svc a { display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(260px, 22vw, 340px); padding: 36px 36px 32px; color: #fff; transition: filter .2s; }
+.svc a:hover { filter: brightness(1.08); }
+.svc .wr { background: var(--wr); } .svc .fn { background: var(--fn); }
+.svc .body { display: contents; }
+.svc h3 .lt { font: 400 clamp(32px, 3.2vw, 48px)/1 var(--brand); letter-spacing: -.01em; font-synthesis: none; }
+.svc h3 { font: 700 var(--t-h2)/1.2 var(--text); letter-spacing: -.02em; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.svc h3 span { font-size: 16px; font-weight: 600; color: #fff; opacity: .85; white-space: nowrap; }
+.svc p { color: #fff; opacity: .9; margin-top: 40px; font-size: 18px; max-width: 30em; }
+
+/* 머리 그림자·꼬리: BIM 과 같게(떠 있을 때만 그림자, 어두운 꼬리가 본문 아래에서 드러남) */
+.bar { background: var(--paper); transition: box-shadow .3s cubic-bezier(.16, 1, .3, 1); }
+.bar.lift { box-shadow: 0 6px 18px -10px rgba(28, 28, 58, .25); }
+body { background: var(--ink); }
+main { background: var(--paper); position: relative; z-index: 2; padding-bottom: var(--gap); display: flow-root; }
+.foot { position: sticky; bottom: 0; z-index: 1; background: var(--ink); color: #fff; min-height: 86svh; display: grid; grid-template-rows: auto 1fr auto; padding: 48px var(--m) 24px; }
+.foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.foot-cols div { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.foot-cols b { color: #fff; margin-bottom: 6px; }
+.foot-cols a, .foot-cols span { color: #C5C3D6; padding: 2px 0; }
+.foot-cols a:hover { color: #fff; text-decoration: underline; }
+.foot :focus-visible { outline-color: #fff; }
+.foot-mark { grid-row: 3; padding-top: 48px; }
+.foot-mark img { width: 100%; height: auto; display: block; opacity: .1; }
+@media (max-width: 900px) { .foot-cols { grid-template-columns: 1fr 1fr; } }
+
+@media (max-width: 900px) {
+  .sw { grid-template-columns: 1fr; }
+  .intro-head, .intro-text { grid-column: 1 / -1; }
+  .intro-text { margin-top: 32px; }
+  .why, .svc { grid-template-columns: 1fr; }
+  .bar nav a:not(.ext) { display: none; }
+}
+@media (max-width: 640px) { .track { font-size: 34vw; } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; transform: translateX(calc(50vw - 25%)); } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="index.html" class="mark" aria-label="FnGuide Design System 처음으로"><img src="assets/logos/fnguide.svg" alt="" width="116" height="22"><span>Design System</span></a>
+  <nav aria-label="주 메뉴">
+    <a href="wisereport.html">WiseReport</a>
+    <a href="fnguide.html">FnGuide.com</a>
+    <a class="ext" href="../index.html" target="_blank" rel="noopener" title="FnGuide Brand Identity (새 창)">Brand Identity<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-stage">
+      <h1 class="line"><span class="track" id="t1"><span>Design System</span></span></h1>
+      <div class="hero-shape" aria-hidden="true">
+        <div class="line paper"><span class="track" id="t2"></span></div>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <p class="say">서비스 화면의 기준, 이제 여기서 확인하세요.</p>
+      <p class="fact">브랜드 컬러 · 전용서체 · 컴포넌트 · 화면 구성 · 와이즈리포트와 FnGuide.com</p>
+    </div>
+    <div class="hero-foot">
+      <a class="btn" href="fnguide.html"><i style="background:var(--fn)"></i>FnGuide.com 디자인시스템</a>
+      <a class="btn" href="wisereport.html"><i style="background:var(--wr)"></i>WiseReport 디자인시스템</a>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="intro-head">
+      <h2>운영 목적</h2>
+      <p class="sub">Brand Identity Management의 연장선에서, 모든 서비스 화면의 기준을 세웁니다.</p>
+    </div>
+    <dl class="intro-text aims">
+      <dt>브랜드 정체성 구현</dt><dd>서비스별 고유 브랜드 컬러와 전용서체로 에프앤가이드의 브랜드 인상을 일관되게 드러냅니다.</dd>
+      <dt>익숙한 공통 경험</dt><dd>검색 · 표 · 차트처럼 공통으로 쓰이는 화면 요소는 어느 서비스에서나 같은 방식으로 사용하도록 설계합니다.</dd>
+      <dt>신규 · AI 서비스의 기준점</dt><dd>새 서비스를 기획하거나 AI로 화면을 만들 때 검증된 색상 · 서체 규칙과 컴포넌트를 재사용해, 반복 작업은 줄이고 화면 품질을 일정하게 유지합니다.</dd>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>브랜드에서 화면까지</h2>
+    <p class="sub">같은 컬러와 서체에서 출발해, 브랜드 자료부터 서비스 화면까지 인상이 끊기지 않게 합니다.</p>
+    <div class="why">
+      <div>
+        <h3>브랜드 컬러</h3>
+        <ul>
+          <li>Brand Identity는 서비스별 대표 색을, 디자인시스템은 그 색이 버튼 · 메뉴 · 강조에서 쓰이는 자리를 정합니다.</li>
+          <li>서비스마다 색은 달라도 bg-brand · tx-brand처럼 역할 이름은 같이 씁니다.</li>
+          <li>브랜드 색과 등락 · 오류 같은 정보 색을 나눠, 서비스를 옮겨 다녀도 뜻이 헷갈리지 않게 합니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>전용서체</h3>
+        <ul>
+          <li>서비스 이름 · 큰 제목 · 대표 숫자에는 전용서체 FnGuide Logotype을 씁니다.</li>
+          <li>본문 · 표 · 입력칸에는 화면용 서체(와이즈리포트 Wanted Sans, FnGuide.com Pretendard)를 씁니다.</li>
+          <li>서체 파일과 사용 규칙은 Brand Identity 페이지 한 곳에서 받습니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>AI 서비스 확장</h3>
+        <ul>
+          <li>토큰 값 · 컴포넌트 이름과 상태 · 실제 화면 예시를 AI가 읽을 수 있는 자료로 함께 둡니다.</li>
+          <li>AI가 만든 화면도 같은 규칙으로 색 대비 · 표기 · 출처 표시를 검수합니다.</li>
+          <li>한 서비스에서 검증한 컴포넌트를 다음 서비스가 이어받습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>서비스별 브랜드 컬러와 서체</h2>
+    <p class="sub">대표 색은 서비스마다 다르고, 큰 제목은 같은 전용서체로 씁니다. 본문은 서비스별 화면용 서체로 씁니다.</p>
+    <div class="sw">
+      <div>
+        <div class="chip" style="background:#d0414f;font-family:'Pretendard Variable',Pretendard,sans-serif;font-weight:700">에프앤가이드닷컴</div>
+        <div class="ramp" aria-hidden="true"><i style="background:#fcf3f5"></i><i style="background:#f2c3c7"></i><i style="background:#eba6ac"></i><i style="background:#e27d86"></i><i style="background:#dd646f"></i><i style="background:#d0414f"></i><i style="background:#bf2b3a"></i><i style="background:#9a232f"></i><i style="background:#752229"></i><i style="background:#591a20"></i></div>
+        <div class="info">
+          <dl><dt>대표 색</dt><dd>rose 500 · #d0414f</dd><dt>색 단계</dt><dd>rose 10단계</dd><dt>제목 서체</dt><dd>FnGuide Logotype</dd><dt>화면용 서체</dt><dd>Pretendard</dd></dl>
+          <div class="ex"><p class="t" style="color:#bf2b3a;font-family:'Pretendard Variable',Pretendard,sans-serif;font-weight:700">Pretendard</p><p class="b" style="font-family:'Pretendard Variable',Pretendard,sans-serif">종목별 컨센서스 · 2026.12.04 기준</p></div>
+          <p class="go"><a href="fn-palette.html">Base Colors</a><a href="fn-color.html">Colors</a><a href="fn-typography.html">Typography</a></p>
+        </div>
+      </div>
+      <div>
+        <div class="chip" style="background:#594fc8;font-family:'Wanted Sans Variable',sans-serif;font-weight:700">와이즈리포트</div>
+        <div class="ramp" aria-hidden="true"><i style="background:#f4f3fe"></i><i style="background:#e7e4fc"></i><i style="background:#d0cbf9"></i><i style="background:#b5adf6"></i><i style="background:#968bf2"></i><i style="background:#796aee"></i><i style="background:#594fc8"></i><i style="background:#3d38a1"></i><i style="background:#26257a"></i><i style="background:#181954"></i></div>
+        <div class="info">
+          <dl><dt>대표 색</dt><dd>iris-indigo 700 · #594fc8</dd><dt>색 단계</dt><dd>iris-indigo 10단계</dd><dt>제목 서체</dt><dd>FnGuide Logotype</dd><dt>화면용 서체</dt><dd>Wanted Sans</dd></dl>
+          <div class="ex"><p class="t" style="color:#594fc8;font-family:'Wanted Sans Variable',sans-serif;font-weight:700">Wanted Sans</p><p class="b" style="font-family:'Wanted Sans Variable',sans-serif">종목별 컨센서스 · 2026.12.04 기준</p></div>
+          <p class="go"><a href="palette.html">Base Colors</a><a href="color.html">Colors</a><a href="typography.html">Typography</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>서비스별 디자인시스템</h2>
+    <div class="svc">
+      <a class="fn" href="fnguide.html">
+        <div class="body"><h3><b class="lt">FnGuide.com</b> <span>바로가기</span></h3><p>투자 전문가를 위한 B2B 금융 데이터 서비스. Foundations · Components · Screen Components.</p></div>
+      </a>
+      <a class="wr" href="wisereport.html">
+        <div class="body"><h3><b class="lt">WiseReport</b> <span>바로가기</span></h3><p>개인투자자를 위한 리포트 서비스. Foundations · Components · Screen Components, 라이트 · 다크.</p></div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-cols">
+    <div><b>이 사이트</b><a href="index.html">처음</a><a href="wisereport.html">WiseReport 디자인시스템</a><a href="fnguide.html">FnGuide.com 디자인시스템</a></div>
+    <div><b>바로가기</b><a href="https://corp.fnguide.com/" target="_blank" rel="noopener">회사소개 (새 창)</a><a href="https://gw.fnguide.com/" target="_blank" rel="noopener">그룹웨어 (새 창)</a><a href="https://www.fnguide.com/" target="_blank" rel="noopener">FnGuide.com (새 창)</a><a href="../index.html" target="_blank" rel="noopener">FnGuide Brand Identity (새 창)</a></div>
+    <div><b>담당</b><span>웹&amp;모바일팀 디자인 파트</span></div>
+    <div><b>사내 전용</b><span>FnGuide 임직원만 사용할 수 있습니다.</span><span>site update 2026-12-04</span></div>
+  </div>
+  <div class="foot-mark" aria-hidden="true"><img src="assets/logos/fnguide-white.svg" alt=""></div>
+</footer>
+
+<script>
+// 흐르는 글자: 화면 폭을 두 번 넘게 채운 뒤 절반만큼 흘림(BIM 첫 화면과 같은 방식)
+(function () {
+  var t1 = document.getElementById('t1'), t2 = document.getElementById('t2');
+  var unit = t1.innerHTML, html = unit;
+  for (var i = 0; i < 7; i++) html += unit.replace('<span>', '<span aria-hidden="true">');
+  t1.innerHTML = html; t2.innerHTML = html;
+  var bar = document.querySelector(".bar");
+  addEventListener("scroll", function () { bar.classList.toggle("lift", scrollY > 8); }, { passive: true });
+})();
+
+(() => {
+  const stage = document.querySelector('.hero-stage');
+  const shapeLayer = stage.querySelector('.hero-shape');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const tau = 2 * Math.PI;
+  const rad = Math.PI / 180;
+  const duration = 1550;
+  const hold = 250;
+  const beat = duration + hold;
+
+  function outline(sides, radius, firstVertex) {
+    const step = tau / sides;
+    const phase = firstVertex * rad;
+    return {
+      vertices: Array.from({ length: sides }, (_, i) => {
+        const angle = phase + i * step;
+        return [radius * Math.cos(angle), radius * Math.sin(angle)];
+      }),
+      normals: Array.from({ length: sides }, (_, i) => (phase + (i + .5) * step + tau) % tau)
+    };
+  }
+
+  const square = outline(4, Math.SQRT1_2, 45);
+  const poses = [
+    { outline: square, color: [185, 2, 61], angle: 0 },
+    { outline: square, color: [28, 28, 58], angle: 45 },
+    { outline: outline(5, .6, -90), color: [12, 49, 120], angle: 72 },
+    { outline: outline(6, .57, -90), color: [69, 183, 146], angle: 120 },
+    { outline: outline(8, .55, -67.5), color: [36, 87, 197], angle: 180 },
+    { outline: outline(64, .53, 0), color: [89, 79, 200], angle: 270 },
+    { outline: square, color: [185, 2, 61], angle: 360 }
+  ];
+
+  function supportVertex(vertices, angle) {
+    const x = Math.cos(angle);
+    const y = Math.sin(angle);
+    return vertices.reduce((best, point) =>
+      point[0] * x + point[1] * y > best[0] * x + best[1] * y ? point : best);
+  }
+
+  // 각 변의 바깥 방향을 맞춰 꼭짓점을 연결하면 중간 윤곽도 볼록하게 유지된다.
+  const transitions = poses.slice(0, -1).map((from, i) => {
+    const to = poses[i + 1];
+    const normals = [...from.outline.normals, ...to.outline.normals].sort((a, b) => a - b)
+      .filter((angle, j, list) => j === 0 || angle - list[j - 1] > 1e-8);
+    const vertices = normals.map((angle, j) => {
+      const next = normals[j + 1] ?? normals[0] + tau;
+      const middle = (angle + next) / 2;
+      const [x, y] = supportVertex(from.outline.vertices, middle);
+      const [endX, endY] = supportVertex(to.outline.vertices, middle);
+      return { x, y, dx: endX - x, dy: endY - y };
+    });
+    return { from, to, vertices };
+  });
+
+  function ease(progress) {
+    return progress ** 3 * (10 + progress * (-15 + 6 * progress));
+  }
+
+  function render(index, progress) {
+    const { from, to, vertices } = transitions[index];
+    const eased = ease(progress);
+    // 회전은 초반에 빠르게 각도를 더하고, 형태와 색이 바뀌는 동안 감속한다.
+    const rotation = ease(1 - (1 - progress) ** 1.7);
+    const angle = (from.angle + (to.angle - from.angle) * rotation) * rad;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const points = vertices.map(({ x, y, dx, dy }) => {
+      const u = x + dx * eased;
+      const v = y + dy * eased;
+      return `calc(50% + ${(u * cos - v * sin).toFixed(5)} * var(--sq)) calc(50% + ${(u * sin + v * cos).toFixed(5)} * var(--sq))`;
+    });
+    const color = from.color.map((value, i) => Math.round(value + (to.color[i] - value) * eased));
+    shapeLayer.style.setProperty('--shape-clip', `polygon(${points.join(',')})`);
+    shapeLayer.style.setProperty('--shape-color', `rgb(${color.join(',')})`);
+  }
+
+  let elapsed = 0;
+  let previousTime;
+  let frame = 0;
+  let visible = false;
+  let lastPose = -1;
+
+  function tick(now) {
+    // 탭이나 창이 멈춘 동안 지나간 시간을 건너뛰어 모양이 갑자기 바뀌지 않게 한다.
+    if (previousTime !== undefined) elapsed += Math.min(now - previousTime, 50);
+    previousTime = now;
+    elapsed %= beat * transitions.length;
+    const index = Math.floor(elapsed / beat);
+    const timeInBeat = elapsed % beat;
+    const progress = Math.max(0, (timeInBeat - hold) / duration);
+    if (progress > 0 || index !== lastPose) render(index, progress);
+    lastPose = index;
+    frame = requestAnimationFrame(tick);
+  }
+
+  function syncMotion() {
+    if (visible && !document.hidden && !reducedMotion.matches) {
+      if (!frame) frame = requestAnimationFrame(tick);
+      return;
+    }
+    cancelAnimationFrame(frame);
+    frame = 0;
+    previousTime = undefined;
+    if (reducedMotion.matches) {
+      elapsed = 0;
+      lastPose = -1;
+      render(0, 0);
+    }
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncMotion();
+  }).observe(stage);
+  document.addEventListener('visibilitychange', syncMotion);
+  reducedMotion.addEventListener('change', syncMotion);
+})();
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 <title>FnGuide Design System</title>
 <meta name="description" content="FnGuide 서비스 디자인시스템 — 와이즈리포트 · FnGuide.com">
 <!-- 2026-12-04 사용자: 디자인시스템 인트로(새 첫 화면), BIM 첫 화면 짜임을 따름. 옛 와이즈 첫 화면은 wisereport.html.
-     글: 사용자가 쓴 운영 목적 문장 바탕 → plan/phase-8/11 -->
+     글: 사용자가 쓴 운영 목적 문장 바탕 → plan/phase-8/11. 도형 회전은 2배 시안(index-rot2.html)으로 확정 -->
 <link rel="icon" href="assets/favicon/wr.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
 <link rel="stylesheet" href="assets/fonts/wanted-sans/WantedSansVariable.css">
@@ -35,13 +35,14 @@ h1, h2, h3, p { margin: 0; }
 .mark:hover { color: var(--ink); }
 .bar nav { display: flex; gap: 24px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
 .bar nav a:hover { color: var(--accent); }
-.bar nav .ext { display: inline-flex; align-items: center; gap: 4px; }
+.bar nav .ext { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); position: relative; padding-left: 24px; }
+.bar nav .ext::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 14px; transform: translateY(-50%); background: var(--line, #d9d6d4); }
 
 .hero { min-height: calc(100svh - var(--bar-h)); display: grid; grid-template-rows: 1fr auto auto; padding-bottom: 36px; }
 .hero-stage { --sq: clamp(180px, 19vw, 300px); position: relative; height: max(clamp(300px, 46svh, 520px), calc(var(--sq) * 1.5)); overflow: hidden; align-self: center; }
-.square { position: absolute; left: 50%; top: 50%; width: calc(var(--sq) * 2); height: calc(var(--sq) * 2); clip-path: inset(25%); transform: translate(-50%, -50%); background: var(--sqc, var(--accent)); transition: background-color 1.2s ease; }
+.stage-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .line { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; pointer-events: none; }
-.line.paper { color: #fff; clip-path: inset(calc(50% - var(--sq) / 2) calc(50% - var(--sq) / 2)); }
+.line.paper { color: #fff; will-change: clip-path; }
 .track { display: flex; white-space: nowrap; font: 400 clamp(110px, 15vw, 230px)/1 var(--brand); letter-spacing: -.02em; animation: slide 60s linear infinite; will-change: transform; }
 .track span { display: inline-flex; align-items: center; }
 .track span::after { content: ""; width: .1em; height: .1em; border-radius: 50%; background: currentColor; margin: 0 .38em; transform: translateY(-.25em); }
@@ -122,6 +123,7 @@ main { background: var(--paper); position: relative; z-index: 2; padding-bottom:
   .intro-text { margin-top: 32px; }
   .why, .svc { grid-template-columns: 1fr; }
   .bar nav a:not(.ext) { display: none; }
+  .bar nav .ext { padding-left: 0; } .bar nav .ext::before { display: none; }
 }
 @media (max-width: 640px) { .track { font-size: 34vw; } }
 @media (prefers-reduced-motion: reduce) { .track { animation: none; transform: translateX(calc(50vw - 25%)); } }
@@ -133,14 +135,14 @@ main { background: var(--paper); position: relative; z-index: 2; padding-bottom:
   <nav aria-label="주 메뉴">
     <a href="wisereport.html">WiseReport</a>
     <a href="fnguide.html">FnGuide.com</a>
-    <a class="ext" href="../index.html" target="_blank" rel="noopener" title="FnGuide Brand Identity (새 창)">Brand Identity<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    <a class="ext" href="../index.html" target="_blank" rel="noopener" title="FnGuide Brand Identity (새 창)">FnGuide Brand Identity<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
   </nav>
 </header>
 
 <main>
   <section class="hero">
     <div class="hero-stage">
-      <div class="square" aria-hidden="true"></div>
+      <svg class="stage-bg" aria-hidden="true"><path id="shape-fill" fill="#B9023D"/></svg>
       <h1 class="line"><span class="track" id="t1"><span>Design System</span></span></h1>
       <div class="line paper" aria-hidden="true"><span class="track" id="t2"></span></div>
     </div>
@@ -252,62 +254,146 @@ main { background: var(--paper); position: relative; z-index: 2; padding-bottom:
   var unit = t1.innerHTML, html = unit;
   for (var i = 0; i < 7; i++) html += unit.replace('<span>', '<span aria-hidden="true">');
   t1.innerHTML = html; t2.innerHTML = html;
-  // 네모 모양·색: BIM 사업 순서대로 돌면서 바뀜 — 네모(B2B 대표) > 다이아몬드(B2B 계약) > 5각형(펀드) > 6각형(지수) > 8각형(API) > 원(와이즈리포트)
-  // 모양은 점 720개 다각형(꼭짓점이 정확히 찍히게 0.5도 간격)(clip-path). 흰 글자 자르기도 같은 모양으로. 움직임 줄이기 설정이면 네모 그대로
+  // 도형 모양·색: BIM 사업 순서대로 회전하며 부드럽게 모핑 — 2배 회전 버전(대칭 2칸 · 120°~180° 회전, 끝점 오차 0px)
   var S = [
-    { c: "#B9023D", n: 4, R: .7071, ph: Math.PI / 4 },
-    { c: "#1C1C3A", n: 4, R: .7071, ph: Math.PI / 4, rt: Math.PI / 4 }, // 다이아몬드 = 네모를 45도 돌린 것(모양 변환 없이 회전만)
-    { c: "#0C3178", n: 5, R: .6, ph: -Math.PI / 2 },
-    { c: "#45B792", n: 6, R: .57, ph: -Math.PI / 2 },
-    { c: "#2457C5", n: 8, R: .55, ph: -Math.PI / 2 + Math.PI / 8 },
-    { c: "#594FC8", n: 0, R: .53, ph: 0 }
+    { c: [185, 2, 61],   n: 4, R: .7071, ph: Math.PI / 4,              rotTo: Math.PI * 3 / 4, morph: false }, // 0: 네모 → 다이아몬드(135° 회전)
+    { c: [28, 28, 58],   n: 4, R: .7071, ph: 0,                        rotTo: Math.PI * 4 / 5 },                // 1: 다이아몬드 → 5각형(144° 회전)
+    { c: [12, 49, 120],  n: 5, R: .60,   ph: -Math.PI / 2,             rotTo: Math.PI * 4 / 6 },                // 2: 5각형 → 6각형(120° 회전)
+    { c: [69, 183, 146], n: 6, R: .57,   ph: -Math.PI / 2,             rotTo: Math.PI },                        // 3: 6각형 → 8각형(180° 회전)
+    { c: [36, 87, 197],  n: 8, R: .55,   ph: -Math.PI / 2 + Math.PI/8, rotTo: Math.PI * 3 / 4 },                // 4: 8각형 → 원(135° 회전)
+    { c: [89, 79, 200],  n: 0, R: .53,   ph: 0,                        rotTo: Math.PI }                         // 5: 원 → 네모(180° 회전)
   ];
-  var sq = document.querySelector(".square"), paper = document.querySelector(".line.paper");
-  var N = 720, TAU = Math.PI * 2, cur = 0, rot = 0;
-  function rad(sh, th) {
-    if (!sh.n) return sh.R;
-    var k = TAU / sh.n, a = (((th - sh.ph) % k) + k) % k - k / 2;
-    return sh.R * Math.cos(Math.PI / sh.n) / Math.cos(a);
+  var stage = document.querySelector(".hero-stage"), bgSvg = document.querySelector(".stage-bg"), fillPath = document.getElementById("shape-fill"), paper = document.querySelector(".line.paper");
+  var M = 240, TAU = Math.PI * 2, cur = 0, animRaf = 0, holdTimer = 0;
+  var cx = 0, cy = 0, sqSize = 240, morphState = { A: S[0], B: S[0], e: 0, rot: 0, mix: 0, col: S[0].c };
+
+  // 각 도형을 12시(-π/2) 기준 시계 방향으로 정확히 240등분(꼭짓점이 정수 인덱스에 정확히 위치)
+  function buildShape(sh) {
+    if (sh.x) return sh;
+    var x = new Float32Array(M), y = new Float32Array(M), i;
+    if (!sh.n) {
+      for (i = 0; i < M; i++) {
+        var th = -Math.PI / 2 + (i / M) * TAU;
+        x[i] = sh.R * Math.cos(th); y[i] = sh.R * Math.sin(th);
+      }
+    } else {
+      var n = sh.n, step = TAU / n, perEdge = M / n;
+      var k = TAU / n, a0 = (((-Math.PI / 2 - sh.ph) % k) + k) % k - k / 2;
+      var topIsMid = Math.abs(a0) < 1e-4;
+      var startAng = topIsMid ? -Math.PI / 2 - step / 2 : -Math.PI / 2;
+      var vx = [], vy = [];
+      for (i = 0; i < n; i++) { var ang = startAng + i * step; vx.push(sh.R * Math.cos(ang)); vy.push(sh.R * Math.sin(ang)); }
+      var offset = topIsMid ? perEdge / 2 : 0;
+      for (i = 0; i < M; i++) {
+        var pos = (i + offset) % M;
+        var edge = Math.floor(pos / perEdge), frac = (pos - edge * perEdge) / perEdge;
+        var v0 = edge, v1 = (edge + 1) % n;
+        x[i] = vx[v0] + (vx[v1] - vx[v0]) * frac;
+        y[i] = vy[v0] + (vy[v1] - vy[v0]) * frac;
+      }
+    }
+    sh.x = x; sh.y = y;
+    return sh;
   }
-  // 모양 바꾸기: 둘레를 같은 길이 간격의 점으로 나눠(맨 위에서 시작) 점끼리 짝지어 옮김 → 중간 모양도 볼록하게 매끄러움
-  var M = 360;
-  function pts(sh) {
-    if (sh.p) return sh.p;
-    var d = [], L = [0], i, j;
-    for (i = 0; i <= N; i++) { var th = -Math.PI / 2 + i / N * TAU, rr = rad(sh, th); d.push([rr * Math.cos(th), rr * Math.sin(th)]); }
-    for (i = 1; i <= N; i++) L.push(L[i - 1] + Math.hypot(d[i][0] - d[i - 1][0], d[i][1] - d[i - 1][1]));
-    var out = [], tot = L[N]; j = 0;
+  for (var si = 0; si < S.length; si++) buildShape(S[si]);
+
+  var rx = new Float32Array(M), ry = new Float32Array(M), sx = new Float32Array(M), sy = new Float32Array(M), tx = new Float32Array(M), ty = new Float32Array(M);
+  var SMOOTH_WIN = 11;
+
+  function smoothPass(srcX, srcY, dstX, dstY, win) {
+    var inv = 1 / (win * 2 + 1), sumX = 0, sumY = 0, i;
+    for (i = -win; i <= win; i++) { var idx = (i + M) % M; sumX += srcX[idx]; sumY += srcY[idx]; }
     for (i = 0; i < M; i++) {
-      var g = i / M * tot; while (L[j + 1] < g) j++;
-      var f = (g - L[j]) / (L[j + 1] - L[j] || 1);
-      out.push([d[j][0] + (d[j + 1][0] - d[j][0]) * f, d[j][1] + (d[j + 1][1] - d[j][1]) * f]);
+      dstX[i] = sumX * inv; dstY[i] = sumY * inv;
+      var outI = (i - win + M) % M, inI = (i + win + 1) % M;
+      sumX += srcX[inI] - srcX[outI]; sumY += srcY[inI] - srcY[outI];
     }
-    return (sh.p = out);
   }
-  function draw(A, B, t, r) {
-    var a = pts(A), b = pts(B), cs = Math.cos(r), sn = Math.sin(r), p1 = [], p2 = [];
-    for (var i = 0; i < M; i++) {
-      var u = a[i][0] + (b[i][0] - a[i][0]) * t, v = a[i][1] + (b[i][1] - a[i][1]) * t;
-      var x = (u * cs - v * sn).toFixed(4), y = (u * sn + v * cs).toFixed(4);
-      p1.push((50 + x * 50).toFixed(2) + "% " + (50 + y * 50).toFixed(2) + "%");
-      p2.push("calc(50% + " + x + " * var(--sq)) calc(50% + " + y + " * var(--sq))");
+
+  function measure() {
+    var rect = stage.getBoundingClientRect();
+    cx = rect.width / 2; cy = rect.height / 2;
+    sqSize = parseFloat(getComputedStyle(stage).getPropertyValue("--sq")) || Math.min(300, Math.max(180, innerWidth * .19));
+    bgSvg.setAttribute("viewBox", "0 0 " + rect.width + " " + rect.height);
+    render(morphState.A, morphState.B, morphState.e, morphState.rot, morphState.mix, morphState.col);
+  }
+
+  function render(A, B, e, rot, mix, col) {
+    var ax = A.x, ay = A.y, bx = B.x, by = B.y, i;
+    for (i = 0; i < M; i++) {
+      rx[i] = ax[i] + (bx[i] - ax[i]) * e;
+      ry[i] = ay[i] + (by[i] - ay[i]) * e;
     }
-    sq.style.clipPath = "polygon(" + p1.join(",") + ")";
-    paper.style.clipPath = "polygon(" + p2.join(",") + ")";
+    if (mix > 0.001) {
+      smoothPass(rx, ry, sx, sy, SMOOTH_WIN);
+      smoothPass(sx, sy, tx, ty, SMOOTH_WIN);
+      var rRaw = 0, rSm = 0;
+      for (i = 0; i < M; i++) { rRaw += rx[i] * rx[i] + ry[i] * ry[i]; rSm += tx[i] * tx[i] + ty[i] * ty[i]; }
+      var gain = rSm > 0 ? Math.sqrt(rRaw / rSm) : 1;
+      for (i = 0; i < M; i++) {
+        rx[i] = rx[i] + (tx[i] * gain - rx[i]) * mix;
+        ry[i] = ry[i] + (ty[i] * gain - ry[i]) * mix;
+      }
+    }
+    var cs = Math.cos(rot), sn = Math.sin(rot), parts = new Array(M);
+    for (i = 0; i < M; i++) {
+      var x = cx + (rx[i] * cs - ry[i] * sn) * sqSize;
+      var y = cy + (rx[i] * sn + ry[i] * cs) * sqSize;
+      parts[i] = (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    var d = parts.join(" ") + "Z";
+    fillPath.setAttribute("d", d);
+    fillPath.setAttribute("fill", "rgb(" + Math.round(col[0]) + "," + Math.round(col[1]) + "," + Math.round(col[2]) + ")");
+    paper.style.clipPath = 'path("' + d + '")';
   }
-  sq.style.setProperty("--sqc", S[0].c);
-  function next() {
-    var A = S[cur], nx = (cur + 1) % S.length, B = S[nx], r0 = rot, k = TAU / (B.n || 4), rt = B.rt || 0, end = rt + (Math.floor((r0 - rt) / k) + 1) * k, dr = end - r0 < k / 2 ? end - r0 + k : end - r0, t0 = performance.now();
-    sq.style.setProperty("--sqc", B.c);
+
+  function easeInOutQuart(t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+  function easeInOutCubic(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  var DUR = 1450, HOLD = 1200;
+  function scheduleNext() {
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(runTransition, HOLD);
+  }
+  function runTransition() {
+    if (document.hidden) return;
+    var A = S[cur], nx = (cur + 1) % S.length, B = S[nx];
+    var pureRotate = A.morph === false;
+    var dr = A.rotTo, t0 = performance.now();
     (function step(now) {
-      var t = Math.min(1, (now - t0) / 1120), m = Math.min(1, (now - t0) / 1600), e = (1 - Math.cos(Math.PI * m)) / 2, eb = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // 회전 1.12초, 모양 1.6초
-      draw(A, B, e, r0 + dr * eb);
-      if (m < 1) requestAnimationFrame(step); else { cur = nx; rot = (r0 + dr) % TAU; draw(B, B, 0, rot); }
+      var p = Math.min(1, (now - t0) / DUR);
+      var e = easeInOutQuart(p), ec = easeInOutCubic(p);
+      var shapeT = pureRotate ? 0 : e;
+      var mix = pureRotate ? 0 : 0.72 * Math.pow(Math.sin(Math.PI * e), 1.25);
+      var col = [
+        A.c[0] + (B.c[0] - A.c[0]) * ec,
+        A.c[1] + (B.c[1] - A.c[1]) * ec,
+        A.c[2] + (B.c[2] - A.c[2]) * ec
+      ];
+      morphState = { A: A, B: pureRotate ? A : B, e: shapeT, rot: dr * e, mix: mix, col: col };
+      render(morphState.A, morphState.B, morphState.e, morphState.rot, morphState.mix, morphState.col);
+      if (p < 1) {
+        animRaf = requestAnimationFrame(step);
+      } else {
+        cur = nx;
+        morphState = { A: B, B: B, e: 0, rot: 0, mix: 0, col: B.c };
+        render(B, B, 0, 0, 0, B.c);
+        scheduleNext();
+      }
     })(t0);
   }
+
+  measure();
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(stage); else addEventListener("resize", measure);
   var bar = document.querySelector(".bar");
   addEventListener("scroll", function () { bar.classList.toggle("lift", scrollY > 8); }, { passive: true });
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(next, 2600);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    scheduleNext();
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { cancelAnimationFrame(animRaf); clearTimeout(holdTimer); }
+      else { morphState = { A: S[cur], B: S[cur], e: 0, rot: 0, mix: 0, col: S[cur].c }; render(S[cur], S[cur], 0, 0, 0, S[cur].c); scheduleNext(); }
+    });
+  }
 })();
 </script>
 </body>
