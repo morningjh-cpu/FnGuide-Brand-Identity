@@ -238,6 +238,20 @@ def apply(CS, glyphs, changed, cmap):
     for g in ("f_f", "f_k"):
         adv(g, (bbox(CS[g])[2] + 10) - adv(g)); E.add(g)
 
+    # s 윗부분 물결 고침(2026-12-04 사용자 발견, 버전은 v1.34 그대로). v1.33 에서 윗선을 502→512 로 올리며
+    # 손잡이를 높이에 맞추지 않아 윗선(바깥)·안쪽 곡선이 휘는 방향이 중간에 바뀌었다 → 한쪽으로만 휘게 손잡이만 옮김
+    g = G("s")
+    new = []
+    for c in CS[g]:
+        cc = []
+        for o, pts in c:
+            if o == "curveTo" and pts[2] == (224, 512) and pts[0] == (312, 491): pts = ((310, 500), pts[1], pts[2])
+            if o == "curveTo" and pts[2] == (347, 394) and pts[0] == (266, 452): pts = ((254, 452), (283, 436), pts[2])
+            cc.append((o, pts))
+        new.append(cc)
+    assert new != CS[g], "s 고칠 곳을 못 찾음"
+    CS[g] = new; E.add(g)
+
     # S-01·S-02 겹친 윤곽 합치기 — 맨 끝에(위에서 새로 생긴 겹침 포함)
     if OVERLAP_CHECK:
         for g in list(CS):
