@@ -1,7 +1,7 @@
 # HANDOFF — 이 파일은 clear 전에 항상 최신으로 덮어쓴다 (이 줄 포함)
 
 ## 현재 상태
-기준: 2026-12-03 저녁 (회사 PC IMORNING02). 모두 커밋·push 끝 — 깃허브·깃랩 master 488e155. 깃허브 페이지 https://morningjh-cpu.github.io/FnGuide-Brand-Identity/ 반영 확인
+기준: 2026-12-04 낮 (회사 PC IMORNING02). 모두 커밋·push 끝 — 깃허브·깃랩 master cfdd028(이 HANDOFF 커밋 전). 깃허브 페이지 https://morningjh-cpu.github.io/FnGuide-Brand-Identity/ 반영 확인
 
 ### 다음 할 일
 - **깃랩 production 반영은 대기(사용자 결정)**: DS 가 완성되면 그때 합치기 요청(순서 plan/phase-2/12)을 한다. 그 전에는 제안하지 않는다
@@ -9,11 +9,15 @@
 - DS 를 고쳐 공개할 때마다: `py scripts/sync_ds.py` → BIM 커밋. DS 일 자체는 DS 대화에서 한다(사용자, 두 곳에서 동시에 고치지 않기)
 - 전용서체를 다시 업데이트하면 DS 웹폰트도 같이(CLAUDE.md "폰트가 업데이트되면" ④)
 
-### 오늘 한 일 (2026-12-02~03)
+### 오늘 한 일 (2026-12-04)
+- **ds/ 사본 갱신**: DS 원본 eea118c → ff33f33(첫 화면 새로·FnGuide.com Design Principles fn-principle.html·크리틱 반영·fn-changelog.html). 파일 497개·11.7MB, 옛 사본 _trash/2026-12-04-120248-ds. 커밋 cfdd028 — 깃허브·깃랩 master 에 올림(깃랩 production 반영은 아직 대기). BIM 으로 가는 링크(머리·꼬리 ../index.html) 그대로
+- **Plane BRAND 프로젝트 설명**: 운영 범위에 "FnGuide 디자인시스템" 넣고, "※ 웹 배포를 간소화하려고 브랜드 아이덴티티 사이트에 함께 공개하는 것이며, 작업 영역은 분리되어 있음" 덧붙임
+
+### 지난 일 (2026-12-02~03)
 - **4차 디자인 크리틱**: 대상 v1.33, 전문가 4명(타이포그라퍼·그래픽 디자이너·폰트 디자이너·브랜드 전문가), 클로드·코덱스·안티그라비티 따로 → 클로드 종합. docs/critique4/30-종합.md, 보고서 out/font-critique/FnGuide-Logotype-v1.33-critique4.html. 수정 필요 4·개선 권장 17·확인 보류 5. 안티그라비티 요청은 클로드가 `agy -p` 로 직접
 - **전용서체 v1.34 만듦·공개**: 21건 반영 + 사용자 의견 보완(숫자 1, E–S 중간값, ‰, *, ® A안 470, … 중간값, & X z 는 사용자 SVG data/glyph-svg/). 만들기 `py scripts/build_v13.py --v134`, 확인 check_v134.py(겹침 0·닿음 0). 공개: out/FnGuideLogotype-v1.34.zip, 사이트 서체, 로고타입 6종 다시, 홈페이지(폰트 업데이트·4차 크리틱(전문가 총평 4칸)·사용 규칙 최소 크기/Index 녹색 바탕), 공유 문서. 기록 plan/phase-2/13
 - **DS 웹폰트**: WiseReport-DS site/assets/fonts/FnGuide/ 를 v1.200 → v1.34 woff2·woff 로(otf·ttf 뺌)
-- **DS 를 BIM 안에 공개**: `ds/` = DS 사이트 사본(원본 WiseReport-DS site/, 지금 eea118c). BIM 머리(메뉴 가운데 · "Design System ↗" · 서체 다운로드)·푸터 바로가기 ↔ DS 머리·푸터 "Brand Identity". 메뉴 글자 16px·간격 +10 (BIM·DS 같이). 기록 plan/phase-2/14
+- **DS 를 BIM 안에 공개**: `ds/` = DS 사이트 사본(원본 WiseReport-DS site/, 그때 eea118c). BIM 머리(메뉴 가운데 · "Design System ↗" · 서체 다운로드)·푸터 바로가기 ↔ DS 머리·푸터 "Brand Identity". 메뉴 글자 16px·간격 +10 (BIM·DS 같이). 기록 plan/phase-2/14
 - **Plane**: 프로젝트 "FnGuide Brand Identity 운영"(BRAND, 공개) · BRAND-1 v1.34 업데이트(완료, 담당 사용자). Plane 글에는 줄임말 대신 원래 이름
 - 줄임말: DS = 디자인시스템, BIM = 브랜드 아이덴티티 운영(전역 규칙에 넣음)
 
