@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Components · 와이즈리포트 디자인시스템</title>
 <meta name="description" content="와이즈리포트 공통 부품 목록">
-<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t!=='light'&&t!=='dark'){t=null;try{t=localStorage.getItem('wr-ds-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=null}document.documentElement.dataset.theme=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script>document.documentElement.dataset.theme='light'</script>
 <link rel="icon" href="assets/favicon/wr.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/wanted-sans/WantedSansVariable.css">
 <link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
-<link rel="stylesheet" href="assets/site.css?v=20261203s">
+<link rel="stylesheet" href="assets/site.css?v=20261204l">
 </head>
 <body data-page="components">
 <div id="app-header"></div>
 <div class="mx-auto flex max-w-page">
   <aside id="app-side"></aside>
-  <main id="main" class="min-w-0 flex-1 px-4 py-12 md:px-12" tabindex="-1">
+  <main id="main" class="min-w-0 flex-1 px-4 py-12 md:px-12 lg:pt-6" tabindex="-1">
     <div class="mx-auto max-w-content">
       <p class="eyebrow">Components</p>
       <h1 class="page-title">Components</h1>
-      <p class="lead">여러 화면에서 함께 쓰는 부품이에요. 카드를 누르면 상태별 모습을 직접 눌러 보고 종류와 사용 규칙, 연결된 저장값까지 볼 수 있어요. 사용 규칙은 피그마 부품 설명서를 따라요.</p>
+      <p class="lead">여러 화면에서 함께 쓰는 부품이에요. 카드를 누르면 상태별 모습을 직접 눌러 보고 종류와 사용 규칙, 연결된 토큰까지 볼 수 있어요. 사용 규칙은 피그마 부품 설명서를 따라요.</p>
       <div class="mt-8 flex flex-wrap items-center gap-2" id="filters" aria-label="묶음으로 거르기"></div>
       <p class="mt-4 text-[14px] text-tx-tertiary" id="result-count" aria-live="polite"></p>
       <div id="list" class="mt-2"><div class="grid gap-4 sm:grid-cols-2" aria-hidden="true"><div class="skeleton h-56"></div><div class="skeleton h-56"></div><div class="skeleton h-56"></div><div class="skeleton h-56"></div></div></div>
@@ -32,12 +32,12 @@
   </main>
 </div>
 <script src="assets/vendor/lucide.min.js"></script>
-<script src="data/tokens.js?v=20261203b"></script>
-<script src="data/components.js?v=20261202hm"></script>
-<script src="data/patterns.js?v=20261202hk"></script>
-<script src="assets/live.js?v=20261203p"></script>
-<script src="assets/live-patterns.js?v=12011902"></script>
-<script src="assets/app.js?v=20261203m"></script>
-<script src="assets/pages/components.js?v=20261202hp"></script>
+<script src="data/tokens.js?v=20261204l"></script>
+<script src="data/components.js?v=20261204l"></script>
+<script src="data/patterns.js?v=20261204l"></script>
+<script src="assets/live.js?v=20261204l"></script>
+<script src="assets/live-patterns.js?v=20261204l"></script>
+<script src="assets/app.js?v=20261204l"></script>
+<script src="assets/pages/components.js?v=20261204l"></script>
 </body>
 </html>

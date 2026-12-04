@@ -26,26 +26,30 @@
   document.title = `${LABEL} · 와이즈리포트 디자인시스템`;
   const colorOf = Object.fromEntries(WR.colors.map(x => [x.name, x]));
 
-  const ex = (txt, kind) => `<li class="flex gap-3 rounded-lg ${kind === 'good' ? 'bg-bg-area' : 'bg-bg-secondary'} px-4 py-3">
+  const ex = (txt, kind) => `<li class="flex gap-3 rounded-lg border border-bd-light bg-bg-primary px-4 py-3">
     <i data-lucide="${kind === 'good' ? 'check' : 'x'}" class="mt-1 h-4 w-4 shrink-0 ${kind === 'good' ? 'text-tx-success' : 'text-tx-danger'}"></i><span class="min-w-0 text-[16px]">${esc(txt)}</span></li>`;
   const split = v => (!v || v.startsWith(NONE)) ? [] : v.split(' · ').map(x => x.trim()).filter(Boolean);
   // 색은 쓰임별(앞 글자) 목록으로 — 한 줄에 이름 · 라이트 · 다크 (2026-12-01, 사용자: 칩 나열은 보기 힘듦)
   const ROLE = [['bg', '배경'], ['bd', '테두리'], ['ic', '아이콘'], ['tx', '글자']];
-  const hexCell = (hex, mode) => `<span class="inline-flex w-[108px] items-center gap-1.5">${swatch(hex, 'h-4 w-4 shrink-0 !rounded', mode + ' ' + hex)}<span class="font-mono text-[14px] text-tx-tertiary">${esc(hex)}</span></span>`;
+  const hexCell = (hex, mode) => `<button type="button" data-copy="${esc(hex)}" class="inline-flex w-[108px] items-center gap-1.5 rounded hover:text-tx-primary" title="${mode} 값 복사">${swatch(hex, 'h-4 w-4 shrink-0 !rounded', mode + ' ' + hex)}<span class="font-mono text-[14px] text-tx-tertiary">${esc(hex)}</span></button>`;
   const colorRow = n => {
     const t = colorOf[n];
     if (!t) return `<li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-dashed border-bd-default px-3 py-2" title="사이트 색 목록에 없는 이름이에요. 피그마에서 연결을 확인해 주세요.">
-      <span class="min-w-0 basis-full break-words font-mono text-[14px] font-semibold sm:basis-0 sm:flex-1">${esc(n)}</span><span class="text-[13px] text-tx-tertiary">목록에 없음</span></li>`;
-    return `<li><a href="${t.kind === 'base' ? 'palette.html' : 'color.html?q=' + encodeURIComponent(n)}" class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-3 py-2 hover:bg-bg-area">
-      <span class="min-w-0 basis-full break-words font-mono text-[14px] font-semibold sm:basis-0 sm:flex-1">${esc(n)}</span>
-      <span class="flex gap-2">${hexCell(t.light.hex, '라이트')}${hexCell(t.dark.hex, '다크')}</span></a></li>`;
+      <button type="button" data-copy="${esc(n)}" class="inline-flex min-w-0 basis-full items-center gap-1.5 break-all rounded text-left font-mono text-[14px] font-semibold hover:text-tx-brand sm:basis-0 sm:flex-1" title="이름 복사">${esc(n)}<i data-lucide="copy" class="h-3.5 w-3.5 shrink-0 text-tx-tertiary"></i></button><span class="text-[13px] text-tx-tertiary">목록에 없음</span></li>`;
+    return `<li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-3 py-1.5 hover:bg-bg-area" data-n="${esc(n)}">
+      <button type="button" data-copy="${esc(n)}" class="inline-flex min-w-0 basis-full items-center gap-1.5 break-all rounded text-left font-mono text-[14px] font-semibold hover:text-tx-brand sm:basis-0 sm:flex-1" title="이름 복사">${esc(n)}<i data-lucide="copy" class="h-3.5 w-3.5 shrink-0 text-tx-tertiary"></i></button>
+      <span class="flex gap-2">${hexCell(t.light.hex, '라이트')}${hexCell(t.dark.hex, '다크')}</span>
+      <a href="${t.kind === 'base' ? 'palette.html' : 'color.html?q=' + encodeURIComponent(n)}" class="grid h-8 w-8 place-items-center rounded text-ic-secondary hover:bg-bg-secondary hover:text-tx-brand" aria-label="${esc(n)} ${t.kind === 'base' ? 'Base Colors' : 'Semantic Colors'} 쪽에서 보기"><i data-lucide="arrow-right" class="h-4 w-4"></i></a></li>`;
   };
   const colorList = v => {
     const list = split(v);
     if (!list.length) return `<span class="text-[15px] text-tx-tertiary">${esc(v || NONE)}</span>`;
     const pre = n => (ROLE.find(([p]) => n.startsWith(p + '-')) || ['etc'])[0];
     const groups = [...ROLE, ['etc', '기타']].map(([p, label]) => [label, list.filter(n => pre(n) === p)]).filter(([, l]) => l.length);
-    return `<p class="mb-3 text-[13px] text-tx-tertiary">색 네모 · 값은 라이트, 다크 순서예요.</p>
+    const STS = ['hover', 'pressed', 'focus', 'selected', 'active', 'error', 'disabled'].filter(st => list.some(n => n.includes('-' + st)));
+    return `${STS.length ? `<div class="mb-4 flex flex-wrap items-center gap-2" aria-label="상태로 골라 보기"><span class="text-[13px] text-tx-tertiary">상태로 골라 보기</span>${['all', ...STS].map(st => `<button type="button" class="chip" data-tokst="${st}" aria-pressed="${st === 'all'}">${st === 'all' ? '전체' : st}</button>`).join('')}</div>` : ''}
+      <div class="mb-1 hidden max-w-[640px] items-center gap-x-3 px-3 text-[13px] text-tx-tertiary sm:flex"><span class="flex-1">이름 · 누르면 복사</span><span class="w-[108px]">라이트</span><span class="w-[108px]">다크</span><span class="w-8"></span></div>
+      <p class="mb-2 text-[13px] text-tx-tertiary sm:hidden">이름 · 값을 누르면 복사돼요. 값은 라이트, 다크 순서예요.</p>
       <div class="space-y-5">${groups.map(([label, l]) => `<div><p class="mb-1 text-[14px] font-semibold text-tx-secondary">${label} <span class="font-normal text-tx-tertiary">${l.length}</span></p>
       <ul class="grid max-w-[640px] gap-x-4">${l.map(colorRow).join('')}</ul></div>`).join('')}</div>`;
   };
@@ -96,11 +100,8 @@
   }
  // 그림으로 둔 요소는 그림으로 함께
   el.innerHTML = `
-    <nav class="flex flex-wrap items-center gap-1 text-[14px] text-tx-tertiary" aria-label="위치">
-      <a href="${HOME}" class="hover:text-tx-primary">${TIERP ? 'Screen Components' : 'Components'}</a><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
-      <a href="${HOME}#sec-${s.id}" class="hover:text-tx-primary">${s.group !== s.name ? esc(s.group) + ' / ' : ''}${esc(s.name)}</a>
-    </nav>
-    <h1 class="mt-3 break-all ${LABEL === c.name ? 'font-mono ' : ''}text-[28px] font-bold leading-[1.25] tracking-[-0.02em] md:text-[36px]">${esc(LABEL)}</h1>${LABEL !== c.name ? `<p class="mt-2 font-mono text-[16px] text-tx-tertiary">${esc(c.name)}</p>` : ''}
+    <!-- 12-04 사용자: 제목 영역은 다른 쪽(제목 + 설명)과 같게 — 위치 줄 · FnGuide 짝 줄 뺌 -->
+    <h1 class="break-all ${LABEL === c.name ? 'font-mono ' : 'page-title '}text-[34px] font-bold leading-[1.2] md:text-[44px]">${esc(LABEL)}</h1>${LABEL !== c.name ? `<p class="mt-2 font-mono text-[16px] text-tx-tertiary">${esc(c.name)}</p>` : ''}
     ${c.tag ? `<p class="mt-2"><span class="tag-flag">${esc(c.tag)}</span></p>` : ''}
     <p class="lead">${esc(c.desc || '용도 설명이 아직 없어요.')}</p>
     ${rel(c)}
@@ -110,8 +111,8 @@
     </div>
 
     <h2 id="look" class="h2">부품 모습</h2>
-    ${!live && mergeLive.length ? `${mergeLive.every(([n]) => WR_LIVE[n].custom) ? '' : '<p class="desc">실제로 동작하는 부품이에요. default 칸은 마우스를 올리거나 눌러 쓰면 실제로 바뀌어요. 다크 모드로 바꾸면 다크 색으로 보여요.</p>'}${mergeHtml}` : live && window.WR_LIVE[c.name].custom ? `<p class="desc">피그마 원본 그림을 크기별로, 실제 쓰이는 모습과 함께 보여 줘요.</p><div class="mt-4 overflow-x-auto">${WR_LIVE_UI.matrix(c.name)}</div>` : live ? `<p class="desc">실제로 동작하는 부품이에요. 줄은 ${esc(window.WR_LIVE[c.name].rows[0])}, 칸은 ${esc(window.WR_LIVE[c.name].cols[0])}예요. default 칸은 마우스를 올리거나 눌러 쓰면 실제로 바뀌어요. — 는 피그마에 없는 조합이에요.${window.WR_LIVE[c.name].note ? ' ' + esc(window.WR_LIVE[c.name].note) : ''} 다크 모드로 바꾸면 다크 색으로 보여요.</p>
-    <div class="mt-4 overflow-x-auto" tabindex="0" aria-label="부품 모습 표, 좁은 화면에서는 옆으로 밀어 볼 수 있어요"><div class="min-w-[560px]">${WR_LIVE_UI.matrix(c.name)}</div></div>` : `<p class="desc">종류(variant)마다 하나씩 놓은 모습이에요. 피그마 라이트 화면 그대로라 다크 모드에서도 밝게 보여요.</p>
+    ${!live && mergeLive.length ? `${mergeLive.every(([n]) => WR_LIVE[n].custom) ? '' : '<p class="desc">실제로 동작하는 부품이에요. default 칸은 마우스를 올리거나 눌러 쓰면 실제로 바뀌어요.</p>'}${mergeHtml}` : live && window.WR_LIVE[c.name].custom ? `<p class="desc">피그마 원본 그림을 크기별로, 실제 쓰이는 모습과 함께 보여 줘요.</p><div class="mt-4 overflow-x-auto">${WR_LIVE_UI.matrix(c.name)}</div>` : live ? `<p class="desc">실제로 동작하는 부품이에요. 줄은 ${esc(window.WR_LIVE[c.name].rows[0])}, 칸은 ${esc(window.WR_LIVE[c.name].cols[0])}예요. default 칸은 마우스를 올리거나 눌러 쓰면 실제로 바뀌어요. — 는 피그마에 없는 조합이에요.${window.WR_LIVE[c.name].note ? ' ' + esc(window.WR_LIVE[c.name].note) : ''}</p>
+    <div class="mt-4 overflow-x-auto" tabindex="0" aria-label="부품 모습 표, 좁은 화면에서는 옆으로 밀어 볼 수 있어요"><div class="min-w-[560px]">${WR_LIVE_UI.matrix(c.name)}</div></div>` : `<p class="desc">종류(variant)마다 하나씩 놓은 모습이에요. 피그마 라이트 화면 그대로예요.</p>
     <figure class="mt-4 overflow-x-auto rounded-xl border border-bd-light" style="background:#faf9fe" tabindex="0" aria-label="부품 모습 그림, 좁은 화면에서는 옆으로 밀어 볼 수 있어요">
       <img src="assets/components/${SLUG(c.name)}.png" alt="${esc(c.name)}의 모든 종류 모습" class="mx-auto block h-auto max-w-none md:max-w-full">
     </figure>
@@ -126,8 +127,8 @@
     <p class="desc">이 부품 안에 들어가는 조각이에요. 줄은 ${esc(WR_LIVE[k.name].rows[0])}, 칸은 ${esc(WR_LIVE[k.name].cols[0])}예요.</p>
     <div class="mt-4 overflow-x-auto" tabindex="0" aria-label="${esc(k.name)} 표, 좁은 화면에서는 옆으로 밀어 볼 수 있어요"><div class="min-w-[560px]">${WR_LIVE_UI.matrix(k.name)}</div></div>`).join('')}
 
-    ${c.props.length ? `<h2 id="props" class="h2">종류 칸<span class="h2-count">${c.props.length}</span></h2>
-    <p class="desc">피그마에서 부품을 고른 뒤 오른쪽 칸에서 바꾸는 값이에요.</p>
+    ${c.props.length ? `<h2 id="props" class="h2">속성(Properties)<span class="h2-count">${c.props.length}</span></h2>
+    <p class="desc">피그마에서 부품을 고른 뒤 오른쪽 속성(Properties) 칸에서 바꾸는 값이에요.</p>
     <div class="tbl mt-4">${c.props.map(([k, v]) => `<div class="tbl-row grid gap-1 px-4 py-3 md:grid-cols-[180px_minmax(0,1fr)] md:gap-4">
       <p class="font-mono text-[14px] font-semibold">${esc(k)}</p><p class="text-[15px] text-tx-secondary">${esc(v)}</p></div>`).join('')}</div>` : ''}
 
@@ -139,8 +140,8 @@
     <p class="mt-3 text-[14px] text-tx-tertiary">피그마 부품 설명서에서 가져온 규칙이에요. 실제 쓰임과 다르면 설명서를 먼저 고쳐 주세요. 사이트도 그에 맞춰 바꿔요.</p>
     ${window.WR_CMP_TABLE && WR_CMP_TABLE(null, c.name) ? `<h3 id="similar" class="mt-10 text-[18px] font-bold">비슷한 부품</h3>${WR_CMP_TABLE(null, c.name)}` : ''}
 
-    <h2 id="tokens" class="h2">쓰는 저장값</h2>
-    <p class="desc">이 부품 안에 연결된 저장값이에요. 색 이름을 누르면 Semantic Colors 쪽에서 찾아 줘요.</p>
+    <h2 id="tokens" class="h2">쓰는 토큰</h2>
+    <p class="desc">이 부품 안에 연결된 토큰이에요. 이름이나 값을 누르면 복사되고, 끝의 화살표를 누르면 Semantic Colors 쪽에서 찾아 줘요. 위 부품 모습 표의 상태(hover · selected …)마다 쓰는 색은 「상태로 골라 보기」로 모아 볼 수 있어요.</p>
     <div class="tbl mt-4">
       <div class="tbl-row grid gap-2 px-4 py-4 md:grid-cols-[80px_minmax(0,1fr)] md:gap-4"><p class="text-[15px] font-semibold">색</p><div class="min-w-0">${colorList(c.tok['색'])}</div></div>
       ${c.tok['글자'] !== undefined ? tokRow('글자', c.tok['글자'], plainChip) : ''}
@@ -149,5 +150,12 @@
     </div>
 
     <div class="mt-16 flex gap-4">${navBtn(prev, 'prev')}${navBtn(next, 'next')}</div>`;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-tokst]'); if (!b) return;
+    const st = b.dataset.tokst;
+    el.querySelectorAll('[data-tokst]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    el.querySelectorAll('#tokens ~ .tbl li[data-n]').forEach(li => { li.hidden = st !== 'all' && !li.dataset.n.includes('-' + st); });
+    el.querySelectorAll('#tokens ~ .tbl ul').forEach(ul => { ul.parentElement.hidden = ![...ul.children].some(li => !li.hidden); });
+  });
   buildToc(); icons();
 })();

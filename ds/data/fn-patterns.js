@@ -7,7 +7,7 @@
   window.FN_PATTERN_SECTIONS = [
     { id: 'p-data', name: 'Data Display', note: '서비스 데이터를 표시하는 화면 부품입니다. 홈 대표 카드, 차트 구성 요소, 일정 캘린더처럼 주요 수치와 일정을 한눈에 제공합니다.' },
     { id: 'p-billing', name: 'Plans & Billing', note: '이용권을 비교·선택하고 결제 수단과 유료 서비스를 관리하는 화면 부품입니다.' },
-    { id: 'p-info', name: 'Notices & Promotions', note: '공지사항 · 고객지원 게시판과 추천 영역 배너처럼 안내와 소식을 전달하는 화면 부품입니다. (13. 서비스 소개는 제외)' },
+    { id: 'p-info', name: 'Notices & Promotions', note: '공지사항 · 고객지원 게시판과 추천 영역 배너처럼 안내와 소식을 전달하는 화면 부품입니다.' },
     { id: 'p-element', name: 'Screen Component Parts', note: '화면 부품 내부에 들어가거나 여러 서비스 화면에서 공통으로 사용하는 화면 조각입니다.' },
   ];
 

@@ -10,6 +10,7 @@
   const secOf = Object.fromEntries(WR_COMP_SECTIONS.map(s => [s.id, s]));
   const ICONS = TIER === 'common' ? WR_ICONS : [];
   const VIS = WR_COMPONENTS.filter(c => !WR_SHOWN_IN_PARENT(c) && inTier(secOf[c.s])); // 큰 부품 쪽에 함께 나오는 요소는 목록에서 뺌
+  const ALL = WR_COMPONENTS.filter(c => inTier(secOf[c.s])); // 찾기(?q=)로 왔을 땐 묶음 안 하위 부품도 함께 — 찾기 결과 수와 맞춤(S-11)
   const total = VIS.length + ICONS.length; // 로고 4개도 WR_ICONS 안에 있음
   let active = 'all';
   let query = (new URLSearchParams(location.search).get('q') || '').trim().toLowerCase();
@@ -29,7 +30,7 @@
       <div class="p-4">
         <p class="flex flex-wrap items-center gap-2"><span class="${LBL(c) === c.name ? 'font-mono text-[14px]' : 'text-[17px]'} font-semibold group-hover:text-tx-brand">${esc(LBL(c))}</span>${c.tag ? `<span class="tag-flag">${esc(c.tag)}</span>` : ''}</p>${LBL(c) !== c.name ? `<p class="mt-0.5 font-mono text-[14px] text-tx-tertiary">${esc(c.name)}</p>` : ''}
         <p class="mt-1 line-clamp-2 text-[14px] text-tx-secondary">${esc(c.desc || c.do[0] || '')}</p>
-        ${c.in && c.in.length ? `<p class="mt-2 truncate text-[13px] text-tx-tertiary">들어가는 곳 · <span class="font-mono">${esc(c.in.join(' · '))}</span></p>` : ''}
+        ${c.into ? `<p class="mt-2 truncate text-[13px] text-tx-tertiary">묶음 · <span class="font-mono">${esc(LBL(WR_COMPONENTS.find(x => x.name === c.into) || { name: c.into }))}</span></p>` : c.in && c.in.length ? `<p class="mt-2 truncate text-[13px] text-tx-tertiary">들어가는 곳 · <span class="font-mono">${esc(c.in.join(' · '))}</span></p>` : ''}
       </div>
     </a>`;
   const iconCard = ([name, cnt]) => `
@@ -46,31 +47,30 @@
       if (s.id === 'icon') {
         const icons = WR_ICON_ONLY.filter(i => !query || i[0].toLowerCase().includes(query));
         if (!icons.length) continue; shown += icons.length;
-        html += s.joinPrev ? `<h3 id="sec-${s.id}" class="mt-10 scroll-mt-24 text-[18px] font-bold">${s.name} 목록<span class="h2-count">${icons.length}</span></h3>` : `<h2 id="sec-${s.id}" class="h2 first:mt-6" data-toc="${s.name}"><span class="text-tx-tertiary">${s.group} /</span> ${s.name}<span class="h2-count">${icons.length}</span></h2>`;
+        html += s.joinPrev ? `<h3 id="sec-${s.id}" class="mt-10 scroll-mt-24 text-[18px] font-bold">${s.name} 목록<span class="h2-count">${icons.length}</span></h3>` : `<h2 id="sec-${s.id}" class="h2 first:mt-6" data-toc="${s.name}">${s.name}<span class="h2-count">${icons.length}</span></h2>`;
         html += `
           <p class="desc">눌러서 이름을 복사해요. 색은 아이콘 의미 색(ic-…)을 써요.</p>
           <div class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">${icons.map(iconCard).join('')}</div>`;
         continue;
       }
-      const list = VIS.filter(c => c.s === s.id && (!query || c.name.toLowerCase().includes(query) || LBL(c).toLowerCase().includes(query)));
+      const list = (query ? ALL : VIS).filter(c => c.s === s.id && (!query || c.name.toLowerCase().includes(query) || LBL(c).toLowerCase().includes(query)));
       const logos = WR_ICONS_IN(s.id).filter(i => !query || i[0].toLowerCase().includes(query)); // 아이콘 목록에서 이 묶음으로 온 것
       if (!list.length && !logos.length) continue; shown += list.length + logos.length;
-      html += `<h2 id="sec-${s.id}" class="h2 first:mt-6" data-toc="${s.name}">${s.group !== s.name ? `<span class="text-tx-tertiary">${s.group} /</span> ` : ''}${s.name}<span class="h2-count">${list.length + logos.length + (WR_COMP_SECTIONS[WR_COMP_SECTIONS.indexOf(s) + 1]?.joinPrev ? WR_ICON_ONLY.filter(i => !query || i[0].toLowerCase().includes(query)).length : 0)}</span></h2>
+      html += `<h2 id="sec-${s.id}" class="h2 first:mt-6" data-toc="${s.name}">${s.name}<span class="h2-count">${list.length + logos.length + (WR_COMP_SECTIONS[WR_COMP_SECTIONS.indexOf(s) + 1]?.joinPrev ? WR_ICON_ONLY.filter(i => !query || i[0].toLowerCase().includes(query)).length : 0)}</span></h2>
         ${s.note ? `<p class="desc">${esc(s.note)}</p>` : ''}
         ${!query && window.WR_CMP_TABLE ? WR_CMP_TABLE(s.id) : ''}
         <div class="mt-4 grid gap-4 sm:grid-cols-2">${list.map(card).join('')}</div>${logos.length ? `<div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">${logos.map(l => iconCard(l).replace('<button class="card', `<button id="logo-${SLUG(l[0])}" class="card scroll-mt-24`)).join('')}</div>` : ''}`;
     }
     document.getElementById('list').innerHTML = html;
     document.getElementById('empty').classList.toggle('hidden', shown > 0);
-    document.getElementById('result-count').textContent = query || active !== 'all' ? `${shown}개 보이는 중` : `모두 ${shown}개 · 자료 기준일 ${WR_COMP_META.asof}`;
+    document.getElementById('result-count').textContent = query || active !== 'all' ? `${shown}개 보이는 중` : `모두 ${shown}개`;
     buildToc(); icons(); fitPreviews();
   }
   // 카드 미리보기: 부품이 칸(160px)보다 크면 줄여서 다 보이게(페이지 부품처럼 큰 카드 · 판, 2026-12-01)
   function fitPreviews() {
     document.querySelectorAll('[data-pv]').forEach(box => {
       const el = box.firstElementChild; if (!el) return; el.style.zoom = '';
-      const k = Math.min(1, (box.clientHeight - 24) / el.scrollHeight, (box.clientWidth - 24) / el.scrollWidth);
-      if (k < 1) { el.style.zoom = Math.max(k, .3).toFixed(3); box.classList.replace('justify-start', 'justify-center'); }
+      window.DS_FIT(box, el);
     });
   }
   window.addEventListener('resize', debounce(fitPreviews, 150));
@@ -84,7 +84,7 @@
   // 왼쪽 하위 메뉴(#sec-…)로 왔는데 거르기 때문에 그 묶음이 숨어 있으면 '전체'로 되돌려 보여 줌
   window.addEventListener('hashchange', () => {
     if (!/^#(sec|logo)-/.test(location.hash) || document.getElementById(location.hash.slice(1))) return;
-    active = 'all'; query = ''; qm.value = ''; run.cancel();
+    active = 'all'; query = ''; if (qm) qm.value = ''; run.cancel();
     document.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x.dataset.g === 'all'));
     render(); window.revealHash();
   });

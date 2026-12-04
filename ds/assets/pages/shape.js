@@ -55,7 +55,7 @@
     <div class="mt-6 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 md:grid-cols-6">${radius}</div>`,
     shadow: `
     <h2 id="shadow" class="h2" data-toc="그림자">그림자 <span class="h2-count">${WR_SHADOWS.length}</span></h2>
-    <p class="desc">크기 순 <span class="font-mono text-[14px]">shadow-xs ~ xl</span> 다섯 단계와, 정해진 부품에만 쓰는 그림자가 있어요. 피그마에서는 효과 스타일 <span class="font-mono text-[14px]">shadow/</span> 폴더에 있어요. 다크 값이 따로 없어 다크 모드에서도 밝은 판에 보여 드려요.</p>
+    <p class="desc">크기 순 <span class="font-mono text-[14px]">shadow-xs ~ xl</span> 다섯 단계와, 정해진 부품에만 쓰는 그림자가 있어요. 피그마에서는 효과 스타일 <span class="font-mono text-[14px]">shadow/</span> 폴더에 있어요. 다크 값은 따로 없어요.</p>
     <div class="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3">${shadows}</div>
 `,
     blur: `
@@ -64,7 +64,7 @@
     <div class="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3">${blurs}</div>`,
     gradient: `
     <h2 id="gradient" class="h2" data-toc="그라데이션">그라데이션 <span class="h2-count">${WR_GRADIENTS.length}</span></h2>
-    <p class="desc">차트 영역 · 띠 배너 · 게이지에 쓰는 색 스타일이에요. 피그마에서는 <span class="font-mono text-[14px]">gradient/</span> 폴더에 있어요. 다크 모드 값이 따로 없어 흰 바탕에 보여 드려요.</p>
+    <p class="desc">차트 영역 · 띠 배너 · 게이지에 쓰는 색 스타일이에요. 피그마에서는 <span class="font-mono text-[14px]">gradient/</span> 폴더에 있어요. 다크 모드 값은 따로 없어요.</p>
     <div class="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3">${grads}</div>`,
   };
   document.getElementById('shape').innerHTML = SECTIONS[document.body.dataset.page] || '';

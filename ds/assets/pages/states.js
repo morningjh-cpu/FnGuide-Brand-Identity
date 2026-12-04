@@ -46,7 +46,7 @@
     <p class="desc">먼저 「왜 못 보여 주나」를 가려요. 이유에 따라 쓰는 부품과 다음 할 일이 달라요.</p>
     <div class="tbl mt-4">${S.map(s => `
       <a href="#${s.id}" class="tbl-row grid gap-1 px-4 py-3 md:grid-cols-[200px_minmax(0,1fr)] md:gap-4">
-        <span class="font-semibold">${esc(s.title)}${s.check && !s.copy.length ? ' <span class="tag-flag">확인 필요</span>' : ''}</span>
+        <span class="font-semibold">${esc(s.title)}${s.check && !s.copy.length ? ' <span class="tag-flag">준비 중</span>' : ''}</span>
         <span class="text-[15px] text-tx-secondary">${esc(s.when)}</span></a>`).join('')}</div>
     ${S.map(s => `
       <h2 id="${s.id}" class="h2">${esc(s.title)}</h2>
@@ -57,7 +57,7 @@
         <div class="rounded-lg bg-bg-area px-4 py-3"><p class="font-semibold">${esc(t)}</p>${b ? `<p class="mt-1 text-[15px] text-tx-secondary">${esc(b)}</p>` : ''}<p class="mt-1 text-[13px] text-tx-tertiary">${esc(src)}</p></div>`).join('')}</div>` : ''}
       ${s.next ? `<p class="mt-3 text-[15px]"><span class="font-semibold">다음 할 일</span> <span class="text-tx-secondary">${esc(s.next)}</span></p>` : ''}
       ${s.note ? `<p class="mt-2 flex gap-2 text-[14px] text-tx-secondary"><i data-lucide="pencil" class="mt-0.5 h-4 w-4 shrink-0 text-tx-tertiary"></i>${esc(s.note)}</p>` : ''}
-      ${s.check ? `<p class="mt-3 flex gap-2 rounded-lg border border-dashed border-bd-default px-4 py-3 text-[15px]"><span class="tag-flag shrink-0">확인 필요</span><span class="text-tx-secondary">${esc(s.check)} 사내 배포 전에 정하거나 이 칸을 숨겨요.</span></p>` : ''}`).join('')}
+      ${s.check ? `<p class="mt-3 flex gap-2 rounded-lg border border-dashed border-bd-default px-4 py-3 text-[15px]"><span class="tag-flag shrink-0">준비 중</span><span class="text-tx-secondary">${esc(s.check)} 화면이 정해지면 이곳에 더해요.</span></p>` : ''}`).join('')}
     <p class="mt-10 text-[15px] text-tx-secondary">문구 말투는 <a class="font-semibold text-tx-brand hover:underline" href="writing.html#error">UX Writing · 오류는 이유와 해결 방법을 함께</a>를 따라요.</p>`;
   buildToc(); icons();
 })();

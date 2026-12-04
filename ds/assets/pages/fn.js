@@ -40,7 +40,7 @@
     const r4 = FN_RADIUS.find(r => r[1] === 4) || FN_RADIUS[0];
     const radiusEx = r4 ? `<div class="mt-4 flex items-center gap-4">
       <span class="grid h-16 w-16 place-items-center rounded-lg bg-bg-area"><span class="h-10 w-10 border-2 border-bd-brand bg-bg-primary" style="border-radius:${r4[1]}px"></span></span>
-      <p class="text-[15px] text-tx-secondary"><button class="token" data-copy="${esc(r4[0])}">${esc(r4[0])}</button> (${r4[2]}곳). FnGuide 피그마에는 별도 모서리 저장값이 없어 Component 페이지에서 실제로 사용된 값으로 정리했습니다.</p></div>` : '';
+      <p class="text-[15px] text-tx-secondary"><button class="token" data-copy="${esc(r4[0])}">${esc(r4[0])}</button> (${r4[2]}곳). FnGuide 피그마에는 별도 모서리 토큰이 없어 Component 페이지에서 실제로 사용된 값으로 정리했습니다.</p></div>` : '';
     const bb = sem('bg-brand');
     return `
       <h2 id="what" class="h2">디자인 토큰이란 무엇입니까?</h2>
@@ -62,8 +62,8 @@
 
       <h2 id="figma" class="h2">피그마와 이름</h2>
       <ul class="mt-4 space-y-2 text-[16px] text-tx-secondary">
-        <li>· 색은 피그마 저장값 묶음 <span class="font-mono text-[14px]">Project Color</span> (${FN.colors.length}개)에 들어 있습니다. Base는 <span class="font-mono text-[14px]">base/…</span>(${FN.base.length}개), Semantic은 <span class="font-mono text-[14px]">semantic/…</span>(${FN.semantic.length}개) 폴더입니다.</li>
-        <li>· 모서리와 글자 단계는 별도 저장값 대신 Component 페이지에서 실제로 사용된 값으로 모았습니다.</li>
+        <li>· 색은 피그마 토큰 묶음 <span class="font-mono text-[14px]">Project Color</span> (${FN.colors.length}개)에 들어 있습니다. Base는 <span class="font-mono text-[14px]">base/…</span>(${FN.base.length}개), Semantic은 <span class="font-mono text-[14px]">semantic/…</span>(${FN.semantic.length}개) 폴더입니다.</li>
+        <li>· 모서리와 글자 단계는 별도 토큰 대신 Component 페이지에서 실제로 사용된 값으로 모았습니다.</li>
         <li>· 이름은 <b class="text-tx-primary">부위 - 대상 - 상태</b> 순서입니다. 자세한 읽는 법은 <a class="text-tx-brand underline underline-offset-4" href="fnguide.html#rule">Overview 쪽</a>에서 확인할 수 있습니다.</li>
       </ul>`;
   };
@@ -131,11 +131,18 @@
   // 의미 색 — 와이즈리포트 color.js 처럼 상단 묶음 필터 칩 + 표 머리 + 영문 묶음명
   const GROUP_KO = { background: '바탕', text: '글자', border: '테두리', divider: '구분선', icon: '아이콘', chip: '칩', chart: '차트' };
   let colorGroup = (p => GROUP_KO[p] ? p : 'all')(new URLSearchParams(location.search).get('g'));
+  // 글자 · 아이콘 색의 흰 바탕 대비(S-17, 와이즈리포트 Semantic Colors 와 같은 표시). 글자 4.5 · 아이콘 3.0
+  const fnPill = c => {
+    const isTx = c.name.startsWith('tx-'), isIc = c.name.startsWith('ic-');
+    if (!(isTx || isIc) || /inverse|white|on-|button-primary/.test(c.name) || c.group === 'chart' || c.group === 'chip') return '';
+    const need = isIc ? 3 : 4.5, r = WRU.contrast(c.light.hex, '#ffffff'), ok = r >= need;
+    return `<span class="${ok ? 'pill-pass' : 'pill-fail'}" title="흰 바탕 대비 ${r.toFixed(2)} (기준 ${need})">대비 ${r.toFixed(1)}</span>`;
+  };
   const semRow = c => `
     <div id="tok-${esc(c.name)}" class="tbl-row grid grid-cols-[40px_minmax(0,1fr)] items-center gap-3 px-4 py-3 md:grid-cols-[40px_minmax(0,1.3fr)_minmax(0,1fr)] md:gap-6">
       ${swatch(c.light.hex, 'h-9 w-9', c.name + ' ' + c.light.hex)}
       <button class="token justify-self-start" data-copy="${esc(c.name)}" aria-label="${esc(c.name)} 복사">${esc(c.name)}</button>
-      <p class="col-span-2 text-[13px] tabular-nums text-tx-secondary md:col-span-1 md:text-[14px]">${c.light.base ? `<span class="font-mono">${esc(c.light.base)}</span>` : '<span class="text-tx-tertiary">직접 값</span>'} <button class="hex" data-copy="${c.light.hex}" aria-label="값 ${c.light.hex} 복사">${c.light.hex}</button></p>
+      <p class="col-span-2 text-[13px] tabular-nums text-tx-secondary md:col-span-1 md:text-[14px]">${c.light.base ? `<span class="font-mono">${esc(c.light.base)}</span>` : '<span class="text-tx-tertiary">직접 값</span>'} <button class="hex" data-copy="${c.light.hex}" aria-label="값 ${c.light.hex} 복사">${c.light.hex}</button> ${fnPill(c)}</p>
     </div>`;
   const color = () => {
     const countOf = g => FN.semantic.filter(c => c.group === g).length;
@@ -154,7 +161,7 @@
     return `<div class="mt-4 flex flex-wrap items-center gap-2" id="filters" aria-label="묶음으로 거르기">${chips}</div>
       <p class="mt-4 text-[14px] text-tx-tertiary" id="result-count" aria-live="polite">${colorGroup === 'all' ? `모두 ${shown}개` : `${shown}개 보이는 중`}</p>
       <div class="mt-2">${body}</div>
-      <p class="mt-8 text-[14px] text-tx-tertiary">와이즈리포트는 버튼 · 입력 · 선택처럼 부품별 묶음이 따로 있지만, FnGuide.com은 바탕 · 글자 · 테두리처럼 부위별 묶음만 있습니다.</p>`;
+      <p class="mt-8 text-[14px] text-tx-tertiary">와이즈리포트는 버튼 · 입력 · 선택처럼 부품별 묶음이 따로 있지만, FnGuide.com은 바탕 · 글자 · 테두리처럼 부위별 묶음만 있습니다. 글자 · 아이콘 색 옆 숫자는 흰 바탕(bg-primary) 위 대비이며, 글자는 4.5 · 아이콘은 3.0 이상이면 초록입니다.</p>`;
   };
 
   // 글자
@@ -177,7 +184,7 @@
         <div><dt class="text-tx-tertiary">스타일</dt><dd class="mt-1 font-semibold tabular-nums">${FN.text.length}개</dd></div>
       </dl>
     </div>
-    <p class="mt-4 text-[14px] text-tx-tertiary">FnGuide 피그마에는 글자 스타일이 3개(term-main-title · term-sub-title · term-body)뿐입니다. 나머지는 Component 페이지에서 5곳 이상 사용된 값을 단계로 묶었으며, 이름은 이 사이트에서 붙였습니다. 견본은 실제 글꼴(Pretendard Variable)로 표시됩니다.</p>` +
+    <p class="mt-4 text-[14px] text-tx-tertiary">FnGuide 피그마에는 글자 스타일이 3개(term-main-title · term-sub-title · term-body)뿐입니다. 나머지는 Component 페이지에서 5곳 이상 사용된 값을 단계로 묶었으며, 이름은 이 사이트에서 붙였습니다. 줄마다 「피그마 등록」 · 「사이트 이름」으로 표시했습니다. 견본은 실제 글꼴(Pretendard Variable)로 표시됩니다.</p>` +
     TG.map(([g, label, use, sample]) => {
       const list = FN.text.filter(t => t.name.startsWith(g + '/'));
       if (!list.length) return '';
@@ -187,7 +194,7 @@
           <div id="ts-${slug(t.name)}" class="tbl-row grid gap-3 px-4 py-4 md:grid-cols-[minmax(0,1fr)_280px] md:items-center md:gap-6">
             <p class="min-w-0 truncate" style="${tcss(t)}" title="${esc(sample)}">${esc(sample)}</p>
             <div class="min-w-0">
-              <button class="token" data-copy="${esc(t.name)}" aria-label="${esc(t.name)} 복사">${esc(t.name)}</button>
+              <p class="flex flex-wrap items-center gap-2"><button class="token" data-copy="${esc(t.name)}" aria-label="${esc(t.name)} 복사">${esc(t.name)}</button>${/스타일 term-/.test(t.use || '') ? '<span class="rounded-full bg-bg-selected px-2 py-0.5 text-[12px] font-semibold text-tx-brand">피그마 등록</span>' : '<span class="rounded-full bg-bg-secondary px-2 py-0.5 text-[12px] font-semibold text-tx-secondary">사이트 이름</span>'}</p>
               <p class="mt-1 text-[13px] tabular-nums text-tx-tertiary">${t.size}px · ${WK[t.weight]} ${W[t.weight]} · 줄간격 ${t.lh === 'auto' ? '자동' : t.lh} · 자간 ${t.ls === '0%' ? '0' : t.ls}</p>
               <p class="text-[13px] text-tx-tertiary">${esc(t.use)}</p>
             </div>
@@ -197,7 +204,7 @@
   // 모서리 · 그림자 · 흐림 · 그라데이션
   const radius = () => `
     <h2 id="radius" class="h2" data-toc="모서리">모서리 <span class="h2-count">${FN_RADIUS.length}</span></h2>
-    <p class="desc">FnGuide 피그마에는 별도 모서리 저장값이 없습니다. Component 페이지에서 실제로 사용된 값을 사용 횟수와 함께 정리했습니다. 가장 많이 사용하는 값은 4px입니다. 견본을 누르면 이름이 복사됩니다.</p>
+    <p class="desc">FnGuide 피그마에는 별도 모서리 토큰이 없습니다. Component 페이지에서 실제로 사용된 값을 사용 횟수와 함께 정리했습니다. 가장 많이 사용하는 값은 4px입니다. 견본을 누르면 이름이 복사됩니다.</p>
     <div class="mt-6 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 md:grid-cols-6">${FN_RADIUS.map(([name, v, n]) => `
       <div class="min-w-0" id="s-${slug(name)}">
         <button class="group block w-full text-left" data-copy="${esc(name)}" aria-label="${esc(name)} 복사">
@@ -332,7 +339,7 @@
 
   // 부품 공통 도우미
   const detailHref = c => `fn-component.html?name=${encodeURIComponent(c.img)}`;
-  const wrLink = n => { const c = (window.WR_COMPONENTS || []).find(x => x.name.trim() === n); return c ? `<a class="font-mono text-[14px] font-semibold text-tx-brand hover:underline" href="component.html?name=${encodeURIComponent(window.WR_SLUG ? WR_SLUG(c.name) : slug(n))}">${esc(n)}</a>` : `<span class="font-mono text-[14px]">${esc(n)}</span>`; };
+  const wrLink = n => { const c = (window.WR_COMPONENTS || []).find(x => x.name.trim() === n); return c ? `<a class="inline-flex items-center gap-0.5 font-mono text-[14px] font-semibold text-tx-brand underline underline-offset-2" href="component.html?name=${encodeURIComponent(window.WR_SLUG ? WR_SLUG(c.name) : slug(n))}">${esc(n)}<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a>` : `<span class="font-mono text-[14px]">${esc(n)}</span>`; };
   // 와이즈리포트처럼 묶음 위 갈래(일반 · 탐색 · 입력 …)를 함께 보임
   const grpOf = id => ((window.WR_COMP_SECTIONS || []).find(x => x.id === id) || {}).group;
   const secLabel = ([id, name]) => { const g = grpOf(id); return g && g !== name ? `${esc(g)} / ${esc(name)}` : esc(name); };
@@ -343,7 +350,7 @@
     ? (window.FN_PATTERN_SECTIONS || []).flatMap(s => FN_COMPONENTS.filter(c => c.tier === 'pattern' && c.s === s.id && !isHidden(c)))
     : FN_COMP_SECTIONS.flatMap(([id]) => FN_COMPONENTS.filter(c => c.tier !== 'pattern' && c.s === id && !isHidden(c)));
 
-  // 부품 상세 — 와이즈리포트 component.html 과 같은 짜임(부품 모습 · 들어 있는 요소 · 종류 칸 · 쓰는 저장값)
+  // 부품 상세 — 와이즈리포트 component.html 과 같은 짜임(부품 모습 · 들어 있는 요소 · 종류 칸 · 쓰는 토큰)
   const detail = () => {
     const rawName = (new URLSearchParams(location.search).get('name') || '').toLowerCase();
     const name = rawName === 'button' ? 'button-fill' : rawName;
@@ -383,14 +390,14 @@
     const mergeHtml = mergedList.map(m => {
       const mLive = !!(window.FN_LIVE_UI && FN_LIVE_UI.has(m.liveId));
       const mD = (window.FN_COMP_DETAIL || {})[m.liveId] || (window.FN_COMP_DETAIL || {})[m.node] || { p: [] };
-      const propNote = !mLive && mD.p.length ? `<p class="mt-2 text-[13px] text-tx-tertiary">종류 칸: ${mD.p.map(([pn, pv]) => `<span class="font-mono text-tx-secondary">${esc(pn)}</span>(${esc(pv)})`).join(' · ')}</p>` : '';
+      const propNote = !mLive && mD.p.length ? `<p class="mt-2 text-[13px] text-tx-tertiary">속성: ${mD.p.map(([pn, pv]) => `<span class="font-mono text-tx-secondary">${esc(pn)}</span>(${esc(pv)})`).join(' · ')}</p>` : '';
       return `<h3 class="mt-10 text-[18px] font-bold">${esc(m.lbl)} · <a class="font-mono text-tx-brand hover:underline" href="${detailHref(m.c)}">${esc(m.c.fn)}</a></h3>
         <p class="desc">${isPat ? `피그마 위치: ${esc(m.c.at)}.` : `사이트에서 이 부품과 함께 표시하는 관련 요소입니다. 피그마에서는 별도 부품(${esc(m.c.at)})입니다.`}${m.c.note ? ' ' + esc(m.c.note) : ''}</p>
         ${mLive ? `<div class="mt-4">${FN_LIVE_UI.matrix(m.liveId)}</div>${demoBox(m.liveId, 'h4')}` : figOf(m.c) + propNote}`;
     }).join('') + kidsList.map(m => {
       const mLive = !!(window.FN_LIVE_UI && FN_LIVE_UI.has(m.liveId));
       const mD = (window.FN_COMP_DETAIL || {})[m.liveId] || (window.FN_COMP_DETAIL || {})[m.node] || { p: [] };
-      const propNote = !mLive && mD.p.length ? `<p class="mt-2 text-[13px] text-tx-tertiary">종류 칸: ${mD.p.map(([pn, pv]) => `<span class="font-mono text-tx-secondary">${esc(pn)}</span>(${esc(pv)})`).join(' · ')}</p>` : '';
+      const propNote = !mLive && mD.p.length ? `<p class="mt-2 text-[13px] text-tx-tertiary">속성: ${mD.p.map(([pn, pv]) => `<span class="font-mono text-tx-secondary">${esc(pn)}</span>(${esc(pv)})`).join(' · ')}</p>` : '';
       return `<h3 class="mt-10 text-[18px] font-bold">들어 있는 요소 · <a class="font-mono text-tx-brand hover:underline" href="${detailHref(m.c)}">${esc(m.c.fn)}</a></h3>
         <p class="desc">이 부품 안에 들어가는 조각입니다.${m.c.note ? ' ' + esc(m.c.note) : ''}</p>
         ${mLive ? `<div class="mt-4">${FN_LIVE_UI.matrix(m.liveId)}</div>` : figOf(m.c) + propNote}`;
@@ -402,10 +409,11 @@
     const ROLE = [['bg', '배경'], ['bd', '테두리'], ['divider', '구분선'], ['ic', '아이콘'], ['tx', '글자'], ['ct', '차트']];
     const colorRow = n => {
       const t = colorOf[n];
-      if (!t) return `<li class="flex items-center gap-3 rounded-lg border border-dashed border-bd-default px-3 py-2"><span class="min-w-0 flex-1 break-words font-mono text-[14px] font-semibold">${esc(n)}</span><span class="text-[13px] text-tx-tertiary">목록에 없음</span></li>`;
-      return `<li><a href="${t.kind === 'base' ? 'fn-palette.html' : 'fn-color.html#tok-' + encodeURIComponent(n)}" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-bg-area">
-        <span class="min-w-0 flex-1 break-words font-mono text-[14px] font-semibold">${esc(n)}</span>
-        <span class="inline-flex w-[108px] items-center gap-1.5">${swatch(t.light.hex, 'h-4 w-4 shrink-0 !rounded', n + ' ' + t.light.hex)}<span class="font-mono text-[14px] text-tx-tertiary">${esc(t.light.hex)}</span></span></a></li>`;
+      if (!t) return `<li class="flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-bd-default px-3 py-2"><button type="button" data-copy="${esc(n)}" class="inline-flex min-w-0 basis-full items-center gap-1.5 break-all rounded text-left font-mono text-[14px] font-semibold hover:text-tx-brand sm:basis-0 sm:flex-1" title="이름 복사">${esc(n)}<i data-lucide="copy" class="h-3.5 w-3.5 shrink-0 text-tx-tertiary"></i></button><span class="text-[13px] text-tx-tertiary">목록에 없음</span></li>`;
+      return `<li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-3 py-1.5 hover:bg-bg-area">
+        <button type="button" data-copy="${esc(n)}" class="inline-flex min-w-0 basis-full items-center gap-1.5 break-all rounded text-left font-mono text-[14px] font-semibold hover:text-tx-brand sm:basis-0 sm:flex-1" title="이름 복사">${esc(n)}<i data-lucide="copy" class="h-3.5 w-3.5 shrink-0 text-tx-tertiary"></i></button>
+        <button type="button" data-copy="${esc(t.light.hex)}" class="inline-flex w-[108px] items-center gap-1.5 rounded" title="값 복사">${swatch(t.light.hex, 'h-4 w-4 shrink-0 !rounded', n + ' ' + t.light.hex)}<span class="font-mono text-[14px] text-tx-tertiary">${esc(t.light.hex)}</span></button>
+        <a href="${t.kind === 'base' ? 'fn-palette.html' : 'fn-color.html#tok-' + encodeURIComponent(n)}" class="grid h-8 w-8 place-items-center rounded text-ic-secondary hover:bg-bg-secondary hover:text-tx-brand" aria-label="${esc(n)} ${t.kind === 'base' ? 'Base Colors' : 'Semantic Colors'} 페이지에서 보기"><i data-lucide="arrow-right" class="h-4 w-4"></i></a></li>`;
     };
     const pre = n => (ROLE.find(([p]) => n.startsWith(p + '-')) || ['etc'])[0];
     const groups = [...ROLE, ['etc', '기타']].map(([p, label]) => [label, D.c.filter(n => pre(n) === p)]).filter(([, l]) => l.length);
@@ -418,18 +426,15 @@
       : `<a href="fn-components.html" class="hover:text-tx-primary">Components</a>${sec ? `<i data-lucide="chevron-right" class="h-3.5 w-3.5"></i><a href="fn-components.html#sec-${sec[0]}" class="hover:text-tx-primary">${secLabel(sec)}</a>` : ''}`;
     const allMergeLive = mergedList.length > 0 && mergedList.every(m => window.FN_LIVE_UI && FN_LIVE_UI.has(m.liveId));
     const lookHtml = live
-      ? `<p class="desc">실제로 동작하는 부품입니다. 피그마 값(크기 · 여백 · 색 · 글자)을 그대로 옮겼습니다.${K.hover ? ' 마우스를 올리면 hover 상태로 바뀝니다.' : ''}${K.toggle ? ' 클릭하면 선택 상태가 바뀝니다.' : ''}</p>
+      ? `<p class="desc">실제로 동작하는 부품입니다. 피그마 값(크기 · 여백 · 색 · 글자)을 그대로 옮겼습니다.${K.hover ? ' 마우스를 올리면 hover 상태로 바뀝니다.' : ''}${K.toggle ? ' 클릭하면 선택 상태가 바뀝니다.' : ''} — 는 피그마에 없는 조합입니다.</p>
         <div class="mt-4">${FN_LIVE_UI.matrix(liveId)}</div>${demoBox(liveId, 'h3')}${mergeHtml}`
       : (c.site && mergedList.length)
         ? `<p class="desc">${allMergeLive ? `실제로 동작하는 화면 부품 ${mergedList.length}종을 한 페이지에 모았습니다. 마우스를 올리거나 클릭해 상태 변화를 확인해 보세요.` : `피그마에 나뉘어 있는 관련 화면 부품 ${mergedList.length}개를 한 페이지에 모았습니다. 각 그림을 클릭하면 원본 크기로 확인할 수 있습니다.`}</p>${mergeHtml}`
         : `<p class="desc">종류(variant)를 모두 펼친 FnGuide 피그마 그림입니다. 피그마 위치: ${esc(c.at)}</p>${figOf(c)}${mergeHtml}`;
     return `
-    <nav class="flex flex-wrap items-center gap-1 text-[14px] text-tx-tertiary" aria-label="위치">${crumb}</nav>
-    <h1 class="mt-3 break-all ${LABEL === c.fn ? 'font-mono ' : ''}text-[28px] font-bold leading-[1.25] tracking-[-0.02em] md:text-[36px]">${esc(LABEL)}</h1>${LABEL !== c.fn ? `<p class="mt-2 font-mono text-[16px] text-tx-tertiary">${esc(c.fn)}</p>` : ''}
-    <p class="mt-3">${badge(c.st)}</p>
+    <h1 class="break-all ${LABEL === c.fn ? 'font-mono ' : 'page-title '}text-[34px] font-bold leading-[1.2] md:text-[44px]">${esc(LABEL)}</h1>${LABEL !== c.fn ? `<p class="mt-2 font-mono text-[16px] text-tx-tertiary">${esc(c.fn)}</p>` : ''}
     <p class="lead">${esc(c.note || (c.st === '같음' ? '와이즈리포트 짝과 쓰임 및 변형이 거의 같습니다.' : '와이즈리포트 짝과 쓰임은 같으며 변형이나 모양이 일부 다릅니다.'))}</p>
     ${relBar}
-    <div class="mt-4 flex flex-wrap items-center gap-2 rounded-lg bg-bg-area px-4 py-3 text-[15px]"><span class="text-tx-secondary">와이즈리포트 짝</span>${c.wr.map(wrLink).join('<span class="text-tx-tertiary">·</span>')}</div>
     <div class="mt-6 flex flex-wrap gap-2">
       <button class="inline-flex h-9 items-center gap-2 rounded-lg border border-bd-default px-3 text-[15px] font-semibold hover:bg-bg-secondary" data-copy="${esc(c.figma || c.fn)}"><i data-lucide="copy" class="h-4 w-4"></i>이름 복사</button>
       ${window.FN_COMP_DOC ? `<a class="inline-flex h-9 items-center gap-2 rounded-lg border border-bd-default px-3 text-[15px] font-semibold hover:bg-bg-secondary" href="https://www.figma.com/design/${FN_META.docFile}/?node-id=${FN_COMP_DOC[((c.at || '').match(/(\d+:\d+)\s*$/) || [])[1]] || FN_COMP_PAGES['기타']}" target="_blank" rel="noopener noreferrer">피그마 부품 설명서<i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>` : ''}
@@ -438,15 +443,24 @@
     <h2 id="look" class="h2">부품 모습</h2>
     ${lookHtml}
 
-    ${D.p.length ? `<h2 id="props" class="h2">종류 칸<span class="h2-count">${D.p.length}</span></h2>
+    ${D.p.length ? `<h2 id="props" class="h2">속성(Properties)<span class="h2-count">${D.p.length}</span></h2>
     <p class="desc">피그마에서 부품을 선택한 뒤 오른쪽 속성 칸에서 변경하는 값입니다. 이름은 피그마 그대로 적었습니다.</p>
     <div class="tbl mt-4">${D.p.map(([n, v]) => `<div class="tbl-row grid gap-1 px-4 py-3 md:grid-cols-[180px_minmax(0,1fr)] md:gap-4">
       <p class="font-mono text-[14px] font-semibold">${esc(n)}</p><p class="text-[15px] text-tx-secondary">${esc(v)}</p></div>`).join('')}</div>` : ''}
 
-    <h2 id="tokens" class="h2">쓰는 저장값</h2>
-    <p class="desc">이 부품 안에 연결된 저장값입니다. 이름을 누르면 FnGuide.com Foundations 페이지로 이동합니다.</p>
+    ${(() => { const RU = (window.FN_RULES || {})[node]; if (!RU) return '';
+      const li = (txt, good) => txt.split(/(?<=[다요]\.)\s+/).filter(Boolean).map(t => `<li class="flex gap-3 rounded-lg border border-bd-light bg-bg-primary px-4 py-3"><i data-lucide="${good ? 'check' : 'x'}" class="mt-1 h-4 w-4 shrink-0 ${good ? 'text-tx-success' : 'text-tx-danger'}"></i><span class="min-w-0 text-[16px]">${esc(t)}</span></li>`).join('');
+      return `<h2 id="rules" class="h2">사용 규칙</h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <div><p class="mb-2 text-[14px] font-semibold text-tx-success">이렇게</p><ul class="space-y-2">${li(RU[0], true)}</ul></div>
+        <div><p class="mb-2 text-[14px] font-semibold text-tx-danger">이렇게 말고</p><ul class="space-y-2">${li(RU[1], false)}</ul></div>
+      </div>
+      <p class="mt-3 text-[14px] text-tx-tertiary">FnGuide.com 원본 화면에서 실제로 쓰인 모습을 세어 정한 규칙입니다. 근거: ${esc(RU[2])}</p>`; })()}
+
+    <h2 id="tokens" class="h2">쓰는 토큰</h2>
+    <p class="desc">이 부품 안에 연결된 토큰입니다. 이름이나 값을 클릭하면 복사되고, 끝의 화살표를 클릭하면 FnGuide.com Foundations 페이지로 이동합니다.</p>
     <div class="tbl mt-4">
-      <div class="tbl-row grid gap-2 px-4 py-4 md:grid-cols-[80px_minmax(0,1fr)] md:gap-4"><p class="text-[15px] font-semibold">색</p><div class="min-w-0">${groups.length ? `<div class="space-y-5">${groups.map(([label, l]) => `<div><p class="mb-1 text-[14px] font-semibold text-tx-secondary">${label} <span class="font-normal text-tx-tertiary">${l.length}</span></p><ul class="grid max-w-[480px]">${l.map(colorRow).join('')}</ul></div>`).join('')}</div>` : '<span class="text-[15px] text-tx-tertiary">연결된 것 없음</span>'}</div></div>
+      <div class="tbl-row grid gap-2 px-4 py-4 md:grid-cols-[80px_minmax(0,1fr)] md:gap-4"><p class="text-[15px] font-semibold">색</p><div class="min-w-0">${groups.length ? `<div class="mb-1 hidden max-w-[480px] items-center gap-x-3 px-3 text-[13px] text-tx-tertiary sm:flex"><span class="flex-1">이름 · 클릭하면 복사</span><span class="w-[108px]">값</span><span class="w-8"></span></div><div class="space-y-5">${groups.map(([label, l]) => `<div><p class="mb-1 text-[14px] font-semibold text-tx-secondary">${label} <span class="font-normal text-tx-tertiary">${l.length}</span></p><ul class="grid max-w-[480px]">${l.map(colorRow).join('')}</ul></div>`).join('')}</div>` : '<span class="text-[15px] text-tx-tertiary">연결된 것 없음</span>'}</div></div>
       <div class="tbl-row grid gap-2 px-4 py-4 md:grid-cols-[80px_minmax(0,1fr)] md:gap-4"><p class="text-[15px] font-semibold">효과</p><div class="flex flex-wrap gap-2">${D.e.length ? D.e.map(effChip).join('') : '<span class="text-[15px] text-tx-tertiary">연결된 것 없음</span>'}</div></div>
     </div>
 
@@ -472,7 +486,6 @@
           ${c.note ? `<p class="mt-1 line-clamp-2 text-[14px] text-tx-secondary">${esc(c.note)}</p>` : ''}
           <p class="mt-3 text-[13px] text-tx-tertiary">와이즈리포트 짝</p>
           <p class="mt-0.5 flex flex-wrap gap-x-3 gap-y-1">${c.wr.map(wrLink).join('')}</p>
-          <p class="mt-3 text-[13px] tabular-nums text-tx-tertiary">피그마 ${esc(c.at)}</p>
         </div>
       </div>`; };
     const vis = FN_COMPONENTS.filter(c => c.tier !== 'pattern' && !isHidden(c));
@@ -495,7 +508,7 @@
       const list = vis.filter(c => c.s === id && (!compQuery || c.fn.toLowerCase().includes(compQuery) || FN_TITLE(c).toLowerCase().includes(compQuery) || (c.merge || []).some(([m]) => m.toLowerCase().includes(compQuery))));
       if (!list.length) return '';
       shown += list.length;
-      return `<h2 id="sec-${id}" class="h2 first:mt-6" data-toc="${esc(name)}">${g && g !== name ? `<span class="text-tx-tertiary">${esc(g)} /</span> ` : ''}${esc(name)} <span class="h2-count">${list.length}</span></h2>
+      return `<h2 id="sec-${id}" class="h2 first:mt-6" data-toc="${esc(name)}">${esc(name)} <span class="h2-count">${list.length}</span></h2>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">${list.map(card).join('')}</div>`;
     }).join('');
     const empty = !shown ? `<div class="empty mt-8"><i data-lucide="search-x" class="mx-auto h-6 w-6 text-tx-tertiary"></i><p class="mt-2 font-semibold">일치하는 부품이 없습니다</p><p class="mt-1 text-[15px] text-tx-secondary">묶음 필터를 "전체"로 변경해 보세요.</p></div>` : '';
@@ -504,7 +517,7 @@
       : `부품 <b class="tabular-nums text-tx-primary">${vis.length}</b> · 같음 <b class="tabular-nums text-tx-primary">${n('같음')}</b> · 비슷함 <b class="tabular-nums text-tx-primary">${n('비슷함')}</b> · 아이콘 묶음 <b class="tabular-nums text-tx-primary">${ICON_FILES.length}</b>`;
     return `<div class="flex flex-wrap items-center gap-2" id="filters" aria-label="묶음으로 거르기">${chips}</div>
       <p class="mt-4 text-[14px] text-tx-tertiary" id="result-count" aria-live="polite">${countTxt}</p>
-      <p class="mt-2 text-[14px] text-tx-tertiary">와이즈리포트에 짝이 있는 부품만 같은 묶음 순서로 모았습니다. 같음 = 쓰임과 변형이 거의 같음 · 비슷함 = 쓰임은 같고 변형이나 모양이 다름. 카드를 누르면 동작하는 모습과 종류 · 저장값을 확인할 수 있습니다. 그림으로 둔 항목(footer-area · 아이콘 묶음)은 피그마 그대로여서 보라 점선이 함께 표시됩니다.</p>
+      <p class="mt-2 text-[14px] text-tx-tertiary">와이즈리포트에 짝이 있는 부품만 같은 묶음 순서로 모았습니다. 같음 = 쓰임과 변형이 거의 같음 · 비슷함 = 쓰임은 같고 변형이나 모양이 다름. 카드를 누르면 동작하는 모습과 종류 · 토큰을 확인할 수 있습니다. 그림으로 둔 항목(footer-area · 아이콘 묶음)은 피그마 그대로여서 보라 점선이 함께 표시됩니다.</p>
       <div class="mt-2">${body}${empty}</div>`;
   };
 
@@ -583,7 +596,6 @@
           ${c.note ? `<p class="mt-1 line-clamp-2 text-[14px] text-tx-secondary">${esc(c.note)}</p>` : ''}
           <p class="mt-3 text-[13px] text-tx-tertiary">와이즈리포트 짝</p>
           <p class="mt-0.5 flex flex-wrap gap-x-3 gap-y-1">${c.wr.map(wrLink).join('')}</p>
-          <p class="mt-3 text-[13px] tabular-nums text-tx-tertiary">피그마 ${esc(c.at)}</p>
         </div>
       </div>`;
     };
@@ -605,7 +617,7 @@
       : `대표 항목 <b class="tabular-nums text-tx-primary">${vis.length}</b> · 피그마 부품 <b class="tabular-nums text-tx-primary">${totalParts}</b> · 상태 화면 <a class="font-semibold text-tx-brand hover:underline" href="fn-states.html">Screen States</a>`;
     return `<div class="flex flex-wrap items-center gap-2" id="filters" aria-label="묶음으로 거르기">${chips}</div>
       <p class="mt-4 text-[14px] text-tx-tertiary" id="result-count" aria-live="polite">${countTxt}</p>
-      <p class="mt-2 text-[14px] text-tx-tertiary">와이즈리포트 Screen Components와 동일한 4개 쓰임새 묶음으로 구성했습니다(13. 서비스 소개 제외). 카드를 클릭하면 실제로 동작하는 화면 부품과 종류 칸, 연결된 디자인 토큰을 확인할 수 있습니다.</p>
+      <p class="mt-2 text-[14px] text-tx-tertiary">와이즈리포트 Screen Components와 동일한 4개 쓰임새 묶음으로 구성했습니다. 카드를 클릭하면 실제로 동작하는 화면 부품과 종류 칸, 연결된 디자인 토큰을 확인할 수 있습니다.</p>
       <div class="mt-2">${body}</div>`;
   };
 
@@ -700,24 +712,24 @@
       <p class="desc">화면을 표시할 수 없는 원인을 먼저 구분합니다. 원인에 따라 사용하는 부품과 안내 문구, 다음 동작이 달라집니다.</p>
       <div class="tbl mt-4">${S.map(s => `
         <a href="#${s.id}" class="tbl-row grid gap-1 px-4 py-3 md:grid-cols-[220px_minmax(0,1fr)] md:gap-4">
-          <span class="font-semibold">${esc(s.title)}${s.check && !s.copy.length ? ' <span class="tag-flag">확인 필요</span>' : ''}</span>
+          <span class="font-semibold">${esc(s.title)}${s.check && !s.copy.length ? ' <span class="tag-flag">준비 중</span>' : ''}</span>
           <span class="text-[15px] text-tx-secondary">${esc(s.when)}</span></a>`).join('')}</div>
       ${S.map(s => `
         <h2 id="${s.id}" class="h2">${esc(s.title)}</h2>
         <p class="desc">${esc(s.when)}</p>
-        ${s.parts.length || s.tok ? `<p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px]"><span class="text-tx-tertiary">쓰는 부품</span>${s.parts.map(fnComp).join('<span class="text-tx-tertiary">·</span>')}${s.tok ? `<span class="text-tx-tertiary">· 저장값</span><a href="fn-blur.html" class="font-mono text-[14px] font-semibold text-tx-brand hover:underline">${esc(s.tok)}</a>` : ''}</p>` : ''}
+        ${s.parts.length || s.tok ? `<p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px]"><span class="text-tx-tertiary">쓰는 부품</span>${s.parts.map(fnComp).join('<span class="text-tx-tertiary">·</span>')}${s.tok ? `<span class="text-tx-tertiary">· 토큰</span><a href="fn-blur.html" class="font-mono text-[14px] font-semibold text-tx-brand hover:underline">${esc(s.tok)}</a>` : ''}</p>` : ''}
         ${s.demo ? `<div class="mt-4 overflow-x-auto rounded-xl border border-bd-light bg-bg-primary p-6" tabindex="0" aria-label="${esc(s.title)} 예시">${s.demo()}</div>` : ''}
         ${s.copy.length ? `<div class="mt-4 space-y-2">${s.copy.map(([t, b, src]) => `
           <div class="rounded-lg bg-bg-area px-4 py-3"><p class="font-semibold">${esc(t)}</p>${b ? `<p class="mt-1 text-[15px] text-tx-secondary">${esc(b)}</p>` : ''}<p class="mt-1 text-[13px] text-tx-tertiary">${esc(src)}</p></div>`).join('')}</div>` : ''}
         ${s.next ? `<p class="mt-3 text-[15px]"><span class="font-semibold">다음 할 일</span> <span class="text-tx-secondary">${esc(s.next)}</span></p>` : ''}
         ${s.note ? `<p class="mt-2 flex gap-2 text-[14px] text-tx-secondary"><i data-lucide="pencil" class="mt-0.5 h-4 w-4 shrink-0 text-tx-tertiary"></i>${esc(s.note)}</p>` : ''}
-        ${s.check ? `<p class="mt-3 flex gap-2 rounded-lg border border-dashed border-bd-default px-4 py-3 text-[15px]"><span class="tag-flag shrink-0">확인 필요</span><span class="text-tx-secondary">${esc(s.check)}</span></p>` : ''}`).join('')}
+        ${s.check ? `<p class="mt-3 flex gap-2 rounded-lg border border-dashed border-bd-default px-4 py-3 text-[15px]"><span class="tag-flag shrink-0">준비 중</span><span class="text-tx-secondary">${esc(s.check)} 화면이 정해지면 이곳에 추가합니다.</span></p>` : ''}`).join('')}
       <p class="mt-10 text-[15px] text-tx-secondary">오류 안내 문체와 기준은 <a class="font-semibold text-tx-brand hover:underline" href="fn-writing.html#error">UX Writing · 오류는 원인과 해결 방법을 함께</a>를 따릅니다.</p>`;
   };
 
   const R = { 'fn-foundations': overview, 'fn-design-token': designToken, 'fn-palette': palette, 'fn-color': color, 'fn-typography': type, 'fn-radius': radius, 'fn-shadow': shadow, 'fn-blur': blur, 'fn-gradient': gradient, 'fn-writing': writing, 'fn-formatting': formatting, 'fn-components': components, 'fn-patterns': patterns, 'fn-states': states, 'fn-component': detail };
   // 카드 미리보기가 칸보다 크면 줄여서 다 보이게(와이즈 components.js fitPreviews 와 같음)
-  const fit = () => document.querySelectorAll('[data-pv]').forEach(box => { const x = box.firstElementChild; if (!x) return; x.style.zoom = ''; const k = Math.min(1, (box.clientHeight - 24) / x.scrollHeight, (box.clientWidth - 24) / x.scrollWidth); if (k < 1) x.style.zoom = Math.max(k, .3).toFixed(3); });
+  const fit = () => document.querySelectorAll('[data-pv]').forEach(box => { const x = box.firstElementChild; if (!x) return; x.style.zoom = ''; window.DS_FIT(box, x); }); // S-15 맞춤은 app.js 한 곳
   const mount = () => { if (el && R[page]) { el.innerHTML = R[page](); buildToc(); icons(); if (page === 'fn-components' || page === 'fn-patterns') fit(); if (page === 'fn-component' && window.FN_LIVE_UI && FN_LIVE_UI.fitCells) FN_LIVE_UI.fitCells(); } };
   mount();
   if (page === 'fn-component' && window.FN_LIVE_UI && FN_LIVE_UI.fitCells) {
@@ -727,7 +739,7 @@
     window.addEventListener('resize', WRU.debounce ? WRU.debounce(fit, 150) : fit);
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-fn-g]'); if (!b) return;
-      compGroup = b.dataset.fnG; mount();
+      compGroup = b.dataset.fnG; mount(); const f = document.querySelector(`[data-fn-g="${compGroup}"]`); if (f) f.focus(); // S-22
     });
     window.addEventListener('hashchange', () => {
       if (!/^#sec-/.test(location.hash) || document.getElementById(location.hash.slice(1))) return;
@@ -738,7 +750,7 @@
     window.addEventListener('resize', WRU.debounce ? WRU.debounce(fit, 150) : fit);
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-fn-pg]'); if (!b) return;
-      patGroup = b.dataset.fnPg; mount();
+      patGroup = b.dataset.fnPg; mount(); const f = document.querySelector(`[data-fn-pg="${patGroup}"]`); if (f) f.focus();
     });
     window.addEventListener('hashchange', () => {
       if (!/^#sec-/.test(location.hash) || document.getElementById(location.hash.slice(1))) return;
@@ -748,7 +760,7 @@
   if (page === 'fn-color') {
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-fn-c]'); if (!b) return;
-      colorGroup = b.dataset.fnC; mount();
+      colorGroup = b.dataset.fnC; mount(); const f = document.querySelector(`[data-fn-c="${colorGroup}"]`); if (f) f.focus();
     });
     window.addEventListener('hashchange', () => {
       if (!/^#(g|tok)-/.test(location.hash) || document.getElementById(location.hash.slice(1))) return;

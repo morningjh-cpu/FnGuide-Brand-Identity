@@ -19,7 +19,7 @@
       .fl-r{padding:12px 16px;display:flex;align-items:center;font-size:14px;color:#707070;font-family:Consolas,'SF Mono','Liberation Mono','돋움',Dotum,ui-monospace,monospace;border-top:1px solid #e8e8e8;background:#ffffff;white-space:nowrap}
       .fl-c{display:flex;align-items:center;justify-content:safe center;padding:20px 16px;border-top:1px solid #e8e8e8;background:#ffffff;min-width:0;overflow:hidden}
       .fl-grid.is-wide .fl-c{justify-content:safe center}
-      .fl-none{color:#979aa2;font-size:12px}
+      .fl-none{color:#5f6169;font-size:14px}
       /* FnGuide Service Tabs (04 리서치 tab-area = service-main-tab + service-sub-tab) */
       .fst{width:100%;font-family:'Pretendard Variable','돋움',Dotum,sans-serif;color:#0c0c0c}
       .fst .mr{display:flex;align-items:center;justify-content:space-between;gap:24px;height:50px;border-bottom:1px solid #e8e8e8}

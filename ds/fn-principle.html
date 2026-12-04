@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Principles · FnGuide.com 디자인시스템</title>
+<meta name="description" content="FnGuide.com 디자인시스템의 핵심 가치와 디자인 원칙">
+<script>document.documentElement.dataset.theme='light'</script>
+<link rel="icon" href="assets/favicon/fn.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/wanted-sans/WantedSansVariable.css">
+<link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
+<link rel="stylesheet" href="assets/site.css?v=20261204l">
+</head>
+<body data-page="fn-principle">
+<div id="app-header"></div>
+<div class="mx-auto flex max-w-page">
+  <aside id="app-side"></aside>
+  <main id="main" class="min-w-0 flex-1 px-4 py-12 md:px-12 lg:pt-6" tabindex="-1">
+    <!-- 2026-12-04 사용자가 준 글(FnGuide.com Design Principles) 그대로. 와이즈리포트 principle.html 과 같은 짜임. S-17(FN 원칙 쪽 없음)을 이 쪽으로 바꿈 → plan/phase-8/10
+         적용 사례는 화면 이름이라 링크 없이 글자로만(단추처럼 안 보이게, 사용자) -->
+    <div class="mx-auto max-w-content">
+      <p class="eyebrow">FnGuide.com</p>
+      <h1 class="page-title">Design Principles</h1>
+
+      <h2 class="h2">핵심 가치</h2>
+      <p class="mt-4 text-[24px] font-bold leading-[1.45] tracking-[-0.01em] text-tx-brand md:text-[28px]">“투자 판단에 바로 쓰는<br class="sm:hidden"> 금융 데이터”</p>
+      <p class="mt-4 text-[17px] leading-[1.7] text-tx-secondary">FnGuide.com은 증권사 보고서, 기업 실적 전망, 주주 정보 등 투자 판단에 필요한 금융 데이터를 제공하는 B2B 서비스입니다. 투자 전문가가 필요한 정보를 빠르게 찾고, 주요 지표와 세부 근거를 확인해 투자 판단에 활용할 수 있도록 돕습니다. 도입을 검토하는 고객에게는 각 서비스가 어떤 업무에 쓰이는지 명확하게 보여줍니다.</p>
+
+      <h2 class="h2">Design Principles</h2>
+      <ol class="mt-6 grid gap-6">
+        <li class="card p-6">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="text-[16px] font-bold text-tx-brand tabular-nums">01</span><h3 class="text-[19px] font-bold">핵심 정보 우선</h3><span class="text-[14px] text-tx-tertiary">Signal First</span></div>
+          <p class="mt-3 text-[17px] font-semibold">분석에 필요한 깊이를 유지하면서, 핵심 지표부터 읽히게 합니다.</p>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">현재 상태를 파악하는 데 필요한 수치와 변화를 먼저 보여줍니다. 추세와 분포는 차트로, 정확한 수치와 세부 내역은 표로 확인할 수 있게 합니다.</p>
+          <p class="mt-4 flex flex-wrap items-baseline gap-x-3 text-[15px]"><span class="text-tx-tertiary">적용 사례</span><span class="text-tx-secondary">종목별 컨센서스 · 메자닌 시장 요약</span></p>
+        </li>
+        <li class="card p-6">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="text-[16px] font-bold text-tx-brand tabular-nums">02</span><h3 class="text-[19px] font-bold">익숙한 흐름</h3><span class="text-[14px] text-tx-tertiary">Familiar Flow</span></div>
+          <p class="mt-3 text-[17px] font-semibold">사용자가 익숙한 방식으로 편안하게 업무를 이어가도록 돕습니다.</p>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">투자 전문가는 정보를 찾고, 확인하고, 다시 살펴보는 일을 반복합니다. 사용자가 익숙하게 이용해 온 업무 순서와 맥락을 바탕으로 화면을 설계합니다. 화면이 달라져도 어디서 시작하고 어떻게 이어갈지 자연스럽게 알 수 있도록 합니다.</p>
+          <p class="mt-4 flex flex-wrap items-baseline gap-x-3 text-[15px]"><span class="text-tx-tertiary">적용 사례</span><span class="text-tx-secondary">최근 본 메뉴 · 리서치 사이드 메뉴</span></p>
+        </li>
+        <li class="card p-6">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="text-[16px] font-bold text-tx-brand tabular-nums">03</span><h3 class="text-[19px] font-bold">일관된 탐색</h3><span class="text-[14px] text-tx-tertiary">Consistent Search</span></div>
+          <p class="mt-3 text-[17px] font-semibold">어느 화면에서든 원하는 정보를 쉽게 검색하고, 결과를 바로 확인할 수 있게 합니다.</p>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">여러 서비스에서 검색창의 배치와 조작 방식을 일관되게 설계합니다. 각 서비스에만 필요한 검색 조건도 같은 방식으로 찾고 적용할 수 있게 합니다.</p>
+          <p class="mt-4 flex flex-wrap items-baseline gap-x-3 text-[15px]"><span class="text-tx-tertiary">적용 사례</span><span class="text-tx-secondary">리포트 통합검색 · 검색 필터</span></p>
+        </li>
+        <li class="card p-6">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="text-[16px] font-bold text-tx-brand tabular-nums">04</span><h3 class="text-[19px] font-bold">명확한 선택</h3><span class="text-[14px] text-tx-tertiary">Informed Choice</span></div>
+          <p class="mt-3 text-[17px] font-semibold">도입을 검토하는 고객이 제공 데이터와 이용 조건을 보고 선택할 수 있게 합니다.</p>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">서비스 소개에서는 어떤 데이터를 제공하고 어떤 업무에 활용할 수 있는지 구체적으로 보여줍니다. 이용권을 비교할 때는 서비스별 제공 범위와 가격을 함께 보여줍니다.</p>
+          <p class="mt-4 flex flex-wrap items-baseline gap-x-3 text-[15px]"><span class="text-tx-tertiary">적용 사례</span><span class="text-tx-secondary">서비스 소개 · 이용권 비교 · 구독 결제</span></p>
+        </li>
+      </ol>
+
+      <h2 class="h2">Expected Outcomes</h2>
+      <p class="desc">이 원칙을 적용해 사용자 경험에서 다음과 같은 변화를 기대합니다.</p>
+      <div class="tbl mt-6">
+        <div class="tbl-row px-5 py-5">
+          <div class="flex flex-wrap items-baseline gap-x-3"><span class="text-[15px] font-bold text-tx-brand tabular-nums">1</span><h3 class="text-[18px] font-bold">탐색 · 분석 시간 절감</h3><span class="text-[14px] text-tx-tertiary">Workflow Efficiency</span></div>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">자주 쓰는 기능과 최근 본 자료에 빠르게 접근하고, 핵심 지표에서 세부 근거까지 이어서 확인할 수 있습니다.</p>
+        </div>
+        <div class="tbl-row px-5 py-5">
+          <div class="flex flex-wrap items-baseline gap-x-3"><span class="text-[15px] font-bold text-tx-brand tabular-nums">2</span><h3 class="text-[18px] font-bold">명확한 도입 판단</h3><span class="text-[14px] text-tx-tertiary">Informed Adoption</span></div>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">고객이 서비스별 데이터 범위와 이용 조건을 확인하고, 자신의 업무에 맞는 이용권을 비교할 수 있습니다.</p>
+        </div>
+        <div class="tbl-row px-5 py-5">
+          <div class="flex flex-wrap items-baseline gap-x-3"><span class="text-[15px] font-bold text-tx-brand tabular-nums">3</span><h3 class="text-[18px] font-bold">일관된 경험 유지</h3><span class="text-[14px] text-tx-tertiary">Consistent Experience</span></div>
+          <p class="mt-2 text-[16px] leading-[1.7] text-tx-secondary">새 데이터나 서비스가 추가되어도 사용자는 메뉴, 검색, 표와 차트를 익숙한 방식으로 이용할 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="data/tokens.js?v=20261204l"></script>
+<script src="data/fn-tokens.js?v=20261204l"></script>
+<script src="assets/app.js?v=20261204l"></script>
+</body>
+</html>

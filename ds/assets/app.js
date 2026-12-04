@@ -1,4 +1,6 @@
 // 와이즈리포트 디자인시스템 사이트 — 공통 틀(머리·왼쪽 메뉴·목차)과 도우미
+window.DS_V = '20261204l';
+window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래에 피그마에서 뽑은 날과 나눠 보임 // 자료·도구 판 번호 한 곳(S-23). 고치면 쪽 <script ?v=> 도 scripts 로 같이
 (function () {
   // 위 메뉴 = 구역. 왼쪽 메뉴는 지금 구역 것만 보여 줌(SEED 처럼, 2026-11-30)
   // 서비스 고르기(12-02 사용자): 위 메뉴 첫 칸을 펼침 목록으로 — WiseReport · FnGuide.com(시험, 준비 중 쪽)
@@ -10,7 +12,7 @@
   const FN_SEC = ['foundations', 'components', 'patterns'];
   // 12-02 phase-7: Foundations · Components · Screen Components 모두 실제 쪽(fn-*.html)
   const FN_FOUND = ['fn-foundations', 'fn-design-token', 'fn-palette', 'fn-color', 'fn-typography', 'fn-radius', 'fn-shadow', 'fn-blur', 'fn-gradient', 'fn-writing', 'fn-formatting'];
-  const TOP_FN = [{ key: 'fnguide', label: 'FnGuide.com', href: 'fnguide.html', ids: [] }].concat(FN_SEC.map(k => ({ key: 'fn-' + k, label: { foundations: 'Foundations', components: 'Components', patterns: 'Screen Components' }[k], href: k === 'foundations' ? 'fn-foundations.html' : k === 'components' ? 'fn-components.html' : 'fn-patterns.html', ids: k === 'foundations' ? FN_FOUND : k === 'components' ? ['fn-components', 'fn-component'] : ['fn-patterns', 'fn-states'] })));
+  const TOP_FN = [{ key: 'fnguide', label: 'FnGuide.com', href: 'fnguide.html', ids: ['fn-principle', 'fn-changelog'] }].concat(FN_SEC.map(k => ({ key: 'fn-' + k, label: { foundations: 'Foundations', components: 'Components', patterns: 'Screen Components' }[k], href: k === 'foundations' ? 'fn-foundations.html' : k === 'components' ? 'fn-components.html' : 'fn-patterns.html', ids: k === 'foundations' ? FN_FOUND : k === 'components' ? ['fn-components', 'fn-component'] : ['fn-patterns', 'fn-states'] })));
   // 위 메뉴(머리 · 좁은 화면 구역 칸)만 한글, 옆 메뉴 제목 · 본문은 영어 그대로(12-03 사용자)
   const KO = { 'Foundations': '파운데이션', 'Components': '컴포넌트', 'Screen Components': '스크린 컴포넌트' };
   const ko = t => KO[t.label] || t.label;
@@ -22,7 +24,7 @@
     { key: 'patterns', label: 'Screen Components', href: 'patterns.html', ids: ['patterns', 'states'] },
   ];
   const NAV = {
-    fnguide: [{ items: [{ id: 'fnguide', label: 'Overview', href: 'fnguide.html' }] }],
+    fnguide: [{ items: [{ id: 'fnguide', label: 'Overview', href: 'fnguide.html' }, { id: 'fn-principle', label: 'Design Principles', href: 'fn-principle.html' }, { id: 'fn-changelog', label: 'Changelog', href: 'fn-changelog.html' }] }], // S-17: FnGuide.com 도 바뀐 기록
     'fn-foundations': [{ items: [
       { id: 'fn-foundations', label: 'Overview', href: 'fn-foundations.html' },
       { id: 'fn-design-token', label: 'Design Tokens', href: 'fn-design-token.html' },
@@ -109,9 +111,9 @@
     const name = n => { const lbl = (window.WR_COMP_TITLE || {})[n]; return `<a class="font-mono text-[14px] font-semibold ${n === cur ? 'text-tx-primary' : 'text-tx-brand hover:underline'}" href="component.html?name=${encodeURIComponent(window.WR_SLUG(n))}" ${n === cur ? 'aria-current="true"' : ''}>${e(n)}</a>${lbl ? `<span class="block text-[13px] text-tx-tertiary">${e(lbl)}</span>` : ''}`; };
     return `<div class="mt-4 rounded-xl border border-bd-light">
       <p class="flex gap-2 border-b border-bd-light px-4 py-3 text-[15px]"><i data-lucide="split" class="mt-0.5 h-4 w-4 shrink-0 text-ic-brand"></i><span><span class="font-semibold">비슷한 부품 고르기</span> <span class="text-tx-secondary">${e(g.q)}</span></span></p>
-      <div class="hidden gap-4 px-4 pt-3 text-[13px] font-semibold text-tx-tertiary md:grid md:grid-cols-[180px_minmax(0,1fr)_minmax(0,1fr)_180px]"><span>부품</span><span>이럴 때</span><span>이럴 땐 말고</span><span>화면 예</span></div>
-      ${g.rows.map(([n, yes, no, ex]) => `<div class="grid gap-1 border-t border-bd-subtle px-4 py-3 md:grid-cols-[180px_minmax(0,1fr)_minmax(0,1fr)_180px] md:gap-4 ${hit([n], cur) ? 'bg-bg-area' : ''}">
-        <div>${name(n)}</div><p class="text-[15px]">${e(yes)}</p><p class="text-[15px] text-tx-secondary"><span class="md:hidden">말고: </span>${e(no)}</p><p class="text-[14px] text-tx-tertiary">${e(ex)}</p></div>`).join('')}
+      <div class="hidden gap-4 px-4 pt-3 text-[13px] font-semibold text-tx-tertiary lg:grid lg:grid-cols-[180px_minmax(0,1fr)_minmax(0,1fr)_180px]"><span>부품</span><span>이럴 때</span><span>이럴 땐 말고</span><span>화면 예</span></div>
+      ${g.rows.map(([n, yes, no, ex]) => `<div class="grid gap-1 border-t border-bd-subtle px-4 py-3 lg:grid-cols-[180px_minmax(0,1fr)_minmax(0,1fr)_180px] lg:gap-4 ${hit([n], cur) ? 'bg-bg-area' : ''}">
+        <div>${name(n)}</div><p class="text-[15px]">${e(yes)}</p><p class="text-[15px] text-tx-secondary"><span class="lg:hidden">말고: </span>${e(no)}</p><p class="text-[14px] text-tx-tertiary">${e(ex)}</p></div>`).join('')}
       ${g.more ? `<p class="border-t border-bd-light px-4 py-3 text-[14px]"><a class="font-semibold text-tx-brand hover:underline" href="${g.more[0]}">${e(g.more[1])}</a></p>` : ''}
     </div>`;
   };
@@ -132,7 +134,7 @@
     return null;
   })();
   const FSEC = page === 'fnguide' ? (new URLSearchParams(location.search).get('sec') || '') : '';
-  const FN = page === 'fnguide' || page === 'fn-components' || page === 'fn-component' || page === 'fn-patterns' || page === 'fn-states' || FN_FOUND.includes(page);
+  const FN = page === 'fnguide' || page === 'fn-principle' || page === 'fn-changelog' || page === 'fn-components' || page === 'fn-component' || page === 'fn-patterns' || page === 'fn-states' || FN_FOUND.includes(page);
   if (FN) document.documentElement.dataset.service = 'fn';
   const isTop = t => page === 'fnguide' ? t.key === (FSEC ? 'fn-' + FSEC : 'fnguide') : compTier ? t.key === compTier : t.ids.includes(page);
   const MENU = FN ? TOP_FN : TOP, svc = SERVICES.find(x => x.key === (FN ? 'fnguide' : 'start'));
@@ -149,6 +151,7 @@
       <a href="${FN ? 'fnguide.html' : 'index.html'}" class="flex shrink-0 items-center gap-2 lg:w-[243.2px]" aria-label="${FN ? 'FnGuide.com 디자인시스템 처음으로' : '와이즈리포트 디자인시스템 처음으로'}">
         <span class="text-[22px] font-normal leading-none tracking-tight lg:text-[31px]"><span class="text-tx-brand">Design</span> <span class="logo-sys">System</span></span>
       </a>
+      <span class="hd-svc-name -ml-2 whitespace-nowrap text-[14px] font-semibold text-tx-secondary lg:hidden">${svc.label}</span>
       <nav class="hidden items-center gap-[34px] lg:flex" aria-label="주 메뉴">
         <div class="relative">
           <button type="button" id="svc-btn" class="hd-svc inline-flex items-center gap-1" data-svc="${FN ? 'fn' : 'wr'}" aria-haspopup="true" aria-expanded="false" aria-controls="svc-menu" ${isTop(MENU[0]) ? 'aria-current="page"' : ''}>${svc.label}<i data-lucide="chevron-down" class="h-4 w-4"></i></button>
@@ -167,20 +170,34 @@
           <input id="q" name="q" class="w-full bg-transparent text-[15px] text-tx-primary outline-none placeholder:text-tx-tertiary" placeholder="색 · 글자 · 부품 찾기" aria-label="사이트 전체에서 찾기" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gs-list" aria-autocomplete="list">
           <kbd class="hidden border border-bd-default px-1.5 text-[12px] text-tx-tertiary md:inline">/</kbd>
         </form>
-        <button id="theme-btn" class="icon-btn" aria-label="라이트·다크 바꾸기"><i data-lucide="sun-moon" class="h-[18px] w-[18px]"></i></button>
       </div>
     </div>
   </header>`;
 
   // 왼쪽 메뉴
   const side = document.getElementById('app-side');
-  side.className = 'fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto bg-bg-side px-3 pb-12 pt-4 transition-transform lg:sticky lg:top-16 lg:z-30 lg:h-[calc(100vh-64px)] lg:w-60 lg:shrink-0 lg:translate-x-0 lg:pt-0';
+  side.className = 'fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto bg-bg-side px-3 pb-12 pt-4 transition-transform lg:sticky lg:mt-[29px] lg:top-[93px] lg:z-30 lg:h-[calc(100vh-93px)] lg:w-60 lg:shrink-0 lg:translate-x-0 lg:pt-0';
   side.setAttribute('aria-label', '쪽 목록');
   // BIM: 굴렸을 때만 머리 아래 그림자
   { const h = document.getElementById('app-header'); const lift = () => h && h.classList.toggle('is-lift', scrollY > 4); addEventListener('scroll', lift, { passive: true }); lift(); }
   const cur = MENU.find(isTop) || MENU[0];
   const curComp = (page === 'component' || page === 'fn-component') ? ((n => page === 'fn-component' && n === 'button' ? 'button-fill' : n)(new URLSearchParams(location.search).get('name'))) : null;
-  const isCur = i => (i.id && i.id === page) || (i.comp && i.comp === curComp);
+  // S-03: 메뉴에 없는 하위 부품(묶음 · 요소) 쪽이면 그 부품이 보이는 묶음 줄을 지금 위치로
+  const curHost = (() => {
+    if (!curComp) return null;
+    if (page === 'component' && window.WR_COMPONENTS) {
+      let c = WR_COMPONENTS.find(x => WR_SLUG(x.name) === curComp);
+      for (let i = 0; c && i < 4 && WR_SHOWN_IN_PARENT(c); i++) { const h = c.into || (c.in || []).find(n => WR_COMPONENTS.some(x => x.name === n)); c = WR_COMPONENTS.find(x => x.name === h); }
+      return c ? WR_SLUG(c.name) : null;
+    }
+    if (page === 'fn-component' && window.FN_COMPONENTS) {
+      let c = FN_COMPONENTS.find(x => x.img === curComp);
+      for (let i = 0; c && i < 4 && (c.into || (c.in && c.in.length)); i++) { const h = c.into || c.in[0]; c = FN_COMPONENTS.find(x => x.img === h); }
+      return c ? c.img : null;
+    }
+    return null;
+  })();
+  const isCur = i => (i.id && i.id === page) || (i.comp && (i.comp === curComp || i.comp === curHost));
   side.innerHTML = `<div class="flex items-center justify-between px-3 lg:hidden"><span class="font-semibold">메뉴</span><button id="menu-close" class="icon-btn" aria-label="메뉴 닫기"><i data-lucide="x" class="h-5 w-5"></i></button></div>` +
     // 좁은 화면엔 위 메뉴가 숨으므로 구역 바꾸기를 메뉴 맨 위에
     `<nav class="mt-3 flex flex-wrap gap-1 px-3 lg:hidden [&>a]:whitespace-nowrap" aria-label="서비스">${SERVICES.map(x => `<a class="side-tab" href="${x.href}" ${x === svc ? 'aria-current="true"' : ''}>${x.label}</a>`).join('')}</nav>` +
@@ -227,7 +244,6 @@
   document.addEventListener('click', e => {
     if (e.target.closest('#menu-open')) setMenu(true);
     if (e.target.closest('#menu-close') || e.target === dim) setMenu(false);
-    if (e.target.closest('#theme-btn')) toggleTheme();
     const so = e.target.closest('#search-open');
     if (so) {
       // 머리 아래에 찾기 칸을 펼침
@@ -243,12 +259,12 @@
 
   // 사이트 전체 찾기(머리) — 동작은 assets/search.js. 쪽 안 거르기 칸(#q-page)과는 따로
   document.getElementById('gsearch').addEventListener('submit', e => e.preventDefault());
-  const ss = document.createElement('script'); ss.src = 'assets/search.js?v=20261202ge'; document.body.appendChild(ss);
+  const ss = document.createElement('script'); ss.src = 'assets/search.js?v=' + window.DS_V; document.body.appendChild(ss);
 
   // 쪽 아래
   const main = document.getElementById('main');
   main.insertAdjacentHTML('beforeend', `<footer class="mx-auto mt-24 flex max-w-content flex-wrap justify-between gap-2 border-t border-bd-light pt-6 text-[14px] text-tx-tertiary">
-    <span>자료 기준일 <span class="tabular-nums">${esc(FN && window.FN_META ? FN_META.asof : WR_META.asof)}</span></span><span class="flex flex-wrap gap-x-4"><span>${FN ? 'FnGuide.com 디자인시스템' : '와이즈리포트 디자인시스템'}</span><a href="../index.html" target="_blank" rel="noopener" class="underline-offset-2 hover:text-tx-primary hover:underline">FnGuide Brand Identity (새 창)</a></span></footer>`);
+    <span class="flex flex-wrap gap-x-4"><span class="font-semibold text-tx-secondary">${FN ? 'FnGuide.com 디자인시스템' : '와이즈리포트 디자인시스템'}</span><span>figma <span class="tabular-nums">${esc(FN && window.FN_META ? FN_META.asof : WR_META.asof)}</span> · site update <span class="tabular-nums">${window.DS_UPDATED}</span></span></span><a href="../index.html" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-semibold text-tx-secondary transition-colors hover:text-tx-brand" title="FnGuide Brand Identity (새 창)">FnGuide Brand Identity<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a></footer>`);
 
   // 주소 #이름 → 그 자리로 옮겨 가 잠깐 강조
   let revealed = false;
@@ -289,19 +305,19 @@
     debounce(fn, ms = 120) { let t; const d = (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; d.cancel = () => clearTimeout(t); return d; },
   };
 
+  // 카드 미리보기 맞춤(S-15): 높이는 다 보이게(최소 0.3배), 넓은 부품은 0.55배 아래로 줄이지 않고 왼쪽부터 잘라 보임, 아주 작은 부품은 1.5배까지 키움
+  window.DS_FIT = (box, el) => {
+    const kh = (box.clientHeight - 24) / el.scrollHeight, kw = (box.clientWidth - 24) / el.scrollWidth;
+    let k = Math.min(kh, Math.max(kw, .55));
+    if (k >= 1) k = Math.min(1.5, kh, kw, el.scrollWidth < 120 && el.scrollHeight < 48 ? 1.5 : 1);
+    if (Math.abs(k - 1) > .01) el.style.zoom = Math.max(k, .3).toFixed(3);
+    box.style.justifyContent = kw < .55 ? 'flex-start' : '';
+  };
   window.icons = () => window.lucide && lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
   document.addEventListener('DOMContentLoaded', () => { buildToc(); icons(); });
 })();
 
-// 라이트/다크
-function toggleTheme() {
-  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = t;
-  try { localStorage.setItem('wr-ds-theme', t); } catch (e) { /* 저장 못 해도 화면은 바뀜 */ }
-  const u = new URL(location.href);
-  if (u.searchParams.has('theme')) { u.searchParams.delete('theme'); try { history.replaceState(null, '', u); } catch (e) { /* 막힌 환경 */ } }
-  if (window.onThemeChange) window.onThemeChange(t);
-}
+// 라이트만(12-04 사용자: 다크 단추 없앰). 각 쪽 <head> 에서 data-theme="light" 로 고정
 
 // 복사
 function copyText(text) {
