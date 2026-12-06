@@ -11,6 +11,7 @@
 
 ### 2026-12-07 (회사 PC)
 - **WR 아이콘 새로(사용자 디자인)**: data/Symbol/📒 공통 컴포넌트/WR-web-icon.svg·WR-channel-icon.svg 바꿈(그러데이션 은은하게·가운데 맞춤) → build_symbols.py 로 symbols.js, 불러오기 ?v=11
+- **ds/ 사본 갱신(2026-12-07)**: DS 원본 f8e2155(새 WR 심볼 → 파비콘 · 로고 그림 · 부품 카드 그림, ?v=20261207a) → BIM 4304cdd, 깃허브·깃랩 push 끝. 옛 사본 _trash/2026-12-07-083950-ds
 - 이 PC 저장소 설정: BIM 받기는 깃허브(origin), 올리기는 그대로 깃허브·깃랩 둘 다(remote.pushDefault=gitlab)
 
 ### 오늘 한 일 (2026-12-04)
