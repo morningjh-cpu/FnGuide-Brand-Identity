@@ -339,7 +339,6 @@
   // 와이즈리포트처럼 묶음 위 갈래(일반 · 탐색 · 입력 …)를 함께 보임
   const grpOf = id => ((window.WR_COMP_SECTIONS || []).find(x => x.id === id) || {}).group;
   const secLabel = ([id, name]) => { const g = grpOf(id); return g && g !== name ? `${esc(g)} / ${esc(name)}` : esc(name); };
-  const badge = st => `<span class="rounded-full px-2 py-0.5 text-[12px] font-semibold ${st === '같음' ? 'bg-bg-selected text-tx-brand' : 'bg-bg-secondary text-tx-secondary'}">${st}</span>`;
   // 메뉴 순서(묶음 순서) 그대로 줄 세운 부품 — 이전 · 다음 단추용(부모 내부 통합/부속 요소 제외)
   const isHidden = c => window.FN_HIDDEN_PART ? FN_HIDDEN_PART(c) : !!c.into;
   const ORDERED = tier => tier === 'pattern'
@@ -478,12 +477,11 @@
       <div class="card group flex min-w-0 flex-col overflow-hidden" id="fc-${slug(c.fn)}">
         <a href="${detailHref(c)}" aria-label="${esc(L)} 상세 보기">${pv(c)}</a>
         <div class="p-4">
-          <p class="flex flex-wrap items-center gap-2"><a class="${L === c.fn ? 'font-mono text-[14px]' : 'text-[17px]'} font-semibold hover:text-tx-brand" href="${detailHref(c)}">${esc(L)}</a>${badge(c.st)}</p>${L !== c.fn ? `<p class="mt-0.5 font-mono text-[14px] text-tx-tertiary">${esc(c.fn)}</p>` : ''}
+          <p class="flex flex-wrap items-center gap-2"><a class="${L === c.fn ? 'font-mono text-[14px]' : 'text-[17px]'} font-semibold hover:text-tx-brand" href="${detailHref(c)}">${esc(L)}</a></p>${L !== c.fn ? `<p class="mt-0.5 font-mono text-[14px] text-tx-tertiary">${esc(c.fn)}</p>` : ''}
           ${c.note ? `<p class="mt-1 line-clamp-2 text-[14px] text-tx-secondary">${esc(c.note)}</p>` : ''}
         </div>
       </div>`; };
     const vis = FN_COMPONENTS.filter(c => c.tier !== 'pattern' && !isHidden(c));
-    const n = st => vis.filter(c => c.st === st).length;
     const countOf = g => vis.filter(c => grpOf(c.s) === g).length + (grpOf('icon') === g ? ICON_FILES.length : 0);
     const totalAll = vis.length + ICON_FILES.length;
     const chips = [['all', '전체', totalAll], ...GROUPS.map(g => [g, g, countOf(g)])]
@@ -508,10 +506,10 @@
     const empty = !shown ? `<div class="empty mt-8"><i data-lucide="search-x" class="mx-auto h-6 w-6 text-tx-tertiary"></i><p class="mt-2 font-semibold">일치하는 부품이 없습니다</p><p class="mt-1 text-[15px] text-tx-secondary">묶음 필터를 "전체"로 변경해 보세요.</p></div>` : '';
     const countTxt = compQuery || compGroup !== 'all'
       ? `${shown}개 보이는 중`
-      : `부품 <b class="tabular-nums text-tx-primary">${vis.length}</b> · 같음 <b class="tabular-nums text-tx-primary">${n('같음')}</b> · 비슷함 <b class="tabular-nums text-tx-primary">${n('비슷함')}</b> · 아이콘 묶음 <b class="tabular-nums text-tx-primary">${ICON_FILES.length}</b>`;
+      : `부품 <b class="tabular-nums text-tx-primary">${vis.length}</b> · 아이콘 묶음 <b class="tabular-nums text-tx-primary">${ICON_FILES.length}</b>`;
     return `<div class="flex flex-wrap items-center gap-2" id="filters" aria-label="묶음으로 거르기">${chips}</div>
       <p class="mt-4 text-[14px] text-tx-tertiary" id="result-count" aria-live="polite">${countTxt}</p>
-      <p class="mt-2 text-[14px] text-tx-tertiary">와이즈리포트와 같은 묶음 순서로 모았습니다. 같음 = 와이즈리포트와 쓰임 · 변형이 거의 같음 · 비슷함 = 쓰임은 같고 변형이나 모양이 다름. 카드를 누르면 동작하는 모습과 종류 · 토큰을 확인할 수 있습니다. 그림으로 둔 항목(footer-area · 아이콘 묶음)은 피그마 그대로여서 보라 점선이 함께 표시됩니다.</p>
+      <p class="mt-2 text-[14px] text-tx-tertiary">와이즈리포트와 같은 묶음 순서로 모았습니다. 카드를 누르면 동작하는 모습과 종류 · 토큰을 확인할 수 있습니다. 그림으로 둔 항목(footer-area · 아이콘 묶음)은 피그마 그대로여서 보라 점선이 함께 표시됩니다.</p>
       <div class="mt-2">${body}${empty}</div>`;
   };
 
@@ -586,7 +584,7 @@
       return `<div class="card group flex min-w-0 flex-col overflow-hidden" id="fp-${slug(c.img)}">
         <a href="${detailHref(c)}" aria-label="${esc(L)} 상세 보기">${pv(c)}</a>
         <div class="p-4">
-          <p class="flex flex-wrap items-center gap-2"><a class="${L === c.fn ? 'font-mono text-[14px]' : 'text-[17px]'} font-semibold hover:text-tx-brand" href="${detailHref(c)}">${esc(L)}</a>${badge(c.st)}${subCnt ? `<span class="rounded-full bg-bg-area px-2 py-0.5 text-[12px] text-tx-tertiary">구성 ${subCnt}</span>` : ''}</p>${L !== c.fn ? `<p class="mt-0.5 font-mono text-[14px] text-tx-tertiary">${esc(c.fn)}</p>` : ''}
+          <p class="flex flex-wrap items-center gap-2"><a class="${L === c.fn ? 'font-mono text-[14px]' : 'text-[17px]'} font-semibold hover:text-tx-brand" href="${detailHref(c)}">${esc(L)}</a>${subCnt ? `<span class="rounded-full bg-bg-area px-2 py-0.5 text-[12px] text-tx-tertiary">구성 ${subCnt}</span>` : ''}</p>${L !== c.fn ? `<p class="mt-0.5 font-mono text-[14px] text-tx-tertiary">${esc(c.fn)}</p>` : ''}
           ${c.note ? `<p class="mt-1 line-clamp-2 text-[14px] text-tx-secondary">${esc(c.note)}</p>` : ''}
         </div>
       </div>`;
