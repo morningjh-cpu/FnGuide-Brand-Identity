@@ -20,7 +20,7 @@
   const LOG = document.body.dataset.page === 'fn-changelog' ? FN_LOG : [
     { date: '2026-12-01', title: 'Data Formatting 쪽 추가', tag: '글',
       summary: '금액 · 비율 · 날짜 같은 금융 숫자 표기를 한 쪽에 모았어요. 피그마 화면 다섯 묶음(리포트 · 시장 시그널 · 기업분석 · 종목 발굴 · ETF)의 실제 표기를 조사해 정리했어요.',
-      items: [['새 쪽', 'Foundations > Data Formatting'], ['정한 규칙', '빈 값 「-」 · 기간 물결 띄어 쓰기 · 소수 기본 2자리'], ['재무 음수', '빼기표 + 빨강, 소수 2자리(-939.50), 지표 하락은 파랑'], ['피그마 확인 필요', '2곳 · ETF 랭킹 부호와 색, 「0.59 %」']] },
+      items: [['새 쪽', 'Foundations > Data Formatting'], ['정한 규칙', '빈 값 「-」 · 기간 물결 띄어 쓰기 · 소수 기본 2자리'], ['재무 음수', '빼기표 + 빨강, 소수 2자리(-939.50), 지표 하락은 파랑']] },
     { date: '2026-12-01', title: 'service-main 모습 정리', tag: '부품',
       summary: '모양이 같던 default 와 listing 가운데 쓰는 화면이 없던 default 를 지웠어요.',
       items: [['삭제', 'type=default'], ['남은 모습', 'list-view · listing · date-range'], ['기본 모습', 'default → listing'], ['영향', '없음 · 쓰는 화면이 없었어요']] },

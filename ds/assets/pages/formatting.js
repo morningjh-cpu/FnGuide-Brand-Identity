@@ -1,9 +1,9 @@
-// Data Formatting 쪽 — 자료는 data/writing.js 의 WR_WRITING.format · formatCheck (2026-12-01)
+// Data Formatting 쪽 — 자료는 data/writing.js 의 WR_WRITING.format (2026-12-01)
 // 보기 값 글꼴은 Wanted Sans (.fmt-num, 12-02 사용자: 와이즈리포트 예시 폰트도 Wanted 로 통일)
 // 색 견본은 live.js 가 만드는 의미 색 CSS 변수(--c-이름)를 씀 → 다크 모드에서도 맞음
 (function () {
   const { esc } = WRU;
-  const F = WR_WRITING.format, CHECK = WR_WRITING.formatCheck || [];
+  const F = WR_WRITING.format;
   const col = (t, c) => `<span style="color:var(--c-${c})">${esc(t)}</span>`;
   // 부호 · 색 구역은 보기를 실제 색으로
   const PAINT = {
@@ -54,9 +54,6 @@
           <i data-lucide="x" class="h-4 w-4 shrink-0 text-tx-danger"></i><span class="fmt-num text-tx-secondary line-through">${esc(b)}</span>
           <i data-lucide="arrow-right" class="h-4 w-4 shrink-0 text-tx-tertiary"></i><span class="fmt-num font-semibold">${esc(g)}</span>
           ${src ? `<span class="text-[13px] text-tx-tertiary">${esc(src)}</span>` : ''}</div>`).join('')}</div>` : ''}`).join('')}
-    ${CHECK.length ? `<h2 id="check" class="h2">피그마에서 확인할 곳</h2>
-    <p class="desc">조사하다 발견한, 위 규칙과 다른 곳이에요. 사이트는 규칙대로 적었고 피그마 원본은 아직 그대로예요.</p>
-    <ul class="mt-4 space-y-2">${CHECK.map(t => `<li class="flex gap-3 rounded-lg bg-bg-area px-4 py-3 text-[15px]"><i data-lucide="search" class="mt-0.5 h-4 w-4 shrink-0 text-tx-tertiary"></i><span>${esc(t)}</span></li>`).join('')}</ul>` : ''}
     <p class="mt-10 text-[15px] text-tx-secondary">문장 속 숫자 · 말투는 <a class="font-semibold text-tx-brand hover:underline" href="writing.html">UX Writing</a>, 표 칸 부품은 <a class="font-semibold text-tx-brand hover:underline" href="component.html?name=cell-num">Number Cells</a>에서 봐요.</p>`;
   buildToc(); icons();
 })();

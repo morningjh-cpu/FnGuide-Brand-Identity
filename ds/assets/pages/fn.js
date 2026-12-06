@@ -283,7 +283,7 @@
 
   // Data Formatting — 와이즈리포트 formatting.js 와 같은 짜임, FnGuide.com 실제 값(Pretendard Variable · 색 토큰)으로 (12-02 사용자)
   const formatting = () => {
-    const F = FN_WRITING.format || [], CHECK = FN_WRITING.formatCheck || [];
+    const F = FN_WRITING.format || [];
     const fnCol = name => (FN.semantic.find(x => x.name === name) || { light: { hex: '#0c0c0c' } }).light.hex;
     const INC = fnCol('tx-increase'), DEC = fnCol('tx-decrease'), FLT = fnCol('tx-flat');
     const col = (t, hex) => `<span style="color:${hex}">${esc(t)}</span>`;
@@ -331,9 +331,6 @@
             <i data-lucide="x" class="h-4 w-4 shrink-0 text-tx-danger"></i><span class="fmt-fn text-tx-secondary line-through">${esc(b)}</span>
             <i data-lucide="arrow-right" class="h-4 w-4 shrink-0 text-tx-tertiary"></i><span class="fmt-fn font-semibold">${esc(g)}</span>
             ${src ? `<span class="text-[13px] text-tx-tertiary">${esc(src)}</span>` : ''}</div>`).join('')}</div>` : ''}`).join('')}
-      ${CHECK.length ? `<h2 id="check" class="h2">피그마에서 확인할 곳</h2>
-      <p class="desc">조사 과정에서 확인된, 위 규칙과 다른 부분입니다. 사이트에는 규칙대로 기록했으며 피그마 복제본은 수정하지 않았습니다.</p>
-      <ul class="mt-4 space-y-2">${CHECK.map(t => `<li class="flex gap-3 rounded-lg bg-bg-area px-4 py-3 text-[15px]"><i data-lucide="search" class="mt-0.5 h-4 w-4 shrink-0 text-tx-tertiary"></i><span>${esc(t)}</span></li>`).join('')}</ul>` : ''}
       <p class="mt-10 text-[15px] text-tx-secondary">문장 속 숫자와 문체는 <a class="font-semibold text-tx-brand hover:underline" href="fn-writing.html">UX Writing</a>에서, 표 칸 부품은 <a class="font-semibold text-tx-brand hover:underline" href="fn-component.html?name=cell-num">Number Cells</a>에서 확인할 수 있습니다.</p>`;
   };
 

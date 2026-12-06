@@ -10,6 +10,7 @@
 - 전용서체를 다시 업데이트하면 DS 웹폰트도 같이(CLAUDE.md "폰트가 업데이트되면" ④)
 
 ### 오늘 한 일 (2026-12-04)
+- **ds/ 사본 갱신(2026-12-06)**: DS 원본 5daa3d1(「피그마에서 확인할 곳」 구역 뺌 · ?v=20261206a). 옛 사본 _trash/2026-12-06-191711-ds
 - **ds/ 사본 갱신**: DS 원본 eea118c → ff33f33(첫 화면 새로·FnGuide.com Design Principles fn-principle.html·크리틱 반영·fn-changelog.html). 파일 497개·11.7MB, 옛 사본 _trash/2026-12-04-120248-ds. 커밋 cfdd028 — 깃허브·깃랩 master 에 올림(깃랩 production 반영은 아직 대기). BIM 으로 가는 링크(머리·꼬리 ../index.html) 그대로
 - **Plane BRAND 프로젝트 설명**: 운영 범위에 "FnGuide 디자인시스템" 넣고, "※ 웹 배포를 간소화하려고 브랜드 아이덴티티 사이트에 함께 공개하는 것이며, 작업 영역은 분리되어 있음" 덧붙임
 
