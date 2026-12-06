@@ -337,7 +337,7 @@
     'report-name': { rows: ['종류', ['report-name']], cols: ['모습', ['북마크를 눌러 보세요']], card: { 종류: 'report-name' }, wide: true, render: () => reportName() },
     'label-list-item': { rows: ['종류', ['label-list-item']], cols: ['모습', ['기본']], card: { 종류: 'label-list-item' }, render: () => '<div class="wlli"><span>반도체 및 관련장비-무어의 법칙은 죽었다-한계에 부딪힌 무어의 법칙</span><em>2026.06.10</em></div>' },
     'summary-item': { rows: ['종류', ['summary-item']], cols: ['모습', ['기본']], card: { 종류: 'summary-item' }, render: () => '<span class="wsmi">· 최근 3개월 동안 증권사에서 발표된 추정치를 기준으로 한 컨센서스입니다.</span>' },
-    'ruller': { rows: ['종류', ['ruller']], cols: ['모습', ['기본(실제 높이 610)']], card: { 종류: 'ruller' }, render: () => '<span class="wrul"><i></i><b></b></span>' },
+    'ruler': { rows: ['종류', ['ruler']], cols: ['모습', ['기본(실제 높이 610)']], card: { 종류: 'ruler' }, render: () => '<span class="wrul"><i></i><b></b></span>' },
     'summary-tooltip': { rows: ['종류', ['summary-tooltip']], cols: ['모습', ['기본']], card: { 종류: 'summary-tooltip' }, wide: true, render: () => `<ul class="wstp">${BUL.map(b => `<li>${b}</li>`).join('')}</ul>` },
     'table-default-all': { rows: ['종류', ['all']], cols: ['모습', ['예시 데이터(줄에 마우스를 올려 보세요)']], card: { 종류: 'all' }, wide: true, render: () => table('all') },
     'table-default-company': { rows: ['종류', ['company']], cols: ['모습', ['예시 데이터']], card: { 종류: 'company' }, wide: true, render: () => table('company') },
@@ -617,8 +617,8 @@
     'validation-multi': () => ib('pw-field', 'default') + `<div class="ms vs">${VS.map(([t]) => vc(t)).join('')}</div>`,
     validation: () => ib('pw-field', 'default') + `<div class="ms">${vc('비밀번호 일치')}</div>`,
     'validation-error': () => ib('pw-field', 'error') + `<div class="ms">${vc('비밀번호 일치')}</div>`,
-    'only-time': () => ib('code-filed', 'validation-default') + `<div class="ms">${TIME}</div>`,
-    'commnet-time': () => ib('code-filed', 'validation-error') + `<div class="ms"><span class="er">에러 메시지</span>${TIME}</div>`,
+    'only-time': () => ib('code-field', 'validation-default') + `<div class="ms">${TIME}</div>`,
+    'comment-time': () => ib('code-field', 'validation-error') + `<div class="ms"><span class="er">에러 메시지</span>${TIME}</div>`,
     'change-password': () => ib('pw-field', 'typed') + `<div class="ms">${TIME}</div>`,
   };
   const SZ = { sm: [13, 500], md: [14, 500], lg: [15, 500], xlg: [16, 600] };
@@ -984,7 +984,7 @@
   Object.assign(L, {
     'plan-type': { rows: ['state', ['default', 'hover', 'selected']], cols: ['모습', ['기본']], card: { state: 'selected' }, render: p => `<div style="padding-top:14px">${card(p.state, true)}</div>`,
       demo: () => `<div style="display:flex;flex-wrap:wrap;gap:24px;padding-top:14px">${card('default', false, '베이직', 'BASIC')}${card('selected', true)}${card('default', false, '맥스', 'MAX')}</div>`, demoNote: '카드를 누르면 그 플랜이 골라져요.' },
-    'badge-recommend-intro': { rows: ['recommed', ['true', 'false']], cols: ['모습', ['기본']], card: { recommed: 'true' }, render: p => p.recommed === 'true' ? badge : '<span style="font-size:12px;color:var(--c-tx-tertiary)">(감춤)</span>' },
+    'badge-recommend-intro': { rows: ['recommend', ['true', 'false']], cols: ['모습', ['기본']], card: { recommend: 'true' }, render: p => p.recommend === 'true' ? badge : '<span style="font-size:12px;color:var(--c-tx-tertiary)">(감춤)</span>' },
   });
   document.addEventListener('click', e => { const c = e.target.closest('.lv-demo [data-wpty]'); if (!c) return; c.parentElement.querySelectorAll('[data-wpty]').forEach(x => x.classList.toggle('on', x === c)); });
   document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const c = e.target.closest('.lv-demo [data-wpty]'); if (!c) return; e.preventDefault(); c.click(); });

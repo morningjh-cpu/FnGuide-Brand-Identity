@@ -157,7 +157,7 @@
   const HOVER = { default: 'hover', active: 'active-hover', disabled: 'disabled-hover', morningstar: 'morningstar-hover' }; // 피그마 이름 그대로
   const TOGGLE = { checked: 'unchecked', unchecked: 'checked', selected: 'unselected', unselected: 'selected', select: 'unselect', unselect: 'select', close: 'open', open: 'close' };
   const TOGGLE_KEY = { 'switch-on': { true: 'false', false: 'true' } }; // 값이 true/false 라 이름으로 구분
-  const off = p => p.disabled === 'true' || p.disabeld === 'true' || p.state === 'disabled';
+  const off = p => p.disabled === 'true' || p.disabled === 'true' || p.state === 'disabled';
   function find(c, p, key, val) { const want = { ...p, [key]: val }; return c.vs.findIndex(v => { const q = props(v); return Object.keys(want).every(k => q[k] === want[k]) && Object.keys(q).length === Object.keys(want).length; }); }
   const hoverOf = (c, i) => { const p = props(c.vs[i]); for (const k of ['state']) if (HOVER[p[k]]) { const j = find(c, p, k, HOVER[p[k]]); if (j >= 0) return j; } return -1; };
   const toggleOf = (c, i) => { const p = props(c.vs[i]); if (off(p)) return -1; for (const [k, v] of Object.entries(p)) { const to = TOGGLE_KEY[k] ? TOGGLE_KEY[k][v] : TOGGLE[v]; if (to) { const j = find(c, p, k, to); if (j >= 0) return j; } } return -1; };
@@ -172,7 +172,7 @@
   // 축 선택 우선순위 — 와이즈리포트와 같은 규칙(칸 = state/align 등, 줄 = size/type 등, 3축 이상이면 묶음별 표 분리)
   const COL_PRIO = ['state', 'num-state', 'align', 'status', 'switch-on', 'between', 'level', 'direction', 'type', 'bg', 'size'];
   const ROW_PRIO = ['size', 'state', 'select-side', 'status', 'type', 'align', 'level', 'not rated', 'label', 'between', 'bg', 'direction'];
-  const SET_PRIO = ['type', 'style', 'shape', 'disabeld', 'disabled', 'count', 'lock-content', 'show-type'];
+  const SET_PRIO = ['type', 'style', 'shape', 'disabled', 'disabled', 'count', 'lock-content', 'show-type'];
 
   // FnGuide 커스텀 팝오버 부품 (04 리서치: dropdown-calendar · dropdown-page)
   const FI = {
@@ -314,7 +314,7 @@
           <div class="fl-r">true</div><div class="fl-c">${bar(true)}</div>
           <div class="fl-r">false</div><div class="fl-c">${bar(false)}</div>
         </div></div>`;
-      const types = ['default', 'none-selectbox', 'with-recommand'];
+      const types = ['default', 'none-selectbox', 'with-recommend'];
       const varGrid = `<h3 class="mt-8 mb-3 font-mono text-[16px] font-bold text-tx-primary">service-main-tab 변형 (type)</h3>
         <div class="overflow-x-auto" tabindex="0"><div class="fl-grid" style="grid-template-columns:160px minmax(0, 1fr)">
           <div class="fl-h">type</div><div class="fl-h is-c">모습 (화면에 맞춰 축소)</div>

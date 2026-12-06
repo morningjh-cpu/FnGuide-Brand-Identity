@@ -27,7 +27,7 @@ base/sub/red-50|ffefef
 base/sub/red-400|ef4452
 base/sub/red-500|f51818
 base/sub/green-400|02bf40
-base/sub/amerald-500|14b8a6
+base/sub/emerald-500|14b8a6
 base/sub/blue-50|f1f6fa
 base/sub/blue-100|eff6ff
 base/sub/blue-150|dbe9fe
@@ -125,7 +125,7 @@ s/border/bd-primary|e8e8e8@grey-200
 s/border/bd-secondary|eeeeee@grey-150
 s/border/bd-middle|707070@grey-500
 s/border/bd-strong|0c0c0c@grey-950
-s/border/bd-oppacity|7070701f@grey-500-alpha-12
+s/border/bd-opacity|7070701f@grey-500-alpha-12
 s/border/bd-error|ff4242@coral-red-400
 s/border/bd-white|ffffff@white
 s/divider/divider-vertical|e0e0e0@grey-250
@@ -148,7 +148,7 @@ s/icon/ic-danger|ff4242@coral-red-400
 s/icon/ic-warning|ffa000@orange-350
 s/icon/ic-caution|fdd835@yellow-200
 s/icon/ic-blue-stamp|3182f6@blue-500
-s/icon/ic-amerald-stamp|14b8a6@amerald-500
+s/icon/ic-emerald-stamp|14b8a6@emerald-500
 s/chart/ct-primary|333333@grey-750
 s/chart/ct-slider-base|e0e0e0@grey-250
 s/chart/ct-line|ebebed@grey-125

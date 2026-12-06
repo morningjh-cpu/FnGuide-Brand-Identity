@@ -336,7 +336,6 @@
 
   // 부품 공통 도우미
   const detailHref = c => `fn-component.html?name=${encodeURIComponent(c.img)}`;
-  const wrLink = n => { const c = (window.WR_COMPONENTS || []).find(x => x.name.trim() === n); return c ? `<a class="inline-flex items-center gap-0.5 font-mono text-[14px] font-semibold text-tx-brand underline underline-offset-2" href="component.html?name=${encodeURIComponent(window.WR_SLUG ? WR_SLUG(c.name) : slug(n))}">${esc(n)}<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a>` : `<span class="font-mono text-[14px]">${esc(n)}</span>`; };
   // 와이즈리포트처럼 묶음 위 갈래(일반 · 탐색 · 입력 …)를 함께 보임
   const grpOf = id => ((window.WR_COMP_SECTIONS || []).find(x => x.id === id) || {}).group;
   const secLabel = ([id, name]) => { const g = grpOf(id); return g && g !== name ? `${esc(g)} / ${esc(name)}` : esc(name); };
@@ -430,7 +429,7 @@
         : `<p class="desc">종류(variant)를 모두 펼친 FnGuide 피그마 그림입니다. 피그마 위치: ${esc(c.at)}</p>${figOf(c)}${mergeHtml}`;
     return `
     <h1 class="break-all ${LABEL === c.fn ? 'font-mono ' : 'page-title '}text-[34px] font-bold leading-[1.2] md:text-[44px]">${esc(LABEL)}</h1>${LABEL !== c.fn ? `<p class="mt-2 font-mono text-[16px] text-tx-tertiary">${esc(c.fn)}</p>` : ''}
-    <p class="lead">${esc(c.note || (c.st === '같음' ? '와이즈리포트 짝과 쓰임 및 변형이 거의 같습니다.' : '와이즈리포트 짝과 쓰임은 같으며 변형이나 모양이 일부 다릅니다.'))}</p>
+    <p class="lead">${esc(c.note || (c.st === '같음' ? '와이즈리포트와 쓰임 및 변형이 거의 같습니다.' : '와이즈리포트와 쓰임은 같으며 변형이나 모양이 일부 다릅니다.'))}</p>
     ${relBar}
     <div class="mt-6 flex flex-wrap gap-2">
       <button class="inline-flex h-9 items-center gap-2 rounded-lg border border-bd-default px-3 text-[15px] font-semibold hover:bg-bg-secondary" data-copy="${esc(c.figma || c.fn)}"><i data-lucide="copy" class="h-4 w-4"></i>이름 복사</button>
@@ -481,8 +480,6 @@
         <div class="p-4">
           <p class="flex flex-wrap items-center gap-2"><a class="${L === c.fn ? 'font-mono text-[14px]' : 'text-[17px]'} font-semibold hover:text-tx-brand" href="${detailHref(c)}">${esc(L)}</a>${badge(c.st)}</p>${L !== c.fn ? `<p class="mt-0.5 font-mono text-[14px] text-tx-tertiary">${esc(c.fn)}</p>` : ''}
           ${c.note ? `<p class="mt-1 line-clamp-2 text-[14px] text-tx-secondary">${esc(c.note)}</p>` : ''}
-          <p class="mt-3 text-[13px] text-tx-tertiary">와이즈리포트 짝</p>
-          <p class="mt-0.5 flex flex-wrap gap-x-3 gap-y-1">${c.wr.map(wrLink).join('')}</p>
         </div>
       </div>`; };
     const vis = FN_COMPONENTS.filter(c => c.tier !== 'pattern' && !isHidden(c));
@@ -514,7 +511,7 @@
       : `부품 <b class="tabular-nums text-tx-primary">${vis.length}</b> · 같음 <b class="tabular-nums text-tx-primary">${n('같음')}</b> · 비슷함 <b class="tabular-nums text-tx-primary">${n('비슷함')}</b> · 아이콘 묶음 <b class="tabular-nums text-tx-primary">${ICON_FILES.length}</b>`;
     return `<div class="flex flex-wrap items-center gap-2" id="filters" aria-label="묶음으로 거르기">${chips}</div>
       <p class="mt-4 text-[14px] text-tx-tertiary" id="result-count" aria-live="polite">${countTxt}</p>
-      <p class="mt-2 text-[14px] text-tx-tertiary">와이즈리포트에 짝이 있는 부품만 같은 묶음 순서로 모았습니다. 같음 = 쓰임과 변형이 거의 같음 · 비슷함 = 쓰임은 같고 변형이나 모양이 다름. 카드를 누르면 동작하는 모습과 종류 · 토큰을 확인할 수 있습니다. 그림으로 둔 항목(footer-area · 아이콘 묶음)은 피그마 그대로여서 보라 점선이 함께 표시됩니다.</p>
+      <p class="mt-2 text-[14px] text-tx-tertiary">와이즈리포트와 같은 묶음 순서로 모았습니다. 같음 = 와이즈리포트와 쓰임 · 변형이 거의 같음 · 비슷함 = 쓰임은 같고 변형이나 모양이 다름. 카드를 누르면 동작하는 모습과 종류 · 토큰을 확인할 수 있습니다. 그림으로 둔 항목(footer-area · 아이콘 묶음)은 피그마 그대로여서 보라 점선이 함께 표시됩니다.</p>
       <div class="mt-2">${body}${empty}</div>`;
   };
 
@@ -591,8 +588,6 @@
         <div class="p-4">
           <p class="flex flex-wrap items-center gap-2"><a class="${L === c.fn ? 'font-mono text-[14px]' : 'text-[17px]'} font-semibold hover:text-tx-brand" href="${detailHref(c)}">${esc(L)}</a>${badge(c.st)}${subCnt ? `<span class="rounded-full bg-bg-area px-2 py-0.5 text-[12px] text-tx-tertiary">구성 ${subCnt}</span>` : ''}</p>${L !== c.fn ? `<p class="mt-0.5 font-mono text-[14px] text-tx-tertiary">${esc(c.fn)}</p>` : ''}
           ${c.note ? `<p class="mt-1 line-clamp-2 text-[14px] text-tx-secondary">${esc(c.note)}</p>` : ''}
-          <p class="mt-3 text-[13px] text-tx-tertiary">와이즈리포트 짝</p>
-          <p class="mt-0.5 flex flex-wrap gap-x-3 gap-y-1">${c.wr.map(wrLink).join('')}</p>
         </div>
       </div>`;
     };

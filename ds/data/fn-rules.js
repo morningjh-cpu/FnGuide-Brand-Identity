@@ -12,9 +12,9 @@ window.FN_RULES = {
 "원본 화면 438곳(거의 모든 화면) · login=true 421 · login=false 87"
 ],
 "1742:23423": [
-"기본은 default, 추천 탭이 있는 서비스는 with-recommand, 보기 개수 선택이 없으면 none-selectbox를 씁니다.",
+"기본은 default, 추천 탭이 있는 서비스는 with-recommend, 보기 개수 선택이 없으면 none-selectbox를 씁니다.",
 "지금 변형 3종 밖으로 모양을 늘리지 않습니다.",
-"원본 화면 27곳 · 04 리서치 22 · default 17 · with-recommand 8 · none-selectbox 2"
+"원본 화면 27곳 · 04 리서치 22 · default 17 · with-recommend 8 · none-selectbox 2"
 ],
 "769:24814": [
 "모든 화면 맨 아래에 그대로 둡니다.",
@@ -342,7 +342,7 @@ window.FN_RULES = {
 "원본 화면 20곳 · 모두 06-3 이용권 · subscribe 19 · day 1"
 ],
 "6485:50602": [
-"고르지 않은 카드는 unselected, 이용 중인 서비스는 disabeld · using으로 표시합니다.",
+"고르지 않은 카드는 unselected, 이용 중인 서비스는 disabled · using으로 표시합니다.",
 "이용 중인 서비스를 다시 고를 수 있게 두지 않습니다.",
 "원본 화면 22곳 · 모두 06-3 이용권 · unselected 16 · selected 3"
 ],

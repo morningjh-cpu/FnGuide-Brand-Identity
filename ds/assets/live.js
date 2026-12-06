@@ -387,12 +387,12 @@
     // ── 입력 ──
     'input-base': {
       rows: ['state', ['default', 'focused', 'typing', 'typing-open', 'drag', 'typed', 'typed-open', 'error', 'error-placeholder', 'disabled', 'validation-default', 'validation-typing', 'validation-typed', 'validation-typed-done', 'validation-error']],
-      cols: ['type', ['text-field', 'pw-field', 'code-filed']], wide: true, card: { type: 'text-field', state: 'default' },
+      cols: ['type', ['text-field', 'pw-field', 'code-field']], wide: true, card: { type: 'text-field', state: 'default' },
       render: p => {
-        const OK = { 'text-field': 'default disabled focused typing drag typed error error-placeholder', 'pw-field': 'default focused typing typing-open typed disabled error typed-open validation-typed-done', 'code-filed': 'validation-default validation-typed validation-typed-done validation-typing validation-error' };
+        const OK = { 'text-field': 'default disabled focused typing drag typed error error-placeholder', 'pw-field': 'default focused typing typing-open typed disabled error typed-open validation-typed-done', 'code-field': 'validation-default validation-typed validation-typed-done validation-typing validation-error' };
         if (!OK[p.type].split(' ').includes(p.state)) return null;
-        const s = p.state, pw = p.type === 'pw-field', code = p.type === 'code-filed' || s.startsWith('validation');
-        const PH = { 'text-field': '아이디 입력', 'pw-field': '비밀번호 입력', 'code-filed': '이용권 코드 10자리를 입력하세요' }[p.type];
+        const s = p.state, pw = p.type === 'pw-field', code = p.type === 'code-field' || s.startsWith('validation');
+        const PH = { 'text-field': '아이디 입력', 'pw-field': '비밀번호 입력', 'code-field': '이용권 코드 10자리를 입력하세요' }[p.type];
         const look = /error/.test(s) ? 'is-error' : s === 'disabled' ? 'is-disabled' : /focused|typing|drag|validation-typed$/.test(s) ? 'is-focus' : '';
         const btnLbl = s === 'validation-typed-done' ? '변경하기' : '중복확인', btnOff = /validation-(default|typed)$/.test(s);
         // 비밀번호 보기 아이콘: open 상태는 눈 뜬 모양(state=show), 나머지는 가린 모양(state=hidden). default 칸은 눌러서 바꿀 수 있음
@@ -709,8 +709,8 @@
         return `<div class="wto">${T[0]}<span>${T[1]}</span></div>`; },
     },
     'tooltip': {
-      rows: ['type', ['default', 'add-title', 'infomation', 'flash', 'best-analyst', 'target-price', 'heatmap', 'chart-tooltip', 'reports']], cols: ['direction', ['top', 'bottom']], wide: true, card: { type: 'add-title', direction: 'top' },
-      render: p => { const ok = { top: 'default infomation flash best-analyst add-title', bottom: 'default add-title target-price heatmap chart-tooltip reports' }[p.direction].split(' ').includes(p.type); if (!ok) return null;
+      rows: ['type', ['default', 'add-title', 'information', 'flash', 'best-analyst', 'target-price', 'heatmap', 'chart-tooltip', 'reports']], cols: ['direction', ['top', 'bottom']], wide: true, card: { type: 'add-title', direction: 'top' },
+      render: p => { const ok = { top: 'default information flash best-analyst add-title', bottom: 'default add-title target-price heatmap chart-tooltip reports' }[p.direction].split(' ').includes(p.type); if (!ok) return null;
         return `<div style="padding:8px 0">${tip(p.type, p.direction)}</div>`; },
     },
     'bubble': {
@@ -835,7 +835,7 @@ const MI = {"전체 메뉴": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 2
     const B = {
       default: '<span>정보를 제공합니다.</span>',
       'add-title': '<span class="tt">타이틀</span><span class="sb">정보를 제공합니다.</span>',
-      infomation: '<span class="tt">타이틀</span><span class="hr"></span><span class="ds">정보를 제공합니다.</span>',
+      information: '<span class="tt">타이틀</span><span class="hr"></span><span class="ds">정보를 제공합니다.</span>',
       flash: '<span>빠른 제공을 위해 실시간 업데이트된 리포트예요.<br>지금은 제목, 요약, 분류가 확정되지 않았어요.<br>10분 이내로 확정되어 최종 등록될 예정이에요.</span><span class="cp">*업데이트 과정에서 시차가 발생할 수 있어요.</span>',
       'best-analyst': Array(3).fill('<span class="wtba"><b>2026 조선일보</b><span>- 반도체·전기전자·디스플레이, 특별상</span></span>').join(''),
       'target-price': '<span class="tt">타이틀</span><div class="rw"><span><span class="un">○ 이전</span> <b class="lb" style="font-weight:600">HOLD</b></span><span class="cp">2026.07.04</span></div><div class="rw"><span><span class="un">● 현재</span> <b class="lb" style="font-weight:600">STRONG BUY</b></span><span class="cp">2026.07.11</span></div>',

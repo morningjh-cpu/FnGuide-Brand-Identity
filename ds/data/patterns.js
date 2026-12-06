@@ -79,12 +79,12 @@
     { s: 'p-report', name: 'searchbar-focus', into: 'report-search', desc: '검색 줄을 누르면 열리는 판이에요. 최근 검색어(× 로 하나씩, 전체 삭제로 모두 지움)와 인기 키워드를 보여 줘요.', props: [['type', 'history · history-keyword'], ['data', 'false · true']], do: ['최근 검색어가 없으면 "최근 검색한 내용이 없어요."를 보여 줘요.'], dont: ['검색어를 지우는 × 를 빼지 않아요.'], tok: { 색: 'bd-ddl-box · bd-tag · bg-primary · ic-ui · tx-caption · tx-description · tx-select-label · tx-text', 글자: N, 모서리: 'radius-4 · radius-8 · radius-full', 그림자: 'shadow/shadow-md' } },
     { s: 'p-report', name: 'searchbar-keyword-new', into: 'report-search', desc: '검색어를 넣으면 뜨는 결과 판이에요. 종목 · 작성자 · 제목 · 제목·본문 결과를 표시와 함께 보여 주고 결과가 없으면 안내를 띄워요.', props: [['type', 'all · stock-keyword · no-data-title-body · no-data · compact-stock']], do: ['검색어와 같은 글자는 브랜드 색으로 보여 줘요.'], dont: ['결과가 없을 때 빈 판으로 두지 않아요.'], tok: { 색: 'bd-ddl-box · bg-row-hover · bg-search-tag-author · bg-search-tag-subject · bg-tag-brand · divider-gap · tx-brand · tx-description · tx-link · tx-search-tag-author · tx-search-tag-subject · tx-text · tx-ticker', 글자: 'body/14-medium', 모서리: 'radius-4 · radius-8', 그림자: 'shadow/shadow-md' } },
     { s: 'p-element', name: 'report-name', desc: '리포트 뷰어 맨 위의 어두운 제목 줄이에요. 제목 아래에 종목 · 업종 · 증권사 · 작성자 · 날짜가 붙고 오른쪽 북마크로 저장해요.', props: [], do: ['리포트 제목을 한 줄로 보여 줄 때 써요.'], dont: ['목록 줄로 쓰지 않아요.'], tok: { 색: 'bg-report-viewer · ic-secondary · ic-unselected · tx-inverse · tx-report-description', 글자: N, 모서리: N, 그림자: N } },
-    { s: 'p-report', name: 'report-summary', site: true, desc: '리포트 요약 화면의 조각이에요. 관련 리포트 줄(label-list-item), 기준을 적는 한 줄(summary-item), 차트 옆 세로 눈금(ruller)이 있어요. 피그마에서는 세 부품이에요.',
-      props: [['type (사이트 묶음)', 'label-list-item · summary-item · ruller']], do: ['요약 화면에서 정해진 순서로 써요.'], dont: ['다른 화면 목록에 빌려 쓰지 않아요.'], tok: { 색: 'divider-gap · ic-ui-bold · tx-body · tx-date · tx-error · tx-text', 글자: N, 모서리: N, 그림자: N },
-      merge: [['label-list-item', 'type = label-list-item'], ['summary-item', 'type = summary-item'], ['ruller', 'type = ruller']] },
+    { s: 'p-report', name: 'report-summary', site: true, desc: '리포트 요약 화면의 조각이에요. 관련 리포트 줄(label-list-item), 기준을 적는 한 줄(summary-item), 차트 옆 세로 눈금(ruler)이 있어요. 피그마에서는 세 부품이에요.',
+      props: [['type (사이트 묶음)', 'label-list-item · summary-item · ruler']], do: ['요약 화면에서 정해진 순서로 써요.'], dont: ['다른 화면 목록에 빌려 쓰지 않아요.'], tok: { 색: 'divider-gap · ic-ui-bold · tx-body · tx-date · tx-error · tx-text', 글자: N, 모서리: N, 그림자: N },
+      merge: [['label-list-item', 'type = label-list-item'], ['summary-item', 'type = summary-item'], ['ruler', 'type = ruler']] },
     { s: 'p-report', name: 'label-list-item', into: 'report-summary', desc: '요약 화면의 관련 리포트 한 줄이에요. 제목이 길면 말줄임으로 자르고 날짜를 붙여요.', props: [], do: ['제목은 한 줄로 잘라 보여 줘요.'], dont: ['날짜를 빼지 않아요.'], tok: { 색: 'divider-gap · tx-date · tx-text', 글자: N, 모서리: N, 그림자: N } },
     { s: 'p-report', name: 'summary-item', into: 'report-summary', desc: '요약 숫자의 기준을 적는 작은 한 줄이에요.', props: [], do: ['숫자를 어떻게 셌는지 짧게 적어요.'], dont: ['본문처럼 길게 쓰지 않아요.'], tok: { 색: 'tx-body', 글자: N, 모서리: N, 그림자: N } },
-    { s: 'p-report', name: 'ruller', into: 'report-summary', desc: '요약 차트 옆의 세로 눈금이에요.', props: [], do: ['차트 높이에 맞춰 써요.'], dont: ['구분선으로 빌려 쓰지 않아요.'], tok: { 색: 'tx-error', 글자: N, 모서리: N, 그림자: N } },
+    { s: 'p-report', name: 'ruler', into: 'report-summary', desc: '요약 차트 옆의 세로 눈금이에요.', props: [], do: ['차트 높이에 맞춰 써요.'], dont: ['구분선으로 빌려 쓰지 않아요.'], tok: { 색: 'tx-error', 글자: N, 모서리: N, 그림자: N } },
     { s: 'element', name: 'summary-tooltip', in: ['tooltip'], desc: '리포트 요약을 마우스로 짚으면 뜨는 말풍선이에요. 핵심 세 줄을 점 목록으로 보여 줘요. 그림자는 shadow-sm 이에요.', props: [], do: ['요약을 짧게 미리 보여 줄 때 써요.'], dont: ['꼭 알아야 할 정보를 말풍선에만 두지 않아요.'], tok: { 색: 'bd-tooltip-summary · bg-area · tx-text', 글자: N, 모서리: 'radius-6', 그림자: 'shadow/shadow-sm' } },
     { s: 'p-report', name: 'table-report', site: true, desc: '리포트 목록 표예요. 전체(all), 기업(company), 많이 보는 리포트(hot) 세 가지가 있고, 종목 · 투자의견 · 목표주가 열이 들어가요. 피그마에서는 table-default-all · company · hot 세 부품이에요(company 는 11 내 관심에서도 써요).',
       props: [['type (사이트 묶음)', 'all · company · hot']], do: ['목록 종류에 맞는 표를 골라 써요.', '숫자 열(목표주가 · 페이지)은 오른쪽으로 맞춰요.'], dont: ['열을 마음대로 빼거나 순서를 바꾸지 않아요.'],
@@ -186,7 +186,7 @@
 
 
     // 8단계 회원가입 · 마이페이지 (피그마 10 회원가입)
-    { s: 'p-member', name: 'input-case', desc: '입력 칸(input-base) 아래에 오류 · 성공 · 조건 확인 · 남은 시간 같은 안내 글을 붙인 묶음이에요. 로그인 · 가입 · 아이디 찾기 · 이용권 등록 화면에서 상황마다 한 가지를 골라 써요.', props: [['type', 'default · error-pw · error-id · error-login · success · default-message · validation-multi · validation · validation-error · only-time · commnet-time · change-password']],
+    { s: 'p-member', name: 'input-case', desc: '입력 칸(input-base) 아래에 오류 · 성공 · 조건 확인 · 남은 시간 같은 안내 글을 붙인 묶음이에요. 로그인 · 가입 · 아이디 찾기 · 이용권 등록 화면에서 상황마다 한 가지를 골라 써요.', props: [['type', 'default · error-pw · error-id · error-login · success · default-message · validation-multi · validation · validation-error · only-time · comment-time · change-password']],
       do: ['오류 글은 무엇을 고치면 되는지까지 적어요(예: 5-12자의 영문, 숫자만 사용 가능합니다.).', '남은 시간은 오른쪽 끝에, 오류 글은 왼쪽에 둬요.'], dont: ['안내 글을 입력 칸 위에 두지 않아요.', '성공 글을 빨간색으로 쓰지 않아요.'], tok: { 색: 'bg-input · bg-input-error · bd-input · bd-input-error · tx-error · tx-positive · tx-caption · tx-link', 글자: N, 모서리: 'radius-8', 그림자: N } },
     { s: 'p-element', name: 'field-label', desc: '입력 칸 위의 이름표예요. 꼭 넣지 않아도 되는 칸은 「(선택)」을 함께 적어요. 크기는 입력 칸 크기에 맞춰 골라요.', props: [['size', 'sm · md · lg · xlg'], ['sub-text', 'true · false']],
       do: ['「(선택)」은 필수가 아닌 칸에만 붙여요.'], dont: ['필수 칸에 「(필수)」를 따로 적지 않아요. 선택 칸만 표시해요.'], tok: { 색: 'tx-primary · tx-caption', 글자: N, 모서리: N, 그림자: N } },
@@ -341,7 +341,7 @@
     // 서비스 소개 새 부품(피그마 17 서비스 소개, 12-01) — service info 의 요소
     { s: 'element', name: 'plan-type', in: ['service-info'], desc: '서비스 소개의 플랜 비교 카드예요. 위에 플랜 이름(한글 · 영어)을, 구분선 아래에 서비스 목록(Item)을 쌓아요. 가장 많이 고르는 플랜에는 카드 위에 「가장 많이 선택해요」 뱃지를 걸쳐 붙여요. 마우스를 올리면 테두리가 진해지고 고른 카드는 보라 테두리와 그림자예요.', props: [['state', 'default · hover · selected']],
       do: ['한 줄에 플랜 카드를 나란히 놓고 고른 카드 하나만 selected 로 둬요.', '서비스 목록 순서는 카드끼리 맞춰요.'], dont: ['플랜마다 목록 줄 수를 다르게 하지 않아요. 안 되는 것은 줄표로 남겨요.', '결제 화면 플랜 카드(card-plan-new) 대신 쓰지 않아요.'], tok: { 색: 'bd-card-default · bd-card-hover · bd-card-selected · bg-primary · divider-light · tx-description · tx-text · bg-plan-badge', 글자: N, 모서리: 'radius-14', 그림자: N } },
-    { s: 'element', name: 'badge-recommend-intro', title: 'badge-recommend', in: ['plan-type', 'service-info'], desc: '서비스 소개 플랜 카드(plan-type) 위에 걸쳐 붙는 「가장 많이 선택해요」 뱃지예요. recommed=false 면 감춰요. 피그마 이름은 badge-recommend 인데, 결제 화면의 같은 이름 뱃지(추천해요)와 다른 부품이라 사이트에서는 -intro 를 붙였어요.', props: [['recommed', 'true · false']],
+    { s: 'element', name: 'badge-recommend-intro', title: 'badge-recommend', in: ['plan-type', 'service-info'], desc: '서비스 소개 플랜 카드(plan-type) 위에 걸쳐 붙는 「가장 많이 선택해요」 뱃지예요. recommend=false 면 감춰요. 피그마 이름은 badge-recommend 인데, 결제 화면의 같은 이름 뱃지(추천해요)와 다른 부품이라 사이트에서는 -intro 를 붙였어요.', props: [['recommend', 'true · false']],
       do: ['가장 많이 고르는 플랜 하나에만 붙여요.'], dont: ['결제 화면 뱃지 대신 쓰지 않아요.'], tok: { 색: 'bg-plan-badge · tx-inverse', 글자: N, 모서리: 'radius-full', 그림자: N } },
 
 
@@ -406,7 +406,7 @@
   }
   // 사이트에서 뺄 페이지 부품(피그마엔 그대로). 사용자: "home-service-ready-area 제외" (2026-12-01)
   // 사용자: "filter-items, condition-folding, report-summary, table-report 제외" · "condition-item 제외" — 묶음 · 안 조각도 함께 뺌(목록에 떠돌지 않게)
-  const HIDE = ['home-service-ready-area', 'filter-items', 'condition-folding', 'report-summary', 'label-list-item', 'summary-item', 'ruller', 'table-report', 'table-default-all', 'table-default-company', 'table-default-hot',
+  const HIDE = ['home-service-ready-area', 'filter-items', 'condition-folding', 'report-summary', 'label-list-item', 'summary-item', 'ruler', 'table-report', 'table-default-all', 'table-default-company', 'table-default-hot',
     'condition-item', 'condition-item-all', 'input-spinner', 'input-item', 'check-select-item', 'bullet-label', 'switch-item',
     // "signal-table 제외" · "comp-search 제외" · "cf-list-sub 제외"
     'signal-table', 'table-default-1', 'table-default-2', 'table-default-3', 'bar/cell-dow-nup', 'comp-search', 'comp-info', 'cf-list-sub',
