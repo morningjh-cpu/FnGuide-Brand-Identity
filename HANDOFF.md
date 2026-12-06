@@ -1,13 +1,17 @@
 # HANDOFF — 이 파일은 clear 전에 항상 최신으로 덮어쓴다 (이 줄 포함)
 
 ## 현재 상태
-기준: 2026-12-04 낮 (회사 PC IMORNING02). 모두 커밋·push 끝 — 깃허브·깃랩 master cfdd028(이 HANDOFF 커밋 전). 깃허브 페이지 https://morningjh-cpu.github.io/FnGuide-Brand-Identity/ 반영 확인
+기준: 2026-12-07 (회사 PC IMORNING02). 모두 커밋·push 끝 — 깃허브·깃랩 master cfdd028(이 HANDOFF 커밋 전). 깃허브 페이지 https://morningjh-cpu.github.io/FnGuide-Brand-Identity/ 반영 확인
 
 ### 다음 할 일
 - **깃랩 production 반영은 대기(사용자 결정)**: DS 가 완성되면 그때 합치기 요청(순서 plan/phase-2/12)을 한다. 그 전에는 제안하지 않는다
   - 반영할 때 회사 사이트에서 확인: /ds/ 열림, 2·3·4차 크리틱 보고서 열림(Dockerfile·.dockerignore 에 새로 넣음, 이 PC 에 docker 가 없어 빌드 시험은 못 함)
 - DS 를 고쳐 공개할 때마다: `py scripts/sync_ds.py` → BIM 커밋. DS 일 자체는 DS 대화에서 한다(사용자, 두 곳에서 동시에 고치지 않기)
 - 전용서체를 다시 업데이트하면 DS 웹폰트도 같이(CLAUDE.md "폰트가 업데이트되면" ④)
+
+### 2026-12-07 (회사 PC)
+- **WR 아이콘 새로(사용자 디자인)**: data/Symbol/📒 공통 컴포넌트/WR-web-icon.svg·WR-channel-icon.svg 바꿈(그러데이션 은은하게·가운데 맞춤) → build_symbols.py 로 symbols.js, 불러오기 ?v=11
+- 이 PC 저장소 설정: BIM 받기는 깃허브(origin), 올리기는 그대로 깃허브·깃랩 둘 다(remote.pushDefault=gitlab)
 
 ### 오늘 한 일 (2026-12-04)
 - **ds/ 사본 갱신(2026-12-06 6차)**: DS 원본 221595c(첫 화면 색 띠 어두운 색부터). 옛 사본 _trash/2026-12-06-201406-ds
