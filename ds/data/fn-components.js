@@ -79,7 +79,7 @@ window.FN_TITLE = c => FN_COMP_TITLE[c.fn] || c.fn;
 // 묶음 이름은 와이즈리포트(data/components.js WR_COMP_SECTIONS)와 같게
 window.FN_COMP_SECTIONS = [['button', 'Buttons'], ['nav', 'Navigation & Tabs'], ['input', 'Input Fields'], ['search', 'Search'], ['select', 'Selection Controls'], ['popover', 'Popovers'], ['table', 'Tables & Lists'], ['content', 'Headings & Text'], ['tag', 'Tags & Chips'], ['feedback', 'Dialogs & Feedback'], ['app-icon', 'Logos & Icons'], ['icon', 'Icons'], ['element', 'Component Parts']];
 
-// 상세 쪽 자료 — fnguide 피그마에서 읽기만 해서 뽑음(12-02). 열쇠 = node id. p = 종류 칸 [이름, 값](피그마 이름 그대로, 오타 포함) · c = 연결된 색 저장값 · e = 효과 스타일
+// 상세 쪽 자료 — fnguide 피그마에서 읽기만 해서 뽑음(12-02). 열쇠 = node id. p = 종류 칸 [이름, 값](피그마 이름 그대로) · c = 연결된 색 저장값 · e = 효과 스타일
 window.FN_COMP_DETAIL = {
   '339:3077': {"p": [["Text", "글자 바꿈"], ["type", "fill-primary · fill-secondary · outline-secondary · outline-primary"], ["state", "default · disabled · hover"], ["size", "xs · sm · md · lg"]], "c": ["bg-button-primary", "bg-primary", "bd-primary", "tx-primary", "tx-disabled", "bg-primary-hover", "bd-strong", "bg-button-disabled", "bg-button-secondary", "tx-secondary", "tx-inverse"], "e": []},
   '339:3077:fill': {"p": [["Text", "글자 바꿈"], ["type", "fill-primary · fill-secondary"], ["state", "default · disabled"], ["size", "xs · sm · md · lg"]], "c": ["bg-button-primary", "bg-button-secondary", "bg-button-disabled", "tx-inverse", "tx-secondary", "tx-primary"], "e": []},
@@ -103,12 +103,12 @@ window.FN_COMP_DETAIL = {
   '11304:27479': {"p": [["state", "default · hover"]], "c": ["bg-success", "tx-success", "bg-success-hover"], "e": []},
   '2097:21538': {"p": [["type", "with-body · only-header"]], "c": ["bg-primary", "tx-primary", "tx-secondary", "bd-primary", "bg-button-primary", "tx-inverse"], "e": ["shadow-popup"]},
   '4004:15009': {"p": [["type", "default · success · error · warning"]], "c": ["bg-toast", "tx-inverse", "ic-success", "ic-inverse", "ic-danger", "ic-warning"], "e": []},
-  '1263:17616': {"p": [["body", "글자 바꿈"], ["title", "글자 바꿈"], ["direction", "top · bottom"], ["type", "default · add-title"]], "c": ["bg-bubble-tootip", "tx-inverse"], "e": ["tooltiop-blur"]},
+  '1263:17616': {"p": [["body", "글자 바꿈"], ["title", "글자 바꿈"], ["direction", "top · bottom"], ["type", "default · add-title"]], "c": ["bg-bubble-tooltip", "tx-inverse"], "e": ["tooltip-blur"]},
   '6871:85299': {"p": [["type", "with-body · only-header"]], "c": ["bg-primary", "tx-primary"], "e": []},
   '2097:21496': {"p": [], "c": ["bg-primary", "tx-secondary"], "e": []},
   '2103:21661': {"p": [["type", "confirm · alert"]], "c": ["bg-primary", "bd-primary", "tx-primary", "bg-button-primary", "tx-inverse"], "e": []},
-  '1263:17635': {"p": [["position", "center · left · right"]], "c": ["bg-bubble-tootip"], "e": ["tooltiop-blur"]},
-  '1601:13972': {"p": [["Text", "글자 바꿈"], ["state", "default · hover · active · active-hoever · depth-indicator-active · depth-indicator-default · disabled · diasbled-hover"], ["level", "1 · 2 · 3 · 4"]], "c": ["bg-primary", "tx-brand-thin", "bg-primary-hover", "tx-primary", "tx-disabled"], "e": []},
+  '1263:17635': {"p": [["position", "center · left · right"]], "c": ["bg-bubble-tooltip"], "e": ["tooltip-blur"]},
+  '1601:13972': {"p": [["Text", "글자 바꿈"], ["state", "default · hover · active · active-hover · depth-indicator-active · depth-indicator-default · disabled · disabled-hover"], ["level", "1 · 2 · 3 · 4"]], "c": ["bg-primary", "tx-brand-thin", "bg-primary-hover", "tx-primary", "tx-disabled"], "e": []},
   '403:4035': {"p": [["type", "normal · bold"], ["size", "14 · 12 · 10 · 8 · 16"]], "c": ["divider-vertical"], "e": []},
   '1831:20427': {"p": [["select-text", "글자 바꿈"], ["unselect-text", "글자 바꿈"], ["state", "unselected · selected"]], "c": ["tx-caption", "bg-primary", "tx-primary"], "e": ["shadow-normal"]},
   '1742:23423': {"p": [["type", "with-recommand · default · none-selectbox"]], "c": ["divider-header", "tx-brand-thin", "tx-primary", "divider-vertical", "bg-primary", "ic-bk"], "e": []},

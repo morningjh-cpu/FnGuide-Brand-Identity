@@ -76,7 +76,7 @@ s/background/bg-decrease|3182f6@blue-500
 s/background/bg-toast|0c0c0cbf@grey-950-alpha-75
 s/background/bg-dim|00000026
 s/background/bg-snb-dim|00000026
-s/background/bg-bubble-tootip|333333eb@grey-750-alpha-92
+s/background/bg-bubble-tooltip|333333eb@grey-750-alpha-92
 s/background/bg-talk|d0414f@rose-500
 s/background/bg-system|e0e0e0@grey-250
 s/background/bg-tag|fff4f7@light-rose-50
@@ -248,7 +248,7 @@ window.FN_SHADOWS = [
 ];
 // 흐림(효과 스타일): 이름, 쓰임, 종류, 크기 — 작은 것부터
 window.FN_BLURS = [
-  ['tooltiop-blur', '말풍선 바탕(bubble · tooltip). 피그마 이름 그대로(tooltip 오타)', 'background', 4],
+  ['tooltip-blur', '말풍선 바탕(bubble · tooltip)', 'background', 4],
   ['bg-blur', '배경 흐림 (Component 페이지에선 쓰인 곳 없음)', 'background', 24],
   ['block-blur', '가림 흐림 (Component 페이지에선 쓰인 곳 없음)', 'background', 42],
 ];

@@ -114,12 +114,12 @@
     xxs: 0, xs: 1, sm: 2, md: 3, lg: 4, xl: 5, small: 1, normal: 2, thin: 1, bold: 2,
     // 상태 (기본 → 호버 → 입력/활성/선택 → 오류 → 비활성)
     default: 0, 'default-value': 0, hover: 1, focused: 2, typing: 3, 'typing-open': 4, typed: 5, 'typed-open': 6,
-    active: 7, 'active-hoever': 8, selected: 9, 'selected-value': 9, select: 9, unselected: 10, unselect: 10,
+    active: 7, 'active-hover': 8, selected: 9, 'selected-value': 9, select: 9, unselected: 10, unselect: 10,
     checked: 11, partial: 12, unchecked: 13, read: 14, open: 15, close: 16,
     'depth-indicator-default': 17, 'depth-indicator-active': 18, 'with-label': 19, 'label-selected': 20,
     morningstar: 21, 'morningstar-hover': 22,
     'validation-default': 23, 'validation-focused': 24, 'validation-typing': 25, 'validation-typed': 26, 'validation-typed-done': 27, 'validation-error': 28,
-    error: 29, disabled: 30, 'diasbled-hover': 31,
+    error: 29, disabled: 30, 'disabled-hover': 31,
     // 방향 · 정렬 · 등락
     left: 0, center: 1, right: 2, top: 0, bottom: 1, up: 0, flat: 1, down: 2,
     // 불리언
@@ -154,7 +154,7 @@
     D.comps['339:3077:outline'] = splitBtn('outline-');
   }
 
-  const HOVER = { default: 'hover', active: 'active-hoever', disabled: 'diasbled-hover', morningstar: 'morningstar-hover' }; // 피그마 이름 그대로(오타 포함)
+  const HOVER = { default: 'hover', active: 'active-hover', disabled: 'disabled-hover', morningstar: 'morningstar-hover' }; // 피그마 이름 그대로
   const TOGGLE = { checked: 'unchecked', unchecked: 'checked', selected: 'unselected', unselected: 'selected', select: 'unselect', unselect: 'select', close: 'open', open: 'close' };
   const TOGGLE_KEY = { 'switch-on': { true: 'false', false: 'true' } }; // 값이 true/false 라 이름으로 구분
   const off = p => p.disabled === 'true' || p.disabeld === 'true' || p.state === 'disabled';
