@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>머리 바뀜 움직임 견본 — BIM ↔ DS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+@font-face { font-family: "FnGuide Logotype"; src: url("../brand-site/fonts/FnGuideLogotype-Regular.woff2") format("woff2"); font-display: block; }
+:root { --ink: #1C1C3A; --ink-2: #45435A; --ink-3: #66637A; --accent: #B9023D; --line: #E6E4EA; --text: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; --brand: "FnGuide Logotype", serif;
+  --d: 1.1s; --ease: cubic-bezier(.22,.8,.24,1); }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--text); color: var(--ink); background: #F4F3F1; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 48px 32px 96px; }
+h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.02em; }
+.intro { color: var(--ink-2); margin: 0 0 40px; line-height: 1.6; }
+.sample { margin-bottom: 44px; }
+.sample-hd { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
+.sample-hd b { font-size: 20px; letter-spacing: -.02em; }
+.sample-hd span { color: var(--ink-3); font-size: 15px; }
+.sample-hd em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); border: 1px solid currentColor; padding: 2px 6px; }
+.frame { background: #fff; border: 1px solid var(--line); overflow: hidden; }
+
+/* 머리(실제 사이트와 같은 틀) */
+.bar { height: 72px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 28px; padding: 0 40px; }
+.mark { display: flex; align-items: baseline; gap: 10px; color: var(--ink-2); text-decoration: none; }
+.mark svg { height: 22px; width: auto; display: block; transform: translateY(1.6%); }
+.mark .sw { font: 22px/1 var(--brand); white-space: nowrap; position: relative; display: inline-block; }
+.links { display: flex; justify-content: center; }
+/* 메뉴 사이 간격을 칸마다 둠: 없어지는 메뉴는 간격도 같이 부드럽게 0으로 → 끝에 덜컥 안 함 */
+.links a { margin: 0 19px; transition: margin var(--d) var(--ease); }
+.links a.gone { margin: 0; }
+.links a, .ext { font-size: 16px; font-weight: 600; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.end { justify-self: end; }
+.ext { color: var(--accent); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; padding: 10px 16px; border: 0; background: none; font-family: inherit; }
+.ext:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ext svg { width: 14px; height: 14px; flex: none; }
+.ctl { padding: 12px 40px; border-top: 1px solid var(--line); background: #FAFAF9; display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--ink-3); }
+.ctl button { font: 600 14px var(--text); padding: 8px 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.ctl button:hover { border-color: var(--ink); }
+
+/* ---------- 바뀌는 칸 공통: 옛 글자(.o) 위에 새 글자(.n)를 겹쳐 두고, 칸 폭은 옛 폭 → 새 폭으로 부드럽게 ---------- */
+.slot { position: relative; display: inline-block; vertical-align: baseline; transition: width var(--d) var(--ease); }
+.slot > span { display: inline-block; white-space: nowrap; }
+.slot > .n { position: absolute; left: 0; top: 0; }
+
+/* ===== 1. 올라오기 ===== */
+.s1 .slot { clip-path: inset(-.15em -.4em -.28em -.4em); }
+.s1 .slot > span { transition: transform var(--d) var(--ease); }
+.s1 .slot > .n { transform: translateY(135%); }
+.s1 .slot.go > .o { transform: translateY(-135%); }
+.s1 .slot.go > .n { transform: none; }
+
+/* ===== 2. 타이핑 (메뉴는 흐려졌다 또렷해짐) ===== */
+.s2 .caret { display: inline-block; width: 2px; height: .95em; background: var(--accent); margin-left: 2px; vertical-align: -.08em; opacity: 0; }
+.s2 .caret.on { opacity: 1; animation: blink .9s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.s2 .slot > span, .s3 .slot > span { transition: opacity var(--d) var(--ease), filter var(--d) var(--ease), transform var(--d) var(--ease); }
+.s2 .slot > .n, .s3 .slot > .n { opacity: 0; filter: blur(8px); }
+.s2 .slot.go > .o, .s3 .slot.go > .o { opacity: 0; filter: blur(8px); }
+.s2 .slot.go > .n, .s3 .slot.go > .n { opacity: 1; filter: none; }
+
+/* ===== 3. 녹아 바뀌기 (메뉴는 옆으로 살짝 밀림) ===== */
+.s3 .links .slot.go > .o { transform: translateX(-20px); }
+.s3 .links .slot > .n { transform: translateX(20px); }
+.s3 .links .slot.go > .n { transform: none; }
+
+/* ===== 4. 한 글자씩 넘기기 — 글자마다 차례로 위로 넘어감(공항 안내판처럼) ===== */
+.s4 .slot { clip-path: inset(-.15em -.4em -.28em -.4em); }
+.s4 .slot i { font-style: normal; display: inline-block; transition: transform .7s var(--ease); transition-delay: calc(var(--k) * 38ms); }
+.s4 .slot > .n i { transform: translateY(135%); }
+.s4 .slot.go > .o i { transform: translateY(-135%); }
+.s4 .slot.go > .n i { transform: none; }
+
+/* ===== 5. 빨간 띠 쓸기 — FnRed 띠가 왼쪽→오른쪽으로 덮고, 걷히면서 새 글자가 드러남 ===== */
+.s5 .slot::after { content: ""; position: absolute; left: -3px; right: -3px; top: -.08em; bottom: -.12em; background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.s5 .slot.go::after { animation: s5bar 1.2s cubic-bezier(.7,0,.3,1) both; }
+@keyframes s5bar { 0% { transform: scaleX(0); transform-origin: left; } 48% { transform: scaleX(1); transform-origin: left; } 52% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+.s5 .slot > .n { opacity: 0; }
+.s5 .slot.go > .o { animation: s5hide 1.2s linear both; }
+.s5 .slot.go > .n { animation: s5show 1.2s linear both; }
+@keyframes s5hide { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes s5show { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+.s5 .slot { transition-duration: .6s; transition-delay: .3s; } /* 띠가 덮여 있는 동안 폭을 맞춤 */
+
+/* ===== 6. 결정안 — 로고 옆 글자는 1번(올라오기), 메뉴 · 전환 링크는 3번(녹아 바뀌기) ===== */
+.s6 .sw .slot { clip-path: inset(-.15em -.4em -.28em -.4em); }
+.s6 .sw .slot > span { transition: transform var(--d) var(--ease); }
+.s6 .sw .slot > .n { transform: translateY(135%); }
+.s6 .sw .slot.go > .o { transform: translateY(-135%); }
+.s6 .sw .slot.go > .n { transform: none; }
+.s6 .links .slot > span, .s6 .ext .slot > span { transition: opacity var(--d) var(--ease), filter var(--d) var(--ease), transform var(--d) var(--ease); }
+.s6 .links .slot > .n, .s6 .ext .slot > .n { opacity: 0; filter: blur(8px); }
+.s6 .links .slot.go > .o, .s6 .ext .slot.go > .o { opacity: 0; filter: blur(8px); }
+.s6 .links .slot.go > .n, .s6 .ext .slot.go > .n { opacity: 1; filter: none; }
+.s6 .links .slot.go > .o { transform: translateX(-20px); }
+.s6 .links .slot > .n { transform: translateX(20px); }
+.s6 .links .slot.go > .n { transform: none; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>머리 바뀜 움직임 견본 — BIM ↔ DS</h1>
+  <p class="intro">오른쪽 빨간 링크(FnGuide Design System ↗ / FnGuide Brand Identity ↗)를 누르면 머리가 바뀌는 모습을 봅니다. 왼쪽 「FnGuide」는 그대로 두고 옆 글자 · 가운데 메뉴 · 오른쪽 링크만 바뀝니다.<br>
+  메뉴 칸 폭과 사이 간격이 함께 부드럽게 줄고 늘어서, 가운데 메뉴 자리가 끝에 덜컥 바뀌지 않습니다. 실제 사이트에서는 새 페이지가 열리면서 이 움직임을 보여 줍니다.</p>
+  <div id="samples"></div>
+</div>
+<script src="../brand-site/logos.js"></script>
+<script>
+(() => {
+  const logo = (window.BRAND && window.BRAND.logos.find(l => l.id === "fnguide") || {}).svg || '<b style="font:24px var(--brand);color:#B9023D">FnGuide</b>';
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+  const S = {
+    bim: { word: "Brand Identity", menu: ["전용서체", "로고타입", "디자인 아티클", "사용 규칙"], link: "FnGuide Design System", name: "브랜드 사이트(BIM)" },
+    ds:  { word: "Design System", menu: ["WiseReport", "FnGuide.com"], link: "FnGuide Brand Identity", name: "디자인시스템(DS)" },
+  };
+  // [제목, 설명, 차례 간격(ms), 새 안 표시]
+  const INFO = [
+    ["1. 올라오기", "옛 글자는 위로 빠지고 새 글자가 아래에서 올라옵니다. 쪽 큰 제목 움직임과 같은 결.", 120],
+    ["2. 타이핑", "「Brand Identity」를 뒤에서부터 지우고 「Design System」을 타이핑합니다. 메뉴는 흐려졌다 또렷해집니다.", 120],
+    ["3. 녹아 바뀌기", "글자가 흐려지며 다른 글자로 녹아들고, 메뉴는 옆으로 살짝 밀리며 바뀝니다. 가장 조용한 안.", 80],
+    ["4. 한 글자씩 넘기기", "글자마다 차례로 위로 넘어갑니다(공항 안내판처럼). 서체의 글자 하나하나가 보입니다.", 120, 1],
+    ["5. 빨간 띠 쓸기", "FnRed 띠가 왼쪽→오른쪽으로 글자를 덮었다가 걷히면서 새 글자가 드러납니다. 브랜드 색이 한 번 지나갑니다.", 110, 1],
+    ["6. 결정안 — 1번 + 3번", "로고 옆 글자는 1번처럼 올라오고, 메뉴와 오른쪽 전환 링크는 3번처럼 흐려지며 옆으로 밀려 바뀝니다.", 90, 2],
+  ];
+  const root = document.getElementById("samples");
+  INFO.forEach(([t, d, , isNew], i) => {
+    root.insertAdjacentHTML("beforeend", `<section class="sample s${i + 1}"><div class="sample-hd"><b>${t}</b>${isNew === 2 ? "<em>결정</em>" : isNew ? "<em>새 안</em>" : ""}<span>${d}</span></div>
+      <div class="frame"><header class="bar"><a class="mark">${logo}<span class="sw"></span></a><nav class="links"></nav><div class="end"><button type="button" class="ext"></button></div></header>
+      <div class="ctl"><button type="button" class="again">다시 보기</button><span class="state"></span></div></div></section>`);
+  });
+
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const chars = s => [...s].map((c, k) => `<i style="--k:${k}">${c === " " ? "&nbsp;" : esc(c)}</i>`).join("");
+  const W = el => el.getBoundingClientRect().width;
+
+  // 칸 만들기: 4번은 글자마다 나눔
+  function slot(o, n, letters) { return `<span class="slot"><span class="o">${letters ? chars(o) : esc(o)}</span><span class="n">${letters ? chars(n) : esc(n)}</span></span>`; }
+
+  function play(sec, i, from, to) {
+    (sec._t || []).forEach(clearTimeout); const timers = sec._t = [];
+    const at = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const sw = sec.querySelector(".sw"), nav = sec.querySelector(".links"), ext = sec.querySelector(".ext");
+    const letters = i === 3, typing = i === 1, gap = INFO[i][2];
+    const len = Math.max(from.menu.length, to.menu.length);
+
+    // 그리기(옛 상태)
+    if (typing) sw.innerHTML = `<span class="txt">${from.word}</span><span class="caret on"></span>`;
+    else sw.innerHTML = slot(from.word, to.word, letters);
+    nav.innerHTML = Array.from({ length: len }, (_, k) => `<a class="${from.menu[k] ? "" : "gone"}">${slot(from.menu[k] || "", to.menu[k] || "", letters)}</a>`).join("");
+    ext.innerHTML = slot(from.link, to.link, letters) + arrow;
+    const slots = [...sec.querySelectorAll(".slot")];
+    slots.forEach(s => { s.style.transition = "none"; s.style.width = W(s.querySelector(".o")) + "px"; });
+    sec.offsetWidth; slots.forEach(s => s.style.transition = "");
+
+    // 바꾸기: 왼쪽 글자 → 메뉴 차례로 → 오른쪽 링크
+    const go = (s, ms) => at(() => {
+      s.style.width = W(s.querySelector(".n")) + "px"; s.classList.add("go");
+      const a = s.closest(".links a"); if (a) a.classList.toggle("gone", !s.querySelector(".n").textContent);
+      // 다 끝나면 칸을 걷어 새 글자만 남김(폭이 이미 같아서 자리가 안 바뀜. 빈 메뉴는 간격도 0이라 지워도 안 움직임)
+      at(() => { const t = s.querySelector(".n").textContent; if (a && !t) a.remove(); else s.replaceWith(t); }, 2100);
+    }, ms);
+    let t = 60;
+    if (typing) {
+      const txt = sw.querySelector(".txt"), caret = sw.querySelector(".caret");
+      for (let k = from.word.length - 1; k >= 0; k--) { const v = from.word.slice(0, k); at(() => txt.textContent = v, t); t += 55; }
+      t += 220;
+      for (let k = 1; k <= to.word.length; k++) { const v = to.word.slice(0, k); at(() => txt.textContent = v, t); t += 95; }
+      at(() => caret.classList.remove("on"), t + 1500);
+      // 메뉴는 타이핑과 함께 천천히
+      [...nav.querySelectorAll(".slot"), ext.querySelector(".slot")].forEach((s, k) => go(s, 300 + k * gap));
+    } else {
+      [sw.querySelector(".slot"), ...nav.querySelectorAll(".slot"), ext.querySelector(".slot")].forEach((s, k) => go(s, t + k * gap));
+    }
+    sec.querySelector(".state").textContent = "지금: " + to.name;
+  }
+
+  document.querySelectorAll(".sample").forEach((sec, i) => {
+    let at = "bim", last = null;
+    const still = () => {
+      const s = S[at];
+      (sec._t || []).forEach(clearTimeout);
+      sec.querySelector(".sw").textContent = s.word;
+      sec.querySelector(".links").innerHTML = s.menu.map(m => `<a>${m}</a>`).join("");
+      sec.querySelector(".ext").innerHTML = s.link + arrow;
+      sec.querySelector(".state").textContent = "지금: " + s.name;
+    };
+    still();
+    sec.querySelector(".ext").addEventListener("click", () => { const from = at; at = at === "bim" ? "ds" : "bim"; last = [from, at]; play(sec, i, S[from], S[at]); });
+    sec.querySelector(".again").addEventListener("click", () => {
+      if (!last) last = ["bim", "ds"];
+      const [from, to] = last; at = from; still();
+      requestAnimationFrame(() => requestAnimationFrame(() => { at = to; play(sec, i, S[from], S[to]); }));
+    });
+  });
+  if (location.hash === "#play") document.fonts.ready.then(() => setTimeout(() => document.querySelectorAll(".ext").forEach(b => b.click()), 300)); // 화면 확인용
+})();
+</script>
+</body>
+</html>

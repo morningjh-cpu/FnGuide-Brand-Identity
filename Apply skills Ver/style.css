@@ -561,3 +561,24 @@ body:has(.page.on > .tabs) .bar.lift { box-shadow: none; } /* taste-skill-ignore
 @keyframes bi-rise { to { transform: none; } }
 @keyframes bi-unclip { 0%, 45% { clip-path: inset(-.2em -.1em 0 -.1em); } 100% { clip-path: inset(-.2em -.1em -.35em -.1em); } }
 @media (prefers-reduced-motion: reduce) { .rw, .rw > span { animation: none; transform: none; } }
+
+/* 12-07 사용자: BIM ↔ DS 머리 바뀜(견본 out/header-motion/preview.html 6번). 동작은 app.js hdrArrive().
+   로고 옆 글자는 아래→위로 올라오고, 메뉴 · 전환 링크는 흐려지며 옆으로 밀려 바뀜. 칸 폭 · 메뉴 간격도 함께 부드럽게(끝에 덜컥 안 함) */
+.hs-slot { position: relative; display: inline-block; vertical-align: baseline; transition: width 1.1s cubic-bezier(.22,.8,.24,1); }
+.hs-slot > span { display: inline-block; white-space: nowrap; }
+.hs-slot > .n { position: absolute; left: 0; top: 0; }
+.hs-rise { clip-path: inset(-.15em -.4em -.28em -.4em); }
+.hs-rise > span { transition: transform 1.1s cubic-bezier(.22,.8,.24,1); }
+.hs-rise > .n { transform: translateY(135%); }
+.hs-rise.go > .o { transform: translateY(-135%); }
+.hs-rise.go > .n { transform: none; }
+.hs-slot:not(.hs-rise) > span { transition: opacity 1.1s cubic-bezier(.22,.8,.24,1), filter 1.1s cubic-bezier(.22,.8,.24,1), transform 1.1s cubic-bezier(.22,.8,.24,1); }
+.hs-slot:not(.hs-rise) > .n { opacity: 0; filter: blur(8px); }
+.hs-slot:not(.hs-rise).go > .o { opacity: 0; filter: blur(8px); }
+.hs-slot:not(.hs-rise).go > .n { opacity: 1; filter: none; }
+.hs-nav .hs-slot.go > .o { transform: translateX(-20px); }
+.hs-nav .hs-slot > .n { transform: translateX(20px); }
+.hs-nav .hs-slot.go > .n { transform: none; }
+.hs-nav { gap: 0; margin: 0 -7px; } /* 메뉴 사이 간격(14px)을 칸마다 7px 씩 나눠 둠: 없어지거나 생기는 메뉴는 간격도 같이 줄고 늘어남 */
+.hs-nav a { margin: 0 7px; transition: margin 1.1s cubic-bezier(.22,.8,.24,1), padding 1.1s cubic-bezier(.22,.8,.24,1); }
+.hs-nav a.hs-gone { margin: 0; padding-left: 0; padding-right: 0; }

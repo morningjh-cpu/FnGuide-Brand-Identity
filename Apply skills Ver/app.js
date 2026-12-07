@@ -713,4 +713,40 @@
   }
   addEventListener("hashchange", route);
   route();
+
+  // ---------- BIM ↔ DS 머리 바뀜 (12-07 사용자: 견본 out/header-motion/preview.html 6번) ----------
+  // 로고 옆 글자는 아래→위로 올라오고(1번), 메뉴 · 전환 링크는 흐려지며 옆으로 밀려 바뀜(3번).
+  // 떠날 때 지금 머리 글자를 이 창의 sessionStorage("hdrFrom")에 적어 두고, 도착한 쪽이 그 모습에서 자기 모습으로 바꿈. 링크로 넘어올 때만.
+  const HDR_KEY = "hdrFrom";
+  const DS_HDR = { site: "ds", word: "Design System", menu: ["WiseReport", "FnGuide.com"], link: "FnGuide Brand Identity" }; // DS 가 아직 안 적어 두면 쓰는 기본값
+  const hdrNow = () => ({ site: "bim", word: "Brand Identity", menu: [...document.querySelectorAll("#links a")].map(a => a.textContent.trim()), link: $(".bar-end .ext").textContent.trim() });
+  $(".bar-end .ext").addEventListener("click", () => { try { sessionStorage.setItem(HDR_KEY, JSON.stringify(hdrNow())); } catch (e) {} });
+  (function hdrArrive() {
+    let from = null;
+    try { from = JSON.parse(sessionStorage.getItem(HDR_KEY) || "null"); sessionStorage.removeItem(HDR_KEY); } catch (e) {}
+    if (!from && /\/ds\//.test(document.referrer)) from = DS_HDR;
+    if (!from || from.site !== "ds" || reduce) return;
+    const to = hdrNow(), W = el => el.getBoundingClientRect().width;
+    const slot = (o, n) => `<span class="hs-slot"><span class="o">${esc(o)}</span><span class="n">${esc(n)}</span></span>`;
+    const word = $("#mark span"), nav = $("#links"), ext = $(".bar-end .ext"), extIcon = ext.querySelector("svg");
+    const navOn = getComputedStyle(nav).display !== "none" && nav.offsetWidth > 0, extOn = ext.offsetWidth > 0;
+    word.innerHTML = slot(from.word, to.word); word.firstChild.classList.add("hs-rise");
+    const links = [...nav.querySelectorAll("a")], keep = links.map(a => a.innerHTML);
+    if (navOn) { nav.classList.add("hs-nav"); links.forEach((a, k) => { a.innerHTML = slot(from.menu[k] || "", to.menu[k] || ""); a.classList.toggle("hs-gone", !from.menu[k]); }); }
+    if (extOn) { ext.innerHTML = slot(from.link, to.link); ext.append(extIcon); }
+    const slots = [...document.querySelectorAll(".hs-slot")];
+    slots.forEach(s => { s.style.width = W(s.querySelector(".o")) + "px"; });
+    document.body.offsetWidth; // 옛 모습을 먼저 그림
+    const order = [word.firstChild, ...(navOn ? nav.querySelectorAll(".hs-slot") : []), ...(extOn ? [ext.querySelector(".hs-slot")] : [])];
+    order.forEach((s, k) => setTimeout(() => {
+      s.style.width = W(s.querySelector(".n")) + "px"; s.classList.add("go");
+      const a = s.closest("#links a"); if (a) a.classList.toggle("hs-gone", !to.menu[links.indexOf(a)]);
+    }, 120 + k * 90));
+    // 다 끝나면 원래 글자로 되돌림(폭이 이미 같아 자리가 안 바뀜)
+    setTimeout(() => {
+      word.textContent = to.word;
+      if (navOn) { links.forEach((a, k) => { a.innerHTML = keep[k]; a.classList.remove("hs-gone"); }); nav.classList.remove("hs-nav"); }
+      if (extOn) { ext.textContent = to.link; ext.append(extIcon); }
+    }, 120 + order.length * 90 + 1300);
+  })();
 })();

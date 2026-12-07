@@ -4,6 +4,7 @@
 기준: 2026-12-07 (회사 PC IMORNING02). 모두 커밋·push 끝 — 깃허브·깃랩 master cfdd028(이 HANDOFF 커밋 전). 깃허브 페이지 https://morningjh-cpu.github.io/FnGuide-Brand-Identity/ 반영 확인
 
 ### 다음 할 일
+- **[대기] BIM ↔ DS 머리 바뀜 — DS 쪽 남음(사용자 A: DS 대화 작업이 커밋된 뒤 이어서)**: 견본 out/header-motion/preview.html 6번(로고 옆 글자=1번 올라오기, 메뉴·전환 링크=3번 녹아 바뀌기). BIM 쪽은 끝(app.js hdrArrive(), style.css .hs-*, ?v=1.34n/1.34d, 시험 out/header-motion/try-bim.html). DS 할 일: ① 탑 메뉴 순서 WiseReport → FnGuide.com ② 머리의 BIM 링크(hd-bim) 누를 때 sessionStorage "hdrFrom" 에 {site:"ds", word, menu[], link} 적기 ③ 도착 때 "hdrFrom".site==="bim" 이면 BIM 모습 → DS 모습으로 같은 움직임(BIM 의 hdrArrive 를 옮김) ④ site.css 다시 만들기·?v 올리기 → py scripts/sync_ds.py → BIM 커밋
 - **깃랩 production 반영은 대기(사용자 결정)**: DS 가 완성되면 그때 합치기 요청(순서 plan/phase-2/12)을 한다. 그 전에는 제안하지 않는다
   - 반영할 때 회사 사이트에서 확인: /ds/ 열림, 2·3·4차 크리틱 보고서 열림(Dockerfile·.dockerignore 에 새로 넣음, 이 PC 에 docker 가 없어 빌드 시험은 못 함)
 - DS 를 고쳐 공개할 때마다: `py scripts/sync_ds.py` → BIM 커밋. DS 일 자체는 DS 대화에서 한다(사용자, 두 곳에서 동시에 고치지 않기)
