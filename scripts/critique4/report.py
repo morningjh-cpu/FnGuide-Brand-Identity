@@ -87,7 +87,7 @@ body = f"""<body><div class="wrap">
   <h1>FnGuide Logotype v1.33<small>전용서체 4차 디자인 크리틱 — 세 AI 따로 크리틱 + 종합</small></h1>
   <div class="meta">전문가: 타이포그라퍼 · 그래픽 디자이너 · 폰트 디자이너 · 브랜드 전문가 · 참여: 클로드(C, 진행·종합) · 코덱스(X) · 안티그라비티(A) · 이전 보고서: <a href="FnGuide-Logotype-v1.200-critique.html">1차</a> · <a href="FnGuide-Logotype-v1.31-critique.html">2차</a> · <a href="FnGuide-Logotype-v1.33-critique.html">3차</a></div>
 </header>
-<p class="note" style="margin-top:24px">세 AI가 같은 방법(<code>docs/critique4/03-합의된-방법.md</code>)과 같은 표본으로 서로의 결과를 보지 않고 따로 크리틱했습니다. 클로드가 세 결과를 묶은 뒤, 엇갈리거나 혼자 낸 지적을 <b>같은 방법으로 다시 재고 화면에서 다시 그려</b> 등급을 정했습니다. 등급은 동의 수가 아니라 다시 해 봐도 나타나는지와 쓰임 영향으로 정했습니다. 전문가 4명은 AI가 관점을 나눠 맡은 것이며 실제 디자이너 검수를 대신하지 않습니다. 서체·사이트는 고치지 않았습니다. 원문: <code>docs/critique4/20·21·22</code>, 종합 <code>30-종합.md</code>.</p>
+<p class="note" style="margin-top:24px">세 AI가 같은 방법(<code>docs/critique4/03-합의된-방법.md</code>)과 같은 표본으로 서로의 결과를 보지 않고 따로 크리틱했습니다. 클로드가 세 결과를 묶은 뒤, 엇갈리거나 혼자 낸 지적을 <b>같은 방법으로 다시 재고 화면에서 다시 그려</b> 등급을 정했습니다. 등급은 동의 수가 아니라 다시 해 봐도 나타나는지와 쓰임 영향으로 정했습니다. 전문가 4명은 AI가 관점을 나눠 맡은 참고 의견이며, 반영 여부와 수정·최종 검수는 서체 관리자가 합니다. 서체·사이트는 고치지 않았습니다. 원문: <code>docs/critique4/20·21·22</code>, 종합 <code>30-종합.md</code>.</p>
 
 <h2>1. 한눈에 보기</h2>
 <div class="summary">

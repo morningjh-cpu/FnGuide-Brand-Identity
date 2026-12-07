@@ -16,7 +16,7 @@ BODY = """
   <div class="meta">참여: 폰트 디자이너 · CI/BI 디자이너 · 프로덕트 디자이너 · 대상: out/font-update/v1.33 (세로 줄기 축선 맞춤 11자를 넣은 작업본, 공개 전) · 이전 보고서: <a href="FnGuide-Logotype-v1.200-critique.html">1차</a> · <a href="FnGuide-Logotype-v1.31-critique.html">2차</a></div>
 </header>
 
-<p class="note" style="margin-top:24px">이 보고서의 전문가 3인은 AI가 각 분야의 관점을 나눠 맡아 쓴 것입니다. 실제 디자이너의 검수를 대신하지 않습니다. 이번 회차에서는 F 글자에서 발견된 "같은 줄기인데 2 단위 어긋남" 같은 <b>눈으로 찾기 어려운 미세한 흠</b>을 전체 글자(137자)에서 숫자로 찾았습니다. 그다음 그 흠이 아름다움과 완성도에 어떤 영향을 주는지 전문가들이 판단했습니다. 수치는 <code>metrics-v1.33.json</code>, 측정 도구는 <code>scripts/font_critique/crit3_measure.py</code>입니다. 단위는 글자 높이 1000 기준입니다. 서체 파일은 고치지 않았습니다.</p>
+<p class="note" style="margin-top:24px">이 보고서의 전문가 3인은 AI가 각 분야의 관점을 나눠 맡은 참고 의견입니다. 반영 여부와 수정·최종 검수는 서체 관리자가 합니다. 이번 회차에서는 F 글자에서 발견된 "같은 줄기인데 2 단위 어긋남" 같은 <b>눈으로 찾기 어려운 미세한 흠</b>을 전체 글자(137자)에서 숫자로 찾았습니다. 그다음 그 흠이 아름다움과 완성도에 어떤 영향을 주는지 전문가들이 판단했습니다. 수치는 <code>metrics-v1.33.json</code>, 측정 도구는 <code>scripts/font_critique/crit3_measure.py</code>입니다. 단위는 글자 높이 1000 기준입니다. 서체 파일은 고치지 않았습니다.</p>
 
 <p class="note"><b>반영 (2026-11-09)</b>: 사용자가 ❶~❾ 모두 반영으로 결정했습니다. v1.33에 넣어(64자) 2026-11-09 공개했습니다. 로고타입 19종도 다시 만들었습니다. 전후 비교: <a href="../font-update/v1.33-preview/critique3.html">v1.33 전후 미리보기</a>. 처음 보고서에서 바로잡은 곳: c·e 가는 획은 아래가 아니라 위, g 498 은 둥근 넘침이 아니라 평평한 윗면(500 으로), G 아래 모서리는 ❺에서 빼고 유지.</p>
 

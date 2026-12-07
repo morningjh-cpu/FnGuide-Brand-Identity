@@ -10,6 +10,7 @@
 - 전용서체를 다시 업데이트하면 DS 웹폰트도 같이(CLAUDE.md "폰트가 업데이트되면" ④)
 
 ### 2026-12-07 (회사 PC)
+- **크리틱 안내 문구 바꿈(사용자)**: 「실제 디자이너의 검수를 대신하지 않습니다」가 AI 의견을 그대로 반영하는 것처럼 읽힘 → 「AI가 관점을 나눠 맡은 참고 의견 … 반영 여부와 수정·최종 검수는 서체 관리자가 했습니다」. index.html 4곳, out/font-critique 보고서 4개(「합니다」), 만드는 도구 crit3_report.py·critique4/report.py. docs/·plan/·index_old.html·content-critique 는 그대로
 - **머리 바뀜 움직임(끝, 12-07 오후)**: ① BIM ↔ DS 첫 화면 — 로고 옆 글자 아래→위, 메뉴·전환 링크 녹아 바뀌기(0.77초), 전환 링크 옛 자리→새 자리 미끄러짐, 「서체 다운로드」 단추는 BIM 도착 때 천천히 나타남(BIM app.js hdrArrive · style.css .hs-* · ?v=1.34o/1.34g, sessionStorage "hdrFrom") ② DS 첫 화면 ↔ 와이즈리포트·FnGuide.com — DS 저장소 site/assets/hdr-move.js(같은 칸 이어 움직이기). 견본: BIM out/header-motion/preview.html(6번 결정), DS out/header-motion/preview.html(2번)·preview-logo.html(D). DS 탑 메뉴 WiseReport → FnGuide.com. ds/ 사본 = DS ff363ba
 - **WR 아이콘 새로(사용자 디자인)**: data/Symbol/📒 공통 컴포넌트/WR-web-icon.svg·WR-channel-icon.svg 바꿈(그러데이션 은은하게·가운데 맞춤) → build_symbols.py 로 symbols.js, 불러오기 ?v=11
 - **ds/ 사본 갱신(2026-12-07)**: DS 원본 f8e2155(새 WR 심볼 → 파비콘 · 로고 그림 · 부품 카드 그림, ?v=20261207a) → BIM 4304cdd, 깃허브·깃랩 push 끝. 깃허브 페이지 반영 확인(b3e564b 빌드, 아이콘 7개 같음). 옛 사본 _trash/2026-12-07-083950-ds
