@@ -449,8 +449,8 @@
       <div class="mt-4 grid gap-4 md:grid-cols-2">
         <div><p class="mb-2 text-[14px] font-semibold text-tx-success">이렇게</p><ul class="space-y-2">${li(RU[0], true)}</ul></div>
         <div><p class="mb-2 text-[14px] font-semibold text-tx-danger">이렇게 말고</p><ul class="space-y-2">${li(RU[1], false)}</ul></div>
-      </div>
-      <p class="mt-3 text-[14px] text-tx-tertiary">FnGuide.com 원본 화면에서 실제로 쓰인 모습을 세어 정한 규칙입니다. 근거: ${esc(RU[2])}</p>`; })()}
+      </div>${RU[2] && !/확인 필요/.test(RU[2]) ? `
+      <p class="mt-3 text-[14px] text-tx-tertiary">FnGuide.com 원본 화면에서 실제로 쓰인 모습을 세어 정한 규칙입니다. 근거: ${esc(RU[2])}</p>` : ''}`; })()}
 
     <h2 id="tokens" class="h2">쓰는 토큰</h2>
     <p class="desc">이 부품 안에 연결된 토큰입니다. 이름이나 값을 클릭하면 복사되고, 끝의 화살표를 클릭하면 FnGuide.com Foundations 페이지로 이동합니다.</p>
@@ -561,8 +561,7 @@
           <p class="mt-1 text-[15px] text-tx-secondary">${d}</p>
         </div>
       </a>`).join('')}
-    </div>
-    <p class="mt-8 text-[14px] text-tx-tertiary">자료: FnGuide.com 피그마 복제본에서 읽기 전용으로 추출했습니다(${esc(FN_META.asof)}). 와이즈리포트와 서로 영향을 주지 않습니다.</p>`;
+    </div>`;
   };
 
   // Screen Components (페이지별 부품) — 와이즈리포트 patterns.html 과 같은 4개 쓰임새 묶음(13. 서비스 소개 제외)
@@ -690,19 +689,14 @@
         copy: [
           ['일시적인 오류가 발생했습니다.', '서비스에 접속할 수 없습니다. 잠시 후 다시 시도해 주십시오. 동일한 현상이 반복될 경우 고객지원(1:1 문의)으로 연락해 주시기 바랍니다.', '서버 오류 화면 기준'],
         ],
-        next: '「다시 시도」 · 「이전 페이지로」 버튼을 제공하며, 반복 시 1:1 문의 경로를 안내합니다.',
-        check: 'FnGuide.com 피그마 복제본에 개별 위젯(표 · 차트 단일 영역) 로드 실패 전용 부품은 별도로 정의되어 있지 않습니다.' },
-      { id: 'loading', title: '불러오는 중',
-        when: '대용량 재무 데이터나 리포트 목록을 서버에서 조회하는 대기 상태입니다.',
-        parts: [], copy: [], next: '',
-        check: 'FnGuide.com 피그마 복제본에 스켈레톤(자리 표시) 및 로딩 스피너 전용 부품은 아직 등록되어 있지 않습니다.' },
-    ];
+        next: '「다시 시도」 · 「이전 페이지로」 버튼을 제공하며, 반복 시 1:1 문의 경로를 안내합니다.' },
+    ]; // 불러오는 중 · 부분 불러오기 실패와 「준비 중」 안내는 뺌(2026-12-07 사용자)
     return `
       <h2 id="pick" class="h2">상황으로 고르기</h2>
       <p class="desc">화면을 표시할 수 없는 원인을 먼저 구분합니다. 원인에 따라 사용하는 부품과 안내 문구, 다음 동작이 달라집니다.</p>
       <div class="tbl mt-4">${S.map(s => `
         <a href="#${s.id}" class="tbl-row grid gap-1 px-4 py-3 md:grid-cols-[220px_minmax(0,1fr)] md:gap-4">
-          <span class="font-semibold">${esc(s.title)}${s.check && !s.copy.length ? ' <span class="tag-flag">준비 중</span>' : ''}</span>
+          <span class="font-semibold">${esc(s.title)}</span>
           <span class="text-[15px] text-tx-secondary">${esc(s.when)}</span></a>`).join('')}</div>
       ${S.map(s => `
         <h2 id="${s.id}" class="h2">${esc(s.title)}</h2>
@@ -712,8 +706,7 @@
         ${s.copy.length ? `<div class="mt-4 space-y-2">${s.copy.map(([t, b, src]) => `
           <div class="rounded-lg bg-bg-area px-4 py-3"><p class="font-semibold">${esc(t)}</p>${b ? `<p class="mt-1 text-[15px] text-tx-secondary">${esc(b)}</p>` : ''}<p class="mt-1 text-[13px] text-tx-tertiary">${esc(src)}</p></div>`).join('')}</div>` : ''}
         ${s.next ? `<p class="mt-3 text-[15px]"><span class="font-semibold">다음 할 일</span> <span class="text-tx-secondary">${esc(s.next)}</span></p>` : ''}
-        ${s.note ? `<p class="mt-2 flex gap-2 text-[14px] text-tx-secondary"><i data-lucide="pencil" class="mt-0.5 h-4 w-4 shrink-0 text-tx-tertiary"></i>${esc(s.note)}</p>` : ''}
-        ${s.check ? `<p class="mt-3 flex gap-2 rounded-lg border border-dashed border-bd-default px-4 py-3 text-[15px]"><span class="tag-flag shrink-0">준비 중</span><span class="text-tx-secondary">${esc(s.check)} 화면이 정해지면 이곳에 추가합니다.</span></p>` : ''}`).join('')}
+        ${s.note ? `<p class="mt-2 flex gap-2 text-[14px] text-tx-secondary"><i data-lucide="pencil" class="mt-0.5 h-4 w-4 shrink-0 text-tx-tertiary"></i>${esc(s.note)}</p>` : ''}`).join('')}
       <p class="mt-10 text-[15px] text-tx-secondary">오류 안내 문체와 기준은 <a class="font-semibold text-tx-brand hover:underline" href="fn-writing.html#error">UX Writing · 오류는 원인과 해결 방법을 함께</a>를 따릅니다.</p>`;
   };
 

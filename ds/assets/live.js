@@ -446,9 +446,9 @@
       },
     },
     // ── 로고(앱 아이콘) — 그림은 피그마 원본 512px(assets/logos) ──
-    'WR-web-icon': { custom: true, card: {}, render: () => '<img src="assets/logos/wr-web-icon.png?v=20261207a" alt="WR-icon" width="64" height="64" style="border-radius:14px">',
+    'WR-web-icon': { custom: true, card: {}, render: () => '<img src="assets/logos/wr-web-icon.png?v=20261207b" alt="WR-icon" width="64" height="64" style="border-radius:14px">',
       html: () => logoSizes('wr-web-icon', [256, 128, 64, 32], 'square') + favicon() },
-    'WR-channel-icon': { custom: true, card: {}, render: () => '<img src="assets/logos/wr-channel-icon.png?v=20261207a" alt="WR-channel-profile" width="64" height="64" style="border-radius:50%">',
+    'WR-channel-icon': { custom: true, card: {}, render: () => '<img src="assets/logos/wr-channel-icon.png?v=20261207b" alt="WR-channel-profile" width="64" height="64" style="border-radius:50%">',
       html: () => logoSizes('wr-channel-icon', [256, 128, 64, 40, 32], 'circle') + chatMock() },
     // ── 선택: checkbox · checkbox-round · radio · switch ── (칸: default · hover · disabled, default 칸은 눌러서 바뀜)
     'checkbox': {
@@ -875,21 +875,21 @@ const MI = {"전체 메뉴": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 2
     const r = n => shape === 'circle' ? '50%' : Math.round(n * 0.22) + 'px';
     return `<p class="mb-2 font-mono text-[13px] font-semibold">${shape === 'circle' ? '채팅 프로필 — 원형으로 잘라 써요' : '앱 아이콘 — 모서리 둥근 정사각형'}</p>
       <div class="lv-grid" style="grid-template-columns:repeat(${sizes.length},auto)">${sizes.map(n => `<div class="lv-h text-center">${n}px</div>`).join('')}
-      ${sizes.map(n => `<div class="lv-c" style="align-items:flex-end"><img src="assets/logos/${slug}.png?v=20261207a" alt="${n}px" width="${n}" height="${n}" style="border-radius:${r(n)}"></div>`).join('')}</div>`;
+      ${sizes.map(n => `<div class="lv-c" style="align-items:flex-end"><img src="assets/logos/${slug}.png?v=20261207b" alt="${n}px" width="${n}" height="${n}" style="border-radius:${r(n)}"></div>`).join('')}</div>`;
   }
   function favicon() {
     const sz = [48, 32, 16];
     return `<p class="mb-2 mt-6 font-mono text-[13px] font-semibold">파비콘 — 브라우저 탭 · 즐겨찾기에 보이는 작은 아이콘</p>
       <div class="lv-grid" style="grid-template-columns:repeat(${sz.length},auto) 2fr">${sz.map(n => `<div class="lv-h text-center">${n}px</div>`).join('')}<div class="lv-h">브라우저 탭에서(16px)</div>
-      ${sz.map(n => `<div class="lv-c"><img src="assets/logos/wr-web-icon.png?v=20261207a" alt="${n}px" width="${n}" height="${n}" style="border-radius:${Math.max(2, Math.round(n * 0.18))}px"></div>`).join('')}
+      ${sz.map(n => `<div class="lv-c"><img src="assets/logos/wr-web-icon.png?v=20261207b" alt="${n}px" width="${n}" height="${n}" style="border-radius:${Math.max(2, Math.round(n * 0.18))}px"></div>`).join('')}
       <div class="lv-c" style="justify-content:flex-start"><div style="display:flex;align-items:flex-end;gap:2px;padding:6px 8px 0;background:var(--bd-light);border-radius:10px 10px 0 0;width:100%;max-width:360px">
-        <div style="display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:var(--bg-primary,#fff);border-radius:8px 8px 0 0;font-size:12px;min-width:0;flex:1"><img src="assets/logos/wr-web-icon.png?v=20261207a" alt="" width="16" height="16" style="border-radius:3px;flex:none"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">와이즈리포트 | 리포트 통합조회</span><span style="margin-left:auto;opacity:.5">×</span></div>
+        <div style="display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:var(--bg-primary,#fff);border-radius:8px 8px 0 0;font-size:12px;min-width:0;flex:1"><img src="assets/logos/wr-web-icon.png?v=20261207b" alt="" width="16" height="16" style="border-radius:3px;flex:none"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">와이즈리포트 | 리포트 통합조회</span><span style="margin-left:auto;opacity:.5">×</span></div>
         <div style="width:28px;height:28px;display:grid;place-items:center;opacity:.5">+</div></div></div></div>`;
   }
   function chatMock() {
     return `<p class="mb-2 mt-6 font-mono text-[13px] font-semibold">채팅 창에서 — 40px 원형</p>
       <div class="lv-grid"><div class="lv-c" style="justify-content:flex-start;gap:10px;align-items:flex-start">
-        <img src="assets/logos/wr-channel-icon.png?v=20261207a" alt="" width="40" height="40" style="border-radius:50%;flex:none">
+        <img src="assets/logos/wr-channel-icon.png?v=20261207b" alt="" width="40" height="40" style="border-radius:50%;flex:none">
         <div><p style="font-size:13px;font-weight:600;margin:0 0 4px">와이즈리포트</p><p style="display:inline-block;margin:0;padding:10px 14px;border-radius:4px 14px 14px 14px;background:var(--bg-area);font-size:14px">안녕하세요. 무엇을 도와드릴까요?</p></div>
       </div></div>`;
   }

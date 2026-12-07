@@ -1,12 +1,12 @@
 // Screen States 쪽 — 데이터가 없거나 볼 수 없을 때의 화면(최종안 2-1, plan/phase-6/21, 2026-12-01)
 // 문구 · 부품은 피그마 화면에서 가져옴: 03 리포트(검색결과 없음 · 이용권한 표시 · 요약 팝업 empty) · 09 ETF 랭킹-없음 · 18 에러페이지 · 02 메인(membership-blur-area)
-// 피그마에 화면이 없는 상태는 「확인 필요」로 둠 — 사내 배포 전에 정하거나 숨김(최종안 2-1 끝 기준)
+// 피그마에 화면이 없는 상태(불러오는 중 · 부분 불러오기 실패)와 「준비 중」 안내는 뺌(2026-12-07 사용자)
 (function () {
   const { esc } = WRU;
   const L = window.WR_LIVE || {};
   const live = (n, p) => { try { return L[n] ? `<div class="wr-live" style="display:contents">${L[n].render(p || {})}</div>` : ''; } catch (e) { return ''; } };
   const comp = n => `<a class="font-mono text-[14px] font-semibold text-tx-brand hover:underline" href="component.html?name=${encodeURIComponent(WR_SLUG(n))}">${esc(n)}</a>`;
-  // { id, title, when, parts, copy[[제목, 본문, 출처]], next, demo, check }
+  // { id, title, when, parts, copy[[제목, 본문, 출처]], next, demo, note }
   const S = [
     { id: 'no-result', title: '검색 결과 없음', when: '검색어나 거르기 조건에 맞는 결과가 0건일 때예요. 데이터는 있는데 조건 때문에 안 보이는 경우라 조건을 바꾸라고 알려 줘요.',
       parts: ['empty-case', 'message-area'],
@@ -35,10 +35,7 @@
     { id: 'error', title: '불러오기 실패 · 서버 오류 (500)', when: '서버 문제로 쪽 전체를 보여 줄 수 없을 때예요. 사용자 잘못이 아니라는 것과 다시 해 볼 방법을 함께 알려 줘요.',
       parts: ['btn-fill-primary', 'btn-ot-primary'],
       copy: [['잠시 후 다시 시도해 주세요!', '서비스에 접속할 수 없습니다. 잠시 후 다시 시도해 주세요. 같은 문제가 반복될 경우 1:1 문의해 주세요.', '에러 페이지 500']],
-      next: '「이전으로」 단추. 반복되면 1:1 문의.', note: '제목의 느낌표는 UX Writing 「느낌표는 축하할 때만」과 달라요 → 「잠시 후 다시 시도해 주세요.」',
-      check: '쪽 일부(표 하나 · 차트 하나)만 못 불러온 경우의 화면은 피그마에 없어요.' },
-    { id: 'loading', title: '불러오는 중', when: '데이터를 받아 오는 동안이에요.', parts: [], copy: [], next: '',
-      check: '불러오는 중 화면(회색 자리 표시 · 돌아가는 표시)은 피그마에 부품 · 화면이 없어요.' },
+      next: '「이전으로」 단추. 반복되면 1:1 문의.', note: '제목의 느낌표는 UX Writing 「느낌표는 축하할 때만」과 달라요 → 「잠시 후 다시 시도해 주세요.」' },
   ];
 
   document.getElementById('states').innerHTML = `
@@ -46,7 +43,7 @@
     <p class="desc">먼저 「왜 못 보여 주나」를 가려요. 이유에 따라 쓰는 부품과 다음 할 일이 달라요.</p>
     <div class="tbl mt-4">${S.map(s => `
       <a href="#${s.id}" class="tbl-row grid gap-1 px-4 py-3 md:grid-cols-[200px_minmax(0,1fr)] md:gap-4">
-        <span class="font-semibold">${esc(s.title)}${s.check && !s.copy.length ? ' <span class="tag-flag">준비 중</span>' : ''}</span>
+        <span class="font-semibold">${esc(s.title)}</span>
         <span class="text-[15px] text-tx-secondary">${esc(s.when)}</span></a>`).join('')}</div>
     ${S.map(s => `
       <h2 id="${s.id}" class="h2">${esc(s.title)}</h2>
@@ -56,8 +53,7 @@
       ${s.copy.length ? `<div class="mt-4 space-y-2">${s.copy.map(([t, b, src]) => `
         <div class="rounded-lg bg-bg-area px-4 py-3"><p class="font-semibold">${esc(t)}</p>${b ? `<p class="mt-1 text-[15px] text-tx-secondary">${esc(b)}</p>` : ''}<p class="mt-1 text-[13px] text-tx-tertiary">${esc(src)}</p></div>`).join('')}</div>` : ''}
       ${s.next ? `<p class="mt-3 text-[15px]"><span class="font-semibold">다음 할 일</span> <span class="text-tx-secondary">${esc(s.next)}</span></p>` : ''}
-      ${s.note ? `<p class="mt-2 flex gap-2 text-[14px] text-tx-secondary"><i data-lucide="pencil" class="mt-0.5 h-4 w-4 shrink-0 text-tx-tertiary"></i>${esc(s.note)}</p>` : ''}
-      ${s.check ? `<p class="mt-3 flex gap-2 rounded-lg border border-dashed border-bd-default px-4 py-3 text-[15px]"><span class="tag-flag shrink-0">준비 중</span><span class="text-tx-secondary">${esc(s.check)} 화면이 정해지면 이곳에 더해요.</span></p>` : ''}`).join('')}
+      ${s.note ? `<p class="mt-2 flex gap-2 text-[14px] text-tx-secondary"><i data-lucide="pencil" class="mt-0.5 h-4 w-4 shrink-0 text-tx-tertiary"></i>${esc(s.note)}</p>` : ''}`).join('')}
     <p class="mt-10 text-[15px] text-tx-secondary">문구 말투는 <a class="font-semibold text-tx-brand hover:underline" href="writing.html#error">UX Writing · 오류는 이유와 해결 방법을 함께</a>를 따라요.</p>`;
   buildToc(); icons();
 })();

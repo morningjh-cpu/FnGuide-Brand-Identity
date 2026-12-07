@@ -12,6 +12,7 @@
 ### 2026-12-07 (회사 PC)
 - **WR 아이콘 새로(사용자 디자인)**: data/Symbol/📒 공통 컴포넌트/WR-web-icon.svg·WR-channel-icon.svg 바꿈(그러데이션 은은하게·가운데 맞춤) → build_symbols.py 로 symbols.js, 불러오기 ?v=11
 - **ds/ 사본 갱신(2026-12-07)**: DS 원본 f8e2155(새 WR 심볼 → 파비콘 · 로고 그림 · 부품 카드 그림, ?v=20261207a) → BIM 4304cdd, 깃허브·깃랩 push 끝. 깃허브 페이지 반영 확인(b3e564b 빌드, 아이콘 7개 같음). 옛 사본 _trash/2026-12-07-083950-ds
+- **ds/ 사본 갱신(2026-12-07 2차)**: DS 원본 d6d72d2(Screen States 「불러오는 중」·「준비 중」, FN 규칙 「확인 필요」 근거 줄, FN 「복제본」 출처 줄 뺌, ?v=20261207b). 옛 사본 _trash/2026-12-07-113825-ds
 - **쪽 큰 제목 움직임**: DS 첫 화면(FnGuide.com)처럼 단어마다 아래→위로 올라옴(0.9초·단어마다 0.11초). app.js rise() 가 단어를 .rw 로 나눔, style.css 맨 끝
 - **서체 견본 칸**: 처음 보일 때 "FnGuide Brand Identity" 타이핑 → 지움 → "Type anything here" 타이핑 후 커서 깜빡(마우스 화면만). 기본 크기 90px. 불러오기 style.css ?v=1.34m, app.js ?v=1.34c
 - 이 PC 저장소 설정: BIM 받기는 깃허브(origin), 올리기는 그대로 깃허브·깃랩 둘 다(remote.pushDefault=gitlab)
