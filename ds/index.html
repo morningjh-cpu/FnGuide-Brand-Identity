@@ -129,14 +129,39 @@ main { background: var(--paper); position: relative; z-index: 2; padding-bottom:
 }
 @media (max-width: 640px) { .track { font-size: 34vw; } }
 @media (prefers-reduced-motion: reduce) { .track { animation: none; transform: translateX(calc(50vw - 25%)); } }
+/* 12-07 사용자: BIM ↔ DS 머리 바뀜(BIM out/header-motion/preview.html 6번 · BIM style.css 의 .hs-* 와 같음).
+   로고 옆 글자는 아래→위로 올라오고, 메뉴 · 전환 링크는 흐려지며 옆으로 밀려 바뀜. 칸 폭 · 메뉴 간격도 함께 부드럽게 */
+.hs-slot { position: relative; display: inline-block; vertical-align: baseline; transition: width 1.1s cubic-bezier(.22,.8,.24,1); }
+.hs-slot > span { display: inline-block; white-space: nowrap; }
+.hs-slot > .n { position: absolute; left: 0; top: 0; }
+.hs-rise { clip-path: inset(-.15em -.4em -.28em -.4em); }
+.hs-rise > span { transition: transform 1.1s cubic-bezier(.22,.8,.24,1); }
+.hs-rise > .n { transform: translateY(135%); }
+.hs-rise.go > .o { transform: translateY(-135%); }
+.hs-rise.go > .n { transform: none; }
+.hs-slot:not(.hs-rise) > span { transition: opacity 1.1s cubic-bezier(.22,.8,.24,1), filter 1.1s cubic-bezier(.22,.8,.24,1), transform 1.1s cubic-bezier(.22,.8,.24,1); }
+.hs-slot:not(.hs-rise) > .n { opacity: 0; filter: blur(8px); }
+.hs-slot:not(.hs-rise).go > .o { opacity: 0; filter: blur(8px); }
+.hs-slot:not(.hs-rise).go > .n { opacity: 1; filter: none; }
+.hs-nav .hs-slot.go > .o { transform: translateX(-20px); }
+.hs-nav .hs-slot > .n { transform: translateX(20px); }
+.hs-nav .hs-slot.go > .n { transform: none; }
+.bar nav.hs-nav { gap: 0; margin: 0 -7px; } /* 메뉴 사이 간격(14px)을 칸마다 7px 씩: 없어지거나 생기는 메뉴는 간격도 같이 줄고 늘어남 */
+.hs-nav a { margin: 0 7px; transition: margin 1.1s cubic-bezier(.22,.8,.24,1), padding 1.1s cubic-bezier(.22,.8,.24,1); }
+.bar nav.hs-nav a.hs-gone { margin: 0; padding-left: 0; padding-right: 0; }
+.hs-slot:not(.hs-rise) { transition-duration: .77s; } /* 12-07 사용자: 메뉴 · 전환 링크는 30% 빠르게(1.1 → 0.77초) */
+.hs-slot:not(.hs-rise) > span { transition-duration: .77s; }
+.hs-nav a { transition-duration: .77s; }
+.hdr-wait .bar > * { visibility: hidden; } /* 12-07: 와이즈리포트 · FnGuide.com 쪽에서 넘어오는 중이면 움직임 준비 전까지 머리를 숨김(hdr-move.js) */
 </style>
+<script>try { var _h = JSON.parse(sessionStorage.getItem("dsHdr") || "null"); if (_h && _h.to === "home" && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hdr-wait"); } catch (e) {}</script>
 </head>
 <body>
 <header class="bar">
   <a href="index.html" class="mark" aria-label="FnGuide Design System 처음으로"><img src="assets/logos/fnguide.svg" alt="" width="116" height="22"><span>Design System</span></a>
   <nav aria-label="주 메뉴">
-    <a href="fnguide.html">FnGuide.com</a>
     <a href="wisereport.html">WiseReport</a>
+    <a href="fnguide.html">FnGuide.com</a>
   </nav>
   <div class="bar-end">
     <a class="ext" href="../index.html" title="FnGuide Brand Identity">FnGuide Brand Identity<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
@@ -398,6 +423,73 @@ main { background: var(--paper); position: relative; z-index: 2; padding-bottom:
       else { morphState = { A: S[cur], B: S[cur], e: 0, rot: 0, mix: 0, col: S[cur].c }; render(S[cur], S[cur], 0, 0, 0, S[cur].c); scheduleNext(); }
     });
   }
+})();
+</script>
+<script>
+// 12-07 사용자: BIM ↔ DS 머리 바뀜 — BIM app.js 의 hdrArrive() 와 같은 동작.
+// 떠날 때 지금 머리 글자를 이 창의 sessionStorage("hdrFrom")에 적고, 도착한 쪽이 그 모습에서 자기 모습으로 바꿈. 링크로 넘어올 때만.
+(function () {
+  var KEY = "hdrFrom", $ = function (q) { return document.querySelector(q); };
+  var word = $(".bar .mark span"), nav = $(".bar nav"), ext = $(".bar .ext");
+  var now = function () { return { site: "ds", word: word.textContent.trim(), menu: [].map.call(nav.querySelectorAll("a"), function (a) { return a.textContent.trim(); }), link: ext.textContent.trim() }; };
+  var HOME = now(); // 움직이기 전 원래 모습을 먼저 적어 둠 — 바뀌는 도중에 눌러도 옛 글자 · 새 글자가 섞여 적히지 않게(12-07)
+  // 12-07 사용자: 전환 링크 자리(화면 오른쪽 끝에서 떨어진 거리)도 적어 둠 → 도착한 쪽에서 그 자리에서 제자리로 미끄러져 감
+  var vw = function () { return document.documentElement.clientWidth; };
+  ext.addEventListener("click", function () { try { var o = JSON.parse(JSON.stringify(HOME)); o.extRight = vw() - ext.getBoundingClientRect().right; sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} });
+  var from = null;
+  try { from = JSON.parse(sessionStorage.getItem(KEY) || "null"); sessionStorage.removeItem(KEY); } catch (e) {}
+  if (!from || from.site !== "bim" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var to = HOME, W = function (el) { return el.getBoundingClientRect().width; };
+  var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+  var slot = function (o, n) { return '<span class="hs-slot"><span class="o">' + esc(o) + '</span><span class="n">' + esc(n) + '</span></span>'; };
+  var icon = ext.querySelector("svg"), links = [].slice.call(nav.querySelectorAll("a")), keep = links.map(function (a) { return a.innerHTML; });
+  var navOn = getComputedStyle(nav).display !== "none" && nav.offsetWidth > 0, extOn = ext.offsetWidth > 0;
+  // 옛 메뉴가 더 많으면(BIM 4 → DS 2) 빈 칸을 잠깐 더 붙였다가 접음
+  var extra = [];
+  if (navOn) for (var k = links.length; k < from.menu.length; k++) { var a = document.createElement("a"); a.setAttribute("aria-hidden", "true"); a.tabIndex = -1; nav.appendChild(a); extra.push(a); }
+  var all = links.concat(extra);
+  word.innerHTML = slot(from.word, to.word); word.firstChild.classList.add("hs-rise");
+  if (navOn) { nav.classList.add("hs-nav"); all.forEach(function (a, k) { a.innerHTML = slot(from.menu[k] || "", to.menu[k] || ""); a.classList.toggle("hs-gone", !from.menu[k]); }); }
+  if (extOn) { ext.innerHTML = slot(from.link, to.link); ext.appendChild(icon); }
+  var slots = [].slice.call(document.querySelectorAll(".hs-slot"));
+  slots.forEach(function (s) { s.style.width = W(s.querySelector(".o")) + "px"; });
+  // 전환 링크는 BIM 에서 있던 자리(「서체 다운로드」 단추 왼쪽)에서 시작해 오른쪽 끝으로 미끄러져 감
+  var EASE = "cubic-bezier(.22,.8,.24,1)", move = extOn && typeof from.extRight === "number";
+  if (move) ext.style.transform = "translateX(" + Math.round(vw() - from.extRight - ext.getBoundingClientRect().right) + "px)";
+  document.body.offsetWidth; // 옛 모습을 먼저 그림
+  if (move) setTimeout(function () { ext.style.transition = "transform .77s " + EASE; ext.style.transform = ""; }, 120);
+  var order = [word.firstChild].concat(navOn ? [].slice.call(nav.querySelectorAll(".hs-slot")) : [], extOn ? [ext.querySelector(".hs-slot")] : []);
+  order.forEach(function (s, k) {
+    setTimeout(function () {
+      s.style.width = W(s.querySelector(".n")) + "px"; s.classList.add("go");
+      var a = s.parentElement; if (a.parentElement === nav) a.classList.toggle("hs-gone", !to.menu[all.indexOf(a)]);
+    }, 120 + k * 63); // 12-07 사용자: 메뉴 차례 간격도 30% 빠르게(90 → 63ms)
+  });
+  // 다 끝나면 원래 글자로 되돌림(폭이 이미 같아 자리가 안 바뀜)
+  setTimeout(function () {
+    word.textContent = to.word;
+    if (navOn) { links.forEach(function (a, k) { a.innerHTML = keep[k]; a.classList.remove("hs-gone"); }); extra.forEach(function (a) { a.remove(); }); nav.classList.remove("hs-nav"); }
+    if (extOn) { ext.textContent = to.link; ext.appendChild(icon); ext.style.transition = ""; }
+  }, 120 + order.length * 90 + 1300);
+})();
+</script>
+<script src="assets/hdr-move.js?v=20261207g"></script>
+<script>
+// 12-07 사용자: 첫 화면 ↔ 와이즈리포트 · FnGuide.com 쪽 머리 바뀜(같은 것은 이어 움직이기, assets/hdr-move.js)
+(function () {
+  if (!window.HdrMove) return;
+  var bar = document.querySelector(".bar");
+  var parts = function () {
+    return [
+      { key: "word", el: bar.querySelector(".mark span") }, { key: "fn", el: bar.querySelector(".mark img"), img: true, delay: 650, slow: 1 },
+      { key: "svc-wr", el: bar.querySelector('nav a[href="wisereport.html"]') }, { key: "svc-fn", el: bar.querySelector('nav a[href="fnguide.html"]') },
+      { key: "ext", el: bar.querySelector(".ext") }
+    ];
+  };
+  bar.querySelectorAll("nav a").forEach(function (a) {
+    a.addEventListener("click", function () { HdrMove.save("home", /fnguide/.test(a.getAttribute("href")) ? "fn" : "wr", parts()); });
+  });
+  HdrMove.arrive("home", parts());
 })();
 </script>
 </body>

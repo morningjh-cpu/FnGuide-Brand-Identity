@@ -4,13 +4,13 @@
 기준: 2026-12-07 (회사 PC IMORNING02). 모두 커밋·push 끝 — 깃허브·깃랩 master cfdd028(이 HANDOFF 커밋 전). 깃허브 페이지 https://morningjh-cpu.github.io/FnGuide-Brand-Identity/ 반영 확인
 
 ### 다음 할 일
-- **[대기] BIM ↔ DS 머리 바뀜 — DS 쪽 남음(사용자 A: DS 대화 작업이 커밋된 뒤 이어서)**: 견본 out/header-motion/preview.html 6번(로고 옆 글자=1번 올라오기, 메뉴·전환 링크=3번 녹아 바뀌기). BIM 쪽은 끝(app.js hdrArrive(), style.css .hs-*, ?v=1.34n/1.34d, 시험 out/header-motion/try-bim.html). DS 할 일: ① 탑 메뉴 순서 WiseReport → FnGuide.com ② 머리의 BIM 링크(hd-bim) 누를 때 sessionStorage "hdrFrom" 에 {site:"ds", word, menu[], link} 적기 ③ 도착 때 "hdrFrom".site==="bim" 이면 BIM 모습 → DS 모습으로 같은 움직임(BIM 의 hdrArrive 를 옮김) ④ site.css 다시 만들기·?v 올리기 → py scripts/sync_ds.py → BIM 커밋
 - **깃랩 production 반영은 대기(사용자 결정)**: DS 가 완성되면 그때 합치기 요청(순서 plan/phase-2/12)을 한다. 그 전에는 제안하지 않는다
   - 반영할 때 회사 사이트에서 확인: /ds/ 열림, 2·3·4차 크리틱 보고서 열림(Dockerfile·.dockerignore 에 새로 넣음, 이 PC 에 docker 가 없어 빌드 시험은 못 함)
 - DS 를 고쳐 공개할 때마다: `py scripts/sync_ds.py` → BIM 커밋. DS 일 자체는 DS 대화에서 한다(사용자, 두 곳에서 동시에 고치지 않기)
 - 전용서체를 다시 업데이트하면 DS 웹폰트도 같이(CLAUDE.md "폰트가 업데이트되면" ④)
 
 ### 2026-12-07 (회사 PC)
+- **머리 바뀜 움직임(끝, 12-07 오후)**: ① BIM ↔ DS 첫 화면 — 로고 옆 글자 아래→위, 메뉴·전환 링크 녹아 바뀌기(0.77초), 전환 링크 옛 자리→새 자리 미끄러짐, 「서체 다운로드」 단추는 BIM 도착 때 천천히 나타남(BIM app.js hdrArrive · style.css .hs-* · ?v=1.34o/1.34g, sessionStorage "hdrFrom") ② DS 첫 화면 ↔ 와이즈리포트·FnGuide.com — DS 저장소 site/assets/hdr-move.js(같은 칸 이어 움직이기). 견본: BIM out/header-motion/preview.html(6번 결정), DS out/header-motion/preview.html(2번)·preview-logo.html(D). DS 탑 메뉴 WiseReport → FnGuide.com. ds/ 사본 = DS ff363ba
 - **WR 아이콘 새로(사용자 디자인)**: data/Symbol/📒 공통 컴포넌트/WR-web-icon.svg·WR-channel-icon.svg 바꿈(그러데이션 은은하게·가운데 맞춤) → build_symbols.py 로 symbols.js, 불러오기 ?v=11
 - **ds/ 사본 갱신(2026-12-07)**: DS 원본 f8e2155(새 WR 심볼 → 파비콘 · 로고 그림 · 부품 카드 그림, ?v=20261207a) → BIM 4304cdd, 깃허브·깃랩 push 끝. 깃허브 페이지 반영 확인(b3e564b 빌드, 아이콘 7개 같음). 옛 사본 _trash/2026-12-07-083950-ds
 - **ds/ 사본 갱신(2026-12-07 2차)**: DS 원본 d6d72d2(Screen States 「불러오는 중」·「준비 중」, FN 규칙 「확인 필요」 근거 줄, FN 「복제본」 출처 줄 뺌, ?v=20261207b). 옛 사본 _trash/2026-12-07-113825-ds

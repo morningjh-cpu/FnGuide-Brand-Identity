@@ -720,13 +720,16 @@
   const HDR_KEY = "hdrFrom";
   const DS_HDR = { site: "ds", word: "Design System", menu: ["WiseReport", "FnGuide.com"], link: "FnGuide Brand Identity" }; // DS 가 아직 안 적어 두면 쓰는 기본값
   const hdrNow = () => ({ site: "bim", word: "Brand Identity", menu: [...document.querySelectorAll("#links a")].map(a => a.textContent.trim()), link: $(".bar-end .ext").textContent.trim() });
-  $(".bar-end .ext").addEventListener("click", () => { try { sessionStorage.setItem(HDR_KEY, JSON.stringify(hdrNow())); } catch (e) {} });
+  const HDR_HOME = hdrNow(); // 움직이기 전 원래 모습을 먼저 적어 둠 — 바뀌는 도중에 눌러도 옛 글자 · 새 글자가 섞여 적히지 않게(12-07)
+  // 12-07 사용자: 전환 링크 자리(화면 오른쪽 끝에서 떨어진 거리)도 적어 둠 → 도착한 쪽에서 그 자리에서 제자리로 미끄러져 감
+  const vw = () => document.documentElement.clientWidth;
+  $(".bar-end .ext").addEventListener("click", e => { try { sessionStorage.setItem(HDR_KEY, JSON.stringify({ ...HDR_HOME, extRight: vw() - e.currentTarget.getBoundingClientRect().right })); } catch (er) {} });
   (function hdrArrive() {
     let from = null;
     try { from = JSON.parse(sessionStorage.getItem(HDR_KEY) || "null"); sessionStorage.removeItem(HDR_KEY); } catch (e) {}
     if (!from && /\/ds\//.test(document.referrer)) from = DS_HDR;
     if (!from || from.site !== "ds" || reduce) return;
-    const to = hdrNow(), W = el => el.getBoundingClientRect().width;
+    const to = HDR_HOME, W = el => el.getBoundingClientRect().width;
     const slot = (o, n) => `<span class="hs-slot"><span class="o">${esc(o)}</span><span class="n">${esc(n)}</span></span>`;
     const word = $("#mark span"), nav = $("#links"), ext = $(".bar-end .ext"), extIcon = ext.querySelector("svg");
     const navOn = getComputedStyle(nav).display !== "none" && nav.offsetWidth > 0, extOn = ext.offsetWidth > 0;
@@ -736,17 +739,29 @@
     if (extOn) { ext.innerHTML = slot(from.link, to.link); ext.append(extIcon); }
     const slots = [...document.querySelectorAll(".hs-slot")];
     slots.forEach(s => { s.style.width = W(s.querySelector(".o")) + "px"; });
+    // 전환 링크는 DS 에서 있던 자리(오른쪽 끝)에서 시작, 「서체 다운로드」 단추는 숨겨 둠
+    const act = $(".bar-end .act"), EASE = "cubic-bezier(.22,.8,.24,1)";
+    const move = extOn && typeof from.extRight === "number";
+    if (move) {
+      ext.style.transform = `translateX(${Math.round(vw() - from.extRight - ext.getBoundingClientRect().right)}px)`;
+      if (act) { act.style.opacity = "0"; act.style.transform = "translateX(12px)"; }
+    }
     document.body.offsetWidth; // 옛 모습을 먼저 그림
+    if (move) setTimeout(() => {
+      ext.style.transition = `transform .77s ${EASE}`; ext.style.transform = "";
+      if (act) { act.style.transition = `opacity .5s ${EASE} .25s, transform .77s ${EASE}`; act.style.opacity = ""; act.style.transform = ""; }
+    }, 120);
     const order = [word.firstChild, ...(navOn ? nav.querySelectorAll(".hs-slot") : []), ...(extOn ? [ext.querySelector(".hs-slot")] : [])];
     order.forEach((s, k) => setTimeout(() => {
       s.style.width = W(s.querySelector(".n")) + "px"; s.classList.add("go");
       const a = s.closest("#links a"); if (a) a.classList.toggle("hs-gone", !to.menu[links.indexOf(a)]);
-    }, 120 + k * 90));
+    }, 120 + k * 63)); // 12-07 사용자: 메뉴 차례 간격도 30% 빠르게(90 → 63ms)
     // 다 끝나면 원래 글자로 되돌림(폭이 이미 같아 자리가 안 바뀜)
     setTimeout(() => {
       word.textContent = to.word;
       if (navOn) { links.forEach((a, k) => { a.innerHTML = keep[k]; a.classList.remove("hs-gone"); }); nav.classList.remove("hs-nav"); }
-      if (extOn) { ext.textContent = to.link; ext.append(extIcon); }
+      if (extOn) { ext.textContent = to.link; ext.append(extIcon); ext.style.transition = ""; }
+      if (act) act.style.transition = "";
     }, 120 + order.length * 90 + 1300);
   })();
 })();

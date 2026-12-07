@@ -180,6 +180,25 @@ window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래�
   side.setAttribute('aria-label', '쪽 목록');
   // BIM: 굴렸을 때만 머리 아래 그림자
   { const h = document.getElementById('app-header'); const lift = () => h && h.classList.toggle('is-lift', scrollY > 4); addEventListener('scroll', lift, { passive: true }); lift(); }
+  // 12-07 사용자: BIM 으로 갈 때 지금 머리 글자를 적어 둠 → BIM 이 이 모습에서 자기 머리로 바꿈(BIM app.js hdrArrive, 첫 화면 index.html 도 같음)
+  document.querySelector('.hd-bim')?.addEventListener('click', e => {
+    const nav = document.querySelector('#app-header nav[aria-label="주 메뉴"]');
+    const menu = nav ? [nav.querySelector('#svc-btn'), ...nav.querySelectorAll('.hd-link')].filter(Boolean).map(a => a.textContent.trim()) : [];
+    try { sessionStorage.setItem('hdrFrom', JSON.stringify({ site: 'ds', word: 'Design System', menu, link: 'FnGuide Brand Identity', extRight: document.documentElement.clientWidth - e.currentTarget.getBoundingClientRect().right })); } catch (e) {}
+  });
+  // 12-07 사용자: 첫 화면 ↔ 이 쪽 머리 바뀜(같은 것은 이어 움직이기, assets/hdr-move.js). 로고 「Design System」을 누르면 첫 화면으로 가며 적어 둠
+  if (window.HdrMove) {
+    const HERE = FN ? 'fn' : 'wr';
+    const hdrParts = () => {
+      const h = document.getElementById('app-header');
+      return [{ key: 'word', el: h.querySelector('a[href="index.html"] > span') }, { key: 'svc-' + HERE, el: document.getElementById('svc-btn') }]
+        .concat([...h.querySelectorAll('.hd-link')].map(a => ({ key: 'l-' + a.textContent.trim(), el: a })))
+        .concat([{ key: 'ext', el: h.querySelector('.hd-bim') }, { key: 'search', el: document.getElementById('gsearch') }]);
+    };
+    document.querySelector('#app-header a[href="index.html"]')?.addEventListener('click', () => HdrMove.save(HERE, 'home', hdrParts()));
+    if (HdrMove.pending(HERE)) document.documentElement.classList.add('hdr-wait'), document.getElementById('app-header').style.visibility = 'hidden'; // 움직임 준비 전까지 머리를 숨김(끝 모습이 잠깐 보였다 사라지지 않게)
+    document.addEventListener('DOMContentLoaded', () => { window.icons && icons(); HdrMove.arrive(HERE, hdrParts()); document.getElementById('app-header').style.visibility = ''; }); // 아이콘(화살표)을 먼저 그린 뒤 잼(두 번 불러도 괜찮음)
+  }
   const cur = MENU.find(isTop) || MENU[0];
   const curComp = (page === 'component' || page === 'fn-component') ? ((n => page === 'fn-component' && n === 'button' ? 'button-fill' : n)(new URLSearchParams(location.search).get('name'))) : null;
   // S-03: 메뉴에 없는 하위 부품(묶음 · 요소) 쪽이면 그 부품이 보이는 묶음 줄을 지금 위치로

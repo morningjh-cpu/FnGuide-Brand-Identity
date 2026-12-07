@@ -582,3 +582,6 @@ body:has(.page.on > .tabs) .bar.lift { box-shadow: none; } /* taste-skill-ignore
 .hs-nav { gap: 0; margin: 0 -7px; } /* 메뉴 사이 간격(14px)을 칸마다 7px 씩 나눠 둠: 없어지거나 생기는 메뉴는 간격도 같이 줄고 늘어남 */
 .hs-nav a { margin: 0 7px; transition: margin 1.1s cubic-bezier(.22,.8,.24,1), padding 1.1s cubic-bezier(.22,.8,.24,1); }
 .hs-nav a.hs-gone { margin: 0; padding-left: 0; padding-right: 0; }
+.hs-slot:not(.hs-rise) { transition-duration: .77s; } /* 12-07 사용자: 메뉴 · 전환 링크는 30% 빠르게(1.1 → 0.77초) */
+.hs-slot:not(.hs-rise) > span { transition-duration: .77s; }
+.hs-nav a { transition-duration: .77s; }
