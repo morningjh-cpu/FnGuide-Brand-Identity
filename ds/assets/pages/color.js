@@ -2,7 +2,7 @@
 (function () {
   const { esc, swatch, contrast, debounce } = WRU;
   const BASE = [['background', '바탕'], ['text', '글자'], ['border', '테두리'], ['icon', '아이콘'], ['divider', '구분선']];
-  const COMP = [['button', '버튼'], ['input', '입력'], ['select', '선택'], ['dropdown-list', '펼침 목록'], ['menu', '메뉴'], ['table', '표'], ['chip', '칩'], ['chart', '차트']];
+  const COMP = []; // 부품 전용 색(버튼 · 입력 · 선택 · 펼침 목록 · 메뉴 · 표 · 칩 · 차트)은 12-07 사용자가 이 쪽에서 뺌 — 부품 쪽에서 봄
   const LABEL = Object.fromEntries([...BASE, ...COMP]);
   const ORDER = [...BASE, ...COMP].map(x => x[0]);
   const BG = { light: '#ffffff', dark: '#141414' };
@@ -12,9 +12,8 @@
   let query = (new URLSearchParams(location.search).get('q') || '').trim().toLowerCase();
 
   const chip = (id, label, n) => `<button class="chip" data-g="${id}" aria-pressed="${active === id}">${label}${n != null ? ` <span class="tabular-nums">${n}</span>` : ''}</button>`;
-  const countOf = g => WR.semantic.filter(c => c.group === g).length;
-  document.getElementById('filters-base').innerHTML = `<span class="w-14 shrink-0 text-[13px] font-semibold text-tx-tertiary">부위</span>` + chip('all', '전체', WR.semantic.length) + BASE.map(([g, l]) => chip(g, l, countOf(g))).join('');
-  document.getElementById('filters-comp').innerHTML = `<span class="w-14 shrink-0 text-[13px] font-semibold text-tx-tertiary">부품</span>` + COMP.map(([g, l]) => chip(g, l, countOf(g))).join('');
+  const countOf = g => WR.common.filter(c => c.group === g).length;
+  document.getElementById('filters-base').innerHTML = `<span class="w-14 shrink-0 text-[13px] font-semibold text-tx-tertiary">부위</span>` + chip('all', '전체', WR.common.length) + BASE.map(([g, l]) => chip(g, l, countOf(g))).join('');
 
   function cpill(c) {
     const isTx = c.name.startsWith('tx-');
@@ -47,7 +46,7 @@
     let html = '', total = 0;
     for (const g of ORDER) {
       if (active !== 'all' && active !== g) continue;
-      const rows = WR.semantic.filter(c => c.group === g && (!query || c.name.includes(query)));
+      const rows = WR.common.filter(c => c.group === g && (!query || c.name.includes(query)));
       if (!rows.length) continue;
       total += rows.length;
       html += `<h2 id="g-${g}" class="h2 first:mt-8" data-toc="${LABEL[g]}">${LABEL[g]} <span class="font-mono text-[17px] font-medium text-tx-tertiary">${g}</span><span class="h2-count">${rows.length}</span></h2>

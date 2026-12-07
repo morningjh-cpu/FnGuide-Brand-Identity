@@ -62,7 +62,7 @@
     <h2 id="overview" class="h2" data-toc="기초 색이란">기초 색이란 <span class="h2-count">${WR.base.length}</span></h2>
     <p class="desc">와이즈리포트 색은 <b class="text-tx-primary">의미 색</b>과 <b class="text-tx-primary">기초 색</b> 두 가지예요. 의미 색은 쓰임(바탕 · 글자 · 테두리 …)을 이름에 담고, 그 값은 모두 이 쪽의 기초 색에서 가져와요.</p>
     <div class="mt-6 grid gap-4 md:grid-cols-3">
-      <div class="card p-5"><p class="font-semibold">화면엔 의미 색 먼저</p><p class="mt-2 text-[15px] text-tx-secondary">의미 색 ${WR.semantic.length}개로 대부분을 나타낼 수 있어요. 기초 색은 의미 색으로 나타낼 수 없는 드문 경우에만 바로 써요.</p></div>
+      <div class="card p-5"><p class="font-semibold">화면엔 의미 색 먼저</p><p class="mt-2 text-[15px] text-tx-secondary">의미 색 ${WR.common.length}개로 대부분을 나타낼 수 있어요. 기초 색은 의미 색으로 나타낼 수 없는 드문 경우에만 바로 써요.</p></div>
       <div class="card p-5"><p class="font-semibold">의미로 바꾸기 쉬워요</p><p class="mt-2 text-[15px] text-tx-secondary">값이 같아도 뜻이 다르면 의미 색이 따로 있어요. 그래서 오류 글자만, 브랜드 바탕만 골라 바꿀 수 있어요.</p></div>
       <div class="card p-5"><p class="font-semibold">단계마다 다크 값</p><p class="mt-2 text-[15px] text-tx-secondary">기초 색은 단계마다 라이트 · 다크 값이 따로 있어서, 의미 색이 모드에 맞춰 저절로 바뀌어요.</p></div>
     </div>

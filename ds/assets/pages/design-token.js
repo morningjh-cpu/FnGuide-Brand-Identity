@@ -9,7 +9,7 @@
   const tiers = [
     ['실제 값', 'Raw value', '#594fc8 · 8px 처럼 눈에 보이는 값 그 자체예요. 화면에 바로 쓰지 않아요.', ''],
     ['Base 토큰', 'Base Colors · Corner Radius', `실제 값마다 붙인 이름이에요. 색은 메인 ${cnt('main')} · 뉴트럴 ${cnt('neutral')} · 서브 ${cnt('sub')}, 모서리는 ${WR_RADIUS.length}개로 쓸 수 있는 값을 정해 둬요.`, 'iris-indigo-700 · radius-8'],
-    ['Semantic 토큰', 'Semantic Colors', `어디에 · 무엇에 쓰는지 이름에 담은 토큰 ${WR.semantic.length}개예요. 화면과 부품은 이 토큰을 써요.`, 'bg-brand · tx-error'],
+    ['Semantic 토큰', 'Semantic Colors', `어디에 · 무엇에 쓰는지 이름에 담은 공통 토큰 ${WR.common.length}개예요. 화면과 부품은 이 토큰을 써요.`, 'bg-brand · tx-error'],
   ];
   const tierHtml = `<div class="mt-6 flex flex-col items-stretch gap-3 md:flex-row">${tiers.map(([ko, en, d, ex], i) => `
     ${i ? arrow : ''}

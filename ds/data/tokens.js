@@ -586,7 +586,8 @@ caption/10-regular|Regular|10|auto|0%
 caption/10-regular-tight|Regular|10|auto|-0.2px
 `;
 
-window.WR_RADIUS = [['radius-0',0],['radius-2',2],['radius-4',4],['radius-6',6],['radius-8',8],['radius-10',10],['radius-12',12],['radius-16',16],['radius-20',20],['radius-24',24],['radius-full',999]];
+// 12-07 사용자: 부품에서 안 쓰는 radius-0 · radius-20 은 사이트에서 뺌(피그마 원본 📒 부품 원본 연결 0, 저장값은 피그마에 그대로). 다시 뽑을 때도 빼기
+window.WR_RADIUS = [['radius-2',2],['radius-4',4],['radius-6',6],['radius-8',8],['radius-10',10],['radius-12',12],['radius-16',16],['radius-24',24],['radius-full',999]];
 
 // 그림자(효과 스타일, 피그마 shadow/ 폴더): 이름, 쓰임, 겹 목록[종류, x, y, 흐림, 퍼짐, rgba] — 크기 순 xs~xl 뒤에 부품 전용 (2026-11-30)
 window.WR_SHADOWS = [

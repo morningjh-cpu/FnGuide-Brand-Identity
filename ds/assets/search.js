@@ -122,7 +122,7 @@
       }
       return;
     }
-    WR.semantic.forEach(c => add('semantic', c.name, `${c.light.base || c.light.hex} · ${c.dark.base || c.dark.hex}`, `color.html?q=${encodeURIComponent(c.name)}#tok-${encodeURIComponent(c.name)}`, c.path + ' ' + (GROUP_KO[c.group] || ''), [c.light.hex, c.dark.hex]));
+    WR.common.forEach(c => add('semantic', c.name, `${c.light.base || c.light.hex} · ${c.dark.base || c.dark.hex}`, `color.html?q=${encodeURIComponent(c.name)}#tok-${encodeURIComponent(c.name)}`, c.path + ' ' + (GROUP_KO[c.group] || ''), [c.light.hex, c.dark.hex]));
     WR.base.forEach(c => add('base', c.name, `${c.light.hex} · ${c.dark.hex}`, `palette.html#c-${slug(c.name)}`, c.path, [c.light.hex, c.dark.hex]));
     WR.text.forEach(t => add('text', t.name, `${t.size}px · ${t.weight}`, `typography.html#ts-${slug(t.name)}`));
     WR_RADIUS.forEach(([n, v]) => add('shape', n, v === 999 ? '모서리 · 끝까지 둥글게' : `모서리 · ${v}px`, `radius.html#s-${slug(n)}`, '모서리 radius'));

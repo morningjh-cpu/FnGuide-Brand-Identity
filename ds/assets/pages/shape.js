@@ -51,7 +51,7 @@
   const SECTIONS = {
     radius: `
     <h2 id="radius" class="h2" data-toc="모서리">모서리 <span class="h2-count">${WR_RADIUS.length}</span></h2>
-    <p class="desc">0 · 2 · 4 · 6 · 8 · 10 · 12 · 16 · 20 · 24 와 끝까지 둥근 full 이 있어요. 견본을 누르면 이름이 복사돼요.</p>
+    <p class="desc">2 · 4 · 6 · 8 · 10 · 12 · 16 · 24 와 끝까지 둥근 full 이 있어요. 견본을 누르면 이름이 복사돼요.</p>
     <div class="mt-6 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 md:grid-cols-6">${radius}</div>`,
     shadow: `
     <h2 id="shadow" class="h2" data-toc="그림자">그림자 <span class="h2-count">${WR_SHADOWS.length}</span></h2>

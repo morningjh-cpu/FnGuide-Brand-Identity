@@ -11,7 +11,7 @@
       <span class="flex h-9 items-center rounded-md border border-bd-default bg-bg-primary px-3 text-[14px] text-tx-tertiary">bd-default · tx-tertiary</span>
       <span class="flex h-9 items-center justify-center rounded-md bg-bg-brand text-[14px] font-semibold text-white">bg-brand</span></div>`;
   const typoPv = `<div class="wr-font flex items-end gap-3 text-tx-primary"><span class="text-[48px] font-bold leading-none">Aa</span><span class="text-[24px] font-semibold leading-none">가나</span><span class="text-[15px] leading-none text-tx-secondary">Wanted Sans</span></div>`;
-  const radPick = WR_RADIUS.filter(([, v]) => [0, 8, 16, 999].includes(v));
+  const radPick = WR_RADIUS.filter(([, v]) => [2, 8, 16, 999].includes(v));
   const radPv = `<div class="flex gap-3">${radPick.map(([n, v]) => `<span class="h-12 w-12 border-2 border-bd-brand bg-bg-primary" style="border-radius:${Math.min(v, 999)}px" title="${esc(n)}"></span>`).join('')}</div>`;
   const sh = WR_SHADOWS.find(s => s[0] === 'shadow-md') || WR_SHADOWS[0];
   const shPv = sh ? `<div class="grid h-full w-full place-items-center rounded-lg" style="background:#f2f2f3"><span class="h-14 w-28 rounded-lg" style="background:#ffffff; box-shadow:${shadowCss(sh)}"></span></div>` : '';
@@ -31,7 +31,7 @@
   const ITEMS = [
     ['design-token.html', 'Design Tokens', '디자인 토큰', '3단계', '실제 값이 Base를 거쳐 Semantic 토큰이 되기까지, 짜임과 읽는 법을 정리했어요.', tokPv],
     ['palette.html', 'Base Colors', '기초 색', `${WR.base.length}개`, '의미 색이 가져다 쓰는 뿌리 색이에요. 메인 · 뉴트럴 · 서브 세 묶음이 있어요.', basePv],
-    ['color.html', 'Semantic Colors', '의미 색', `${WR.semantic.length}개`, '화면에서 실제로 고르는 색이에요. 쓰임으로 이름이 붙어 있어서 다크 모드도 저절로 맞아요.', semPv],
+    ['color.html', 'Semantic Colors', '의미 색', `${WR.common.length}개`, '화면에서 실제로 고르는 색이에요. 쓰임으로 이름이 붙어 있어서 다크 모드도 저절로 맞아요.', semPv],
     ['typography.html', 'Typography', '글자', `${WR.text.length}개`, 'Wanted Sans 한 가지로 만든 제목 · 본문 · 표 글자 스타일이에요.', typoPv],
     ['radius.html', 'Corner Radius', '모서리', `${WR_RADIUS.length}개`, '카드와 버튼, 입력칸의 모서리를 얼마나 둥글게 할지 정해 둔 값이에요.', radPv],
     ['shadow.html', 'Shadows', '그림자', `${WR_SHADOWS.length}개`, '카드나 팝업을 살짝 띄우는 그림자예요. xs부터 xl까지 다섯 단계가 있어요.', shPv],

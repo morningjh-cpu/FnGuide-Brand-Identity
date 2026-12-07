@@ -165,9 +165,9 @@
   </main>
 </div>
 <script src="assets/vendor/lucide.min.js"></script>
-<script src="data/tokens.js?v=20261207b"></script>
+<script src="data/tokens.js?v=20261207k"></script>
 <script src="assets/hdr-move.js?v=20261207g"></script>
-<script src="assets/app.js?v=20261207f"></script>
+<script src="assets/app.js?v=20261207j"></script>
 <script>
 (() => {
   const steps = WR.base.filter(c => /^iris-indigo-\d+$/.test(c.name)).sort((a, b) => +a.name.split('-').pop() - +b.name.split('-').pop());
@@ -177,7 +177,7 @@
     const st = c.name.split('-').pop(), dark = onWhite(c.light.hex) >= onInk(c.light.hex);
     return `<button type="button" class="${st === '700' ? 'brand' : ''}" style="--h:${38 + i * 3.5}%;background:${c.light.hex};color:${dark ? '#fff' : '#17181c'}" data-copy="${c.light.hex}" aria-label="iris-indigo-${st} ${c.light.hex} 복사"><span>${st}</span><small>${c.light.hex}</small></button>`;
   }).join('');
-  const items = [['색 토큰', WR.colors.length, 'color.html'], ['글자 스타일', WR.text.length, 'typography.html'], ['모서리', WR_RADIUS.length, 'radius.html'], ['그림자', WR_SHADOWS.length, 'shadow.html'], ['그라데이션', WR_GRADIENTS.length, 'gradient.html']];
+  const items = [['색 토큰', WR.base.length + WR.common.length, 'color.html'], ['글자 스타일', WR.text.length, 'typography.html'], ['모서리', WR_RADIUS.length, 'radius.html'], ['그림자', WR_SHADOWS.length, 'shadow.html'], ['그라데이션', WR_GRADIENTS.length, 'gradient.html']];
   document.getElementById('stats').innerHTML = items.map(([k, v, h]) => `<div><a href="${h}" aria-label="${k} ${v}개 — ${k} 쪽으로"><span class="k">${k}</span><span class="v">${v}</span></a></div>`).join('');
   document.getElementById('figma-link').href = 'https://www.figma.com/design/' + WR_META.figmaFile + '/';
 })();

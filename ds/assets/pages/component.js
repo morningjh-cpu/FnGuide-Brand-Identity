@@ -39,7 +39,7 @@
     return `<li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-3 py-1.5 hover:bg-bg-area" data-n="${esc(n)}">
       <button type="button" data-copy="${esc(n)}" class="inline-flex min-w-0 basis-full items-center gap-1.5 break-all rounded text-left font-mono text-[14px] font-semibold hover:text-tx-brand sm:basis-0 sm:flex-1" title="이름 복사">${esc(n)}<i data-lucide="copy" class="h-3.5 w-3.5 shrink-0 text-tx-tertiary"></i></button>
       <span class="flex gap-2">${hexCell(t.light.hex, '라이트')}${hexCell(t.dark.hex, '다크')}</span>
-      <a href="${t.kind === 'base' ? 'palette.html' : 'color.html?q=' + encodeURIComponent(n)}" class="grid h-8 w-8 place-items-center rounded text-ic-secondary hover:bg-bg-secondary hover:text-tx-brand" aria-label="${esc(n)} ${t.kind === 'base' ? 'Base Colors' : 'Semantic Colors'} 쪽에서 보기"><i data-lucide="arrow-right" class="h-4 w-4"></i></a></li>`;
+      ${t.kind === 'base' || WR.common.includes(t) ? `<a href="${t.kind === 'base' ? 'palette.html' : 'color.html?q=' + encodeURIComponent(n)}" class="grid h-8 w-8 place-items-center rounded text-ic-secondary hover:bg-bg-secondary hover:text-tx-brand" aria-label="${esc(n)} ${t.kind === 'base' ? 'Base Colors' : 'Semantic Colors'} 쪽에서 보기"><i data-lucide="arrow-right" class="h-4 w-4"></i></a>` : '<span class="h-8 w-8" aria-hidden="true"></span>'}</li>`; // 부품 전용 색은 Semantic Colors 쪽에 없어(12-07) 화살표 안 둠
   };
   const colorList = v => {
     const list = split(v);
