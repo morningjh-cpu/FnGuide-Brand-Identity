@@ -170,7 +170,7 @@ main { background: var(--paper); position: relative; z-index: 2; padding-bottom:
 .font-hero .say { margin-top: 32px; }
 .tester { margin-top: 64px; background: var(--field); }
 .specimen { height: 200px; padding: 0 var(--m); display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; transition: background-color .25s var(--ease); scrollbar-width: thin; }
-.specimen div { font: 400 120px/1.1 var(--brand); font-kerning: normal; white-space: nowrap; outline: none; min-width: 100%; caret-color: var(--accent); }
+.specimen div { font: 400 90px/1.1 var(--brand); font-kerning: normal; white-space: nowrap; outline: none; min-width: 100%; caret-color: var(--accent); }
 .controls { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; padding-top: 20px; padding-bottom: 24px; background: var(--paper); }
 .tester .controls { background: var(--field-2); }
 .field { display: flex; align-items: center; gap: 10px; font-size: var(--t-small); font-weight: 600; color: var(--ink-2); }
@@ -553,3 +553,11 @@ body:has(.page.on > .tabs) .bar.lift { box-shadow: none; } /* taste-skill-ignore
   .tile-nm { font-size: 12px; }
   .pick-g h3 { padding-top: 4px; }
 }
+
+/* 12-07 사용자: 쪽 큰 제목은 DS 첫 화면(FnGuide.com)처럼 단어마다 아래→위로 올라옴(0.9초, 단어마다 0.11초 늦게). 단어 나누기는 app.js rise().
+   단어 칸 밖으로 글자를 잘라 숨김 — 줄 간격이 좁아(.95) g·y·p 꼬리가 잘리지 않게 자르는 칸을 위아래로 넓힘(자리는 그대로). 쪽을 열 때마다 다시 올라옴. 움직임 줄이기면 바로 보임 */
+.rw { display: inline-block; clip-path: inset(-.2em -.1em -.35em -.1em); animation: bi-unclip .9s linear both; animation-delay: calc(var(--i) * .11s); } /* 올라오는 동안은 아래를 제목 칸에 맞춰 잘라 설명 줄과 안 겹치게, 거의 다 올라오면 꼬리가 보이게 넓힘 */
+.rw > span { display: inline-block; transform: translateY(1.6em); animation: bi-rise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * .11s); }
+@keyframes bi-rise { to { transform: none; } }
+@keyframes bi-unclip { 0%, 45% { clip-path: inset(-.2em -.1em 0 -.1em); } 100% { clip-path: inset(-.2em -.1em -.35em -.1em); } }
+@media (prefers-reduced-motion: reduce) { .rw, .rw > span { animation: none; transform: none; } }

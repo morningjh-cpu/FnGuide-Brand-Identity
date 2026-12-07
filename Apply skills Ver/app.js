@@ -10,6 +10,18 @@
   const icon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>';
   const ext = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9"/></svg>';
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 12-07 사용자: 쪽 큰 제목은 DS 첫 화면(FnGuide.com)처럼 단어마다 아래→위로 올라옴. 단어를 <span class="rw"><span>…</span></span> 로 나눔(.ko 한글 꼬리말은 안쪽 글자만)
+  function rise(h) {
+    if (!h || h.dataset.rise) return; h.dataset.rise = "1";
+    let n = 0;
+    const wrap = w => `<span class="rw" style="--i:${n++}"><span>${w}</span></span>`;
+    const walk = el => [...el.childNodes].forEach(c => {
+      if (c.nodeType === 3) { const t = document.createElement("span"); t.innerHTML = esc(c.textContent).replace(/\S+/g, wrap); c.replaceWith(...t.childNodes); }
+      else if (c.nodeType === 1) walk(c);
+    });
+    walk(h);
+  }
+  document.querySelectorAll(".mono-h, .g-hero h1").forEach(rise);
 
   // 그룹 정보 (기존 사이트와 같은 문구)
   const INFO = {
@@ -180,13 +192,50 @@
   input.addEventListener("input", () => { spec.textContent = input.value || " "; typed = input.value.trim() !== ""; });
   spec.addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
   spec.addEventListener("input", () => { input.value = spec.textContent; typed = input.value.trim() !== ""; });
+
+  // 12-07 사용자: 견본이라는 걸 바로 알게 — 처음 보일 때 "FnGuide Brand Identity" 타이핑 → 지움 → "Type anything here" 타이핑, 끝나면 커서가 깜빡이는 채로(바로 고쳐 쓸 수 있게)
+  // 마우스 쓰는 화면에서만 커서를 둠(휴대폰은 자판이 튀어나와서 뺌). 사용자가 먼저 손대면 바로 멈추고 끝 문구로. 움직임 줄이기면 타이핑 없이 끝 문구
+  const HINT = "FnGuide Brand Identity", FINAL = "Type anything here";
+  const fine = matchMedia("(pointer: fine)").matches, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tTimer = null, tDone = false;
+  const setSpec = t => { spec.textContent = t || "​"; input.value = t; };
+  const caretEnd = () => {
+    if (!fine || !$("#page-font").classList.contains("on")) return;
+    spec.focus({ preventScroll: true });
+    const r = document.createRange(); r.selectNodeContents(spec); r.collapse(false);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  };
+  const finishType = () => { if (tDone) return; tDone = true; clearTimeout(tTimer); setSpec(FINAL); };
+  setSpec("");
+  const steps = [];
+  [...HINT].forEach((_, i) => steps.push([HINT.slice(0, i + 1), 75]));
+  steps.push([HINT, 1300]);
+  for (let i = HINT.length - 1; i >= 0; i--) steps.push([HINT.slice(0, i), 30]);
+  steps.push(["", 350]);
+  [...FINAL].forEach((_, i) => steps.push([FINAL.slice(0, i + 1), 85]));
+  function runType(k = 0) {
+    if (tDone) return;
+    if (k >= steps.length) { tDone = true; caretEnd(); return; }
+    setSpec(steps[k][0]); caretEnd();
+    tTimer = setTimeout(() => runType(k + 1), steps[k][1]);
+  }
+  new IntersectionObserver((es, ob) => {
+    if (!es.some(e => e.isIntersecting)) return;
+    ob.disconnect();
+    if (still) { finishType(); caretEnd(); } else tTimer = setTimeout(runType, 400);
+  }, { threshold: 0.6 }).observe($("#specimen"));
+  // 타이핑 중에 사용자가 손대면 멈춤(문구 칸·미리보기 누르기, 미리보기에서 키 누르기, 색 고르기)
+  ["pointerdown", "focusin"].forEach(ev => input.addEventListener(ev, finishType));
+  spec.addEventListener("pointerdown", finishType);
+  spec.addEventListener("keydown", e => { if (!tDone && e.isTrusted) { finishType(); caretEnd(); } }, true);
+  $("#swatches").addEventListener("click", finishType, true);
   const size = $("#specSize"), sizeNum = $("#specSizeNum");
   const setSize = v => { spec.style.fontSize = v + "px"; size.value = v; sizeNum.value = v; };
   const syncSize = () => { if (!spec.style.fontSize) size.value = sizeNum.value = Math.round(parseFloat(getComputedStyle(spec).fontSize)); };
   addEventListener("resize", syncSize);
   size.addEventListener("input", () => setSize(size.value));
   sizeNum.addEventListener("input", () => { const v = Number(sizeNum.value); if (v >= 32 && v <= 150) { spec.style.fontSize = v + "px"; size.value = v; } });
-  sizeNum.addEventListener("change", () => setSize(Math.min(150, Math.max(32, Math.round(Number(sizeNum.value)) || 120))));
+  sizeNum.addEventListener("change", () => setSize(Math.min(150, Math.max(32, Math.round(Number(sizeNum.value)) || 90))));
   const CHECKER = "repeating-conic-gradient(#C4C4C4 0 25%, #E2E2E2 0 50%) 0 0 / 20px 20px"; // 투명 배경 표시용 격자 (taste-skill-ignore)
   const SW = [
     { c: "#B9023D", bg: "#FFFFFF", word: "FnGuide", name: "B2B 대표" },
@@ -319,6 +368,7 @@
         <div class="dl-all"><button type="button" class="btn primary big" data-zip>${icon}로고 전체 받기 (ZIP)</button><span>로고 ${dlList.length}종 · 컬러와 흰색 · SVG와 PNG(4배 크기)</span></div></div>`;
     }
     $("#page-logo").innerHTML = html;
+    rise($("#page-logo .g-hero h1"));
   }
 
   // ---------- 하위 메뉴(탭) ----------
