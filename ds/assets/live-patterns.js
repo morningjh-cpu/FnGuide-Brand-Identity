@@ -832,7 +832,7 @@
   .wbn{box-sizing:border-box;text-align:left;max-width:100%}
   .wbn-img{display:block;max-width:100%;height:auto}
   .wbn-ev{display:flex;flex-direction:column;justify-content:center;gap:8px;width:680px;height:90px;padding:20px 30px;border-radius:12px;background:url(assets/gradients/gradient-banner-event.png) center/cover;color:var(--c-tx-inverse)} .wbn-ev b{font-size:18px} .wbn-ev span{font-size:13px}
-  .wbn-sd{display:grid;place-items:center;width:240px;height:480px;background:#f2ecf9;font-size:20px;color:var(--c-tx-brand)}
+  .wbn-sd{display:grid;place-items:center;width:220px;height:480px;background:#f2ecf9;font-size:20px;color:var(--c-tx-brand)}
   .wbn-bt{display:flex;align-items:center;justify-content:space-between;gap:24px;width:1280px;height:106px;padding:28px 40px;border-radius:14px;background:${G.purple}}
   .wbn-bt b,.wbn-cw b{display:block;font-size:18px;font-weight:700;color:var(--c-tx-primary)} .wbn em{font-style:normal;color:var(--c-tx-brand)}
   .wbn-bt>div:first-child{min-width:0} .wbn-bt b,.wbn-bt p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -850,7 +850,7 @@
     'banner-main-top-area': { rows: ['종류', ['banner-main-top-area']], cols: ['모습', ['피그마 그림']], card: { 종류: 'banner-main-top-area' }, render: () => img('banner-main-top-area.png', 625, '추천할수록 너도 나도 혜택이 쏟아지는 친구 추천 이벤트 배너') },
     'banner-middle-area': { rows: ['종류', ['banner-middle-area']], cols: ['모습', ['피그마 그림']], card: { 종류: 'banner-middle-area' }, wide: true, render: () => img('banner-middle-area.png', 1280, '와이즈리포트와 리타민 결합 요금제 안내 띠 배너') },
     'banner-event-area': { rows: ['종류', ['banner-event-area']], cols: ['모습', ['기본']], card: { 종류: 'banner-event-area' }, render: () => '<div class="wbn wbn-ev"><b>이벤트 배너 메인 타이틀</b><span>이벤트 배너 서브 타이틀</span></div>' },
-    'banner-side-area': { rows: ['종류', ['banner-side-area']], cols: ['모습', ['기본']], card: { 종류: 'banner-side-area' }, render: () => '<div class="wbn wbn-sd">240 × 480</div>' },
+    'banner-side-area': { rows: ['종류', ['banner-side-area']], cols: ['모습', ['기본']], card: { 종류: 'banner-side-area' }, render: () => '<div class="wbn wbn-sd">220 × 480</div>' },
     'banner-bottom-area': { rows: ['link', ['true', 'false']], cols: ['모습', ['기본']], card: { link: 'true' }, wide: true,
       render: p => `<div class="wbn wbn-bt"><div><b>새로워진 <em>와이즈리포트</em>, 정식 오픈 전에 체험해 보세요.</b><p>개선된 디자인과 새 기능을 정식 오픈 전에 확인해 보세요.</p></div><div class="bs"><button type="button" class="wb wb-ot-secondary wb-md">일주일간 보지 않기</button><button type="button" class="wb wb-fill-primary wb-md">${p.link === 'true' ? '자세히 보기' : '닫기'}</button></div></div>` },
     'banner-comp-wide-area': { rows: ['type', ['image', 'text']], cols: ['모습', ['기본']], card: { type: 'text' }, wide: true,

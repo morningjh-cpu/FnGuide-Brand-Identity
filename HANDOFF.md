@@ -13,6 +13,7 @@
 - **머리 바뀜 움직임(끝, 12-07 오후)**: ① BIM ↔ DS 첫 화면 — 로고 옆 글자 아래→위, 메뉴·전환 링크 녹아 바뀌기(0.77초), 전환 링크 옛 자리→새 자리 미끄러짐, 「서체 다운로드」 단추는 BIM 도착 때 천천히 나타남(BIM app.js hdrArrive · style.css .hs-* · ?v=1.34o/1.34g, sessionStorage "hdrFrom") ② DS 첫 화면 ↔ 와이즈리포트·FnGuide.com — DS 저장소 site/assets/hdr-move.js(같은 칸 이어 움직이기). 견본: BIM out/header-motion/preview.html(6번 결정), DS out/header-motion/preview.html(2번)·preview-logo.html(D). DS 탑 메뉴 WiseReport → FnGuide.com. ds/ 사본 = DS ff363ba
 - **WR 아이콘 새로(사용자 디자인)**: data/Symbol/📒 공통 컴포넌트/WR-web-icon.svg·WR-channel-icon.svg 바꿈(그러데이션 은은하게·가운데 맞춤) → build_symbols.py 로 symbols.js, 불러오기 ?v=11
 - **ds/ 사본 갱신(2026-12-07)**: DS 원본 f8e2155(새 WR 심볼 → 파비콘 · 로고 그림 · 부품 카드 그림, ?v=20261207a) → BIM 4304cdd, 깃허브·깃랩 push 끝. 깃허브 페이지 반영 확인(b3e564b 빌드, 아이콘 7개 같음). 옛 사본 _trash/2026-12-07-083950-ds
+- **ds/ 사본 갱신(2026-12-07 3차)**: DS 원본 0c4235f(banner-side-area 폭 240 → 220 견본 · 설명, ?v=20261207h). 옛 사본 _trash/2026-12-07-140429-ds
 - **ds/ 사본 갱신(2026-12-07 2차)**: DS 원본 d6d72d2(Screen States 「불러오는 중」·「준비 중」, FN 규칙 「확인 필요」 근거 줄, FN 「복제본」 출처 줄 뺌, ?v=20261207b). 옛 사본 _trash/2026-12-07-113825-ds
 - **쪽 큰 제목 움직임**: DS 첫 화면(FnGuide.com)처럼 단어마다 아래→위로 올라옴(0.9초·단어마다 0.11초). app.js rise() 가 단어를 .rw 로 나눔, style.css 맨 끝
 - **서체 견본 칸**: 처음 보일 때 "FnGuide Brand Identity" 타이핑 → 지움 → "Type anything here" 타이핑 후 커서 깜빡(마우스 화면만). 기본 크기 90px. 불러오기 style.css ?v=1.34m, app.js ?v=1.34c
