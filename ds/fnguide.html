@@ -190,7 +190,7 @@
     const st = c.name.split('-').pop(), dark = onWhite(c.light.hex) >= onInk(c.light.hex);
     return `<button type="button" class="${st === '500' ? 'brand' : ''}" style="--h:${38 + i * 4.5}%;background:${c.light.hex};color:${dark ? '#fff' : '#17181c'}" data-copy="${c.light.hex}" aria-label="rose-${st} ${c.light.hex} 복사"><span>${st}</span><small>${c.light.hex}</small></button>`;
   }).join('');
-  const items = [['색 토큰', FN.colors.length, 'fn-color.html'], ['글자 스타일', FN.text.length, 'fn-typography.html'], ['모서리', FN_RADIUS.length, 'fn-radius.html'], ['그림자', FN_SHADOWS.length, 'fn-shadow.html'], ['그라데이션', FN_GRADIENTS.length, 'fn-gradient.html']];
+  const items = [['색 토큰', FN.semantic.length, 'fn-color.html'], ['글자 스타일', FN.text.length, 'fn-typography.html'], ['모서리', FN_RADIUS.length, 'fn-radius.html'], ['그림자', FN_SHADOWS.length, 'fn-shadow.html'], ['그라데이션', FN_GRADIENTS.length, 'fn-gradient.html']];
   document.getElementById('stats').innerHTML = items.map(([k, v, h]) => `<div><a href="${h}" aria-label="${k} ${v}개 — ${k} 쪽으로"><span class="k">${k}</span><span class="v">${v}</span></a></div>`).join('');
   document.getElementById('figma-link').href = 'https://www.figma.com/design/' + FN_META.figmaFile + '/';
 })();
