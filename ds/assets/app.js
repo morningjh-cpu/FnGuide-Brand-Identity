@@ -1,5 +1,5 @@
 // 와이즈리포트 디자인시스템 사이트 — 공통 틀(머리·왼쪽 메뉴·목차)과 도우미
-window.DS_V = '20261207j';
+window.DS_V = '20261209b';
 // 12-07 사용자: 와이즈리포트 의미 색은 공통 색(바탕 · 글자 · 테두리 · 아이콘 · 구분선)만 보임. 부품 전용 색(버튼 · 칩 · 차트 …)은 부품 쪽에서만
 if (window.WR && WR.semantic) WR.common = WR.semantic.filter(c => ['background', 'text', 'border', 'icon', 'divider'].includes(c.group));
 window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래에 피그마에서 뽑은 날과 나눠 보임 // 자료·도구 판 번호 한 곳(S-23). 고치면 쪽 <script ?v=> 도 scripts 로 같이
@@ -20,7 +20,7 @@ window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래�
   const ko = t => KO[t.label] || t.label;
   const TOP = [
     { key: 'start', label: 'WiseReport', href: 'wisereport.html', ids: ['home', 'principle', 'changelog'] },
-    { key: 'foundations', label: 'Foundations', href: 'foundations.html', ids: ['foundations', 'design-token', 'color', 'palette', 'typography', 'radius', 'shadow', 'blur', 'gradient', 'writing', 'formatting'] },
+    { key: 'foundations', label: 'Foundations', href: 'foundations.html', ids: ['foundations', 'design-token', 'color', 'palette', 'typography', 'radius', 'shadow', 'blur', 'gradient', 'writing', 'naming', 'formatting'] },
     { key: 'components', label: 'Components', href: 'components.html', ids: ['components', 'component'] },
     // 페이지별 부품(SEED 의 Patterns 처럼 위 메뉴를 따로, 2026-12-01 사용자). 상세는 component.html 을 같이 쓰고, 묶음 tier 로 구역을 정함
     { key: 'patterns', label: 'Screen Components', href: 'patterns.html', ids: ['patterns', 'states'] },
@@ -74,6 +74,7 @@ window.DS_UPDATED = '2026-12-04'; // 사이트를 고친 날(S-19). 쪽 아래�
       { id: 'blur', label: 'Blur', href: 'blur.html' },
       { id: 'gradient', label: 'Gradients', href: 'gradient.html' },
       { id: 'writing', label: 'UX Writing', href: 'writing.html' },
+      { id: 'naming', label: 'Naming Convention', href: 'naming.html' }, // 새로 만드는 서비스용 이름 규칙(2026-12-09 사용자: UX Writing 밑에, plan/phase-9/04)
       { id: 'formatting', label: 'Data Formatting', href: 'formatting.html' }, // 금융 숫자 · 날짜 · 단위 표기(2026-12-01, 세 AI 브레인스토밍 최종안 1-1)
     ] }],
     // Components = Overview + 묶음 제목 아래 부품 이름(data/components.js 에서 만듦). 아이콘·로고는 한 줄로

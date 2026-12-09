@@ -28,6 +28,8 @@
   const blPv = `<div class="relative h-20 w-48 overflow-hidden rounded-lg bg-bg-primary">${['iris-indigo-700', 'fn-red-400'].map((c, i) => { const b = WR.base.find(x => x.name === c); return b ? `<span class="absolute h-12 w-12 rounded-full" style="left:${10 + i * 30}%;top:${15 + i * 20}%;background:${b.light.hex}"></span>` : ''; }).join('')}<span class="absolute inset-y-0 right-0 w-1/2" style="backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)"></span></div>`;
   const inc = WR.semantic.find(c => c.name === 'tx-increase') || { light: {}, dark: {} };
   const fmtPv = `<style>.fmt-neg{color:${inc.light.hex}}:root[data-theme="dark"] .fmt-neg{color:${inc.dark.hex}}</style><div class="flex flex-col items-end gap-1 font-mono text-[14px] font-semibold tabular-nums"><span>1,452,000원</span><span class="fmt-neg">-939.50</span><span class="text-tx-tertiary">-</span></div>`;
+  // Naming Convention 견본: 이름을 부위 · 컴포넌트 · 역할 · 상태 조각으로 (12-09, plan/phase-9/04)
+  const nmPv = `<div class="flex flex-wrap items-start justify-center gap-1 font-mono text-[14px] font-semibold">${[['bg', '부위'], ['btn', '컴포넌트'], ['primary', '역할'], ['hover', '상태']].map(([t, k], i) => `${i ? '<span class="py-1 text-tx-tertiary">-</span>' : ''}<span class="flex flex-col items-center gap-1"><span class="rounded-md bg-bg-primary px-2 py-1 ${i === 3 ? 'text-tx-brand' : 'text-tx-primary'}">${t}</span><span class="font-sans text-[12px] font-medium text-tx-tertiary">${k}</span></span>`).join('')}</div>`;
   const ITEMS = [
     ['design-token.html', 'Design Tokens', '디자인 토큰', '3단계', '실제 값이 Base를 거쳐 Semantic 토큰이 되기까지, 짜임과 읽는 법을 정리했어요.', tokPv],
     ['palette.html', 'Base Colors', '기초 색', `${WR.base.length}개`, '의미 색이 가져다 쓰는 뿌리 색이에요. 메인 · 뉴트럴 · 서브 세 묶음이 있어요.', basePv],
@@ -38,6 +40,7 @@
     ['blur.html', 'Blur', '흐림', `${(window.WR_BLURS || []).length}개`, '뒤를 유리처럼 흐리게 하거나, 로그인 전 내용을 가릴 때 써요.', blPv],
     ['gradient.html', 'Gradients', '그라데이션', `${WR_GRADIENTS.length}개`, '차트의 오름 · 내림 영역과 배너, 게이지에 쓰는 그라데이션이에요.', grPv],
     ['writing.html', 'UX Writing', '글쓰기', `원칙 ${pr.length}개`, '버튼과 안내, 오류 문구를 한 사람이 쓴 것처럼 맞추는 말투 규칙이에요.', wrPv],
+    ['naming.html', 'Naming Convention', '이름 규칙', '새 서비스용', '새로 만드는 서비스에서 토큰 · 스타일 · 컴포넌트에 이름을 붙이는 순서와 낱말이에요.', nmPv],
     ['formatting.html', 'Data Formatting', '숫자 표기', `규칙 ${((window.WR_WRITING && WR_WRITING.format) || []).length}개`, '금액 · 비율 · 날짜를 화면마다 같은 꼴로 — 정렬 · 단위 · 부호와 색 · 없는 값.', fmtPv],
   ];
 

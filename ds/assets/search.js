@@ -74,6 +74,7 @@
     ['Blur', 'blur.html', '흐림 블러 blur 배경 흐림 효과'],
     ['Gradients', 'gradient.html', '그라데이션 gradient 모양'],
     ['UX Writing', 'writing.html', '글쓰기 writing 문구 말투 ux writing'],
+    ['Naming Convention', 'naming.html', '네이밍 이름 규칙 컨벤션 naming convention 토큰 이름 줄임말 강도 상태 새 서비스'],
     ['Data Formatting', 'formatting.html', '숫자 표기 data formatting 금액 비율 단위 날짜 음수 없는 값 정렬 소수'],
     ['Components', 'components.html', 'components 컴포넌트 부품 공통 부품'],
     ['Screen Components', 'patterns.html', 'screen components 화면 부품 페이지 부품 패턴 patterns'],

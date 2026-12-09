@@ -171,7 +171,7 @@
   .whl:hover,.whl.is-hover{background:var(--c-bg-ui-hover)} .whl.sy:hover,.whl.sy.is-hover{border-radius:10px}
   .whl .tk{font-size:14px;font-weight:500;color:var(--c-tx-link);white-space:nowrap} .whl .ti{flex:1;min-width:0;font-size:15px;color:var(--c-tx-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .whl .dt{font-size:14px;color:var(--c-tx-date);white-space:nowrap}
   .whl .nm{flex:1;font-size:13px;line-height:1.45;color:var(--c-tx-cell)}
-  .wrn{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--c-tx-text);white-space:nowrap}
+  .wrn{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--c-tx-text);white-space:nowrap} .wrn:hover .ti,.wrn.is-hover .ti{color:var(--c-tx-text-hover);text-decoration:underline} .wrn{cursor:pointer}
   .wau{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--c-tx-text-light);white-space:nowrap} .wau b{font-weight:600} .wau i{width:2px;height:2px;border-radius:50%;background:var(--c-ic-ui)} .wau .d{margin-left:auto;padding-left:16px;font-size:13px;color:var(--c-tx-description)}
   .whh{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--c-tx-text-light)}
   .wttp{display:inline-flex;align-items:center;gap:4px;font-size:20px;font-weight:600;color:var(--c-tx-primary)} .wttp.up svg{color:var(--c-ic-increase)} .wttp.dn svg{color:var(--c-ic-decrease)}
@@ -202,7 +202,7 @@
   const item = (type, hover) => type === 'report-list'
     ? `<div class="whl rp${hover ? ' is-hover' : ''}"><span class="tk">삼성전자</span><span class="ti">삼성전자-풀스텍 내재화의 우위</span><span class="dt">2026.11.11</span></div>`
     : `<div class="whl sy${hover ? ' is-hover' : ''}">${etfSym}<span class="nm">KODEX 삼성전자SK하이닉스<br>채권혼합50</span>${ud('text', 'up', 13)}</div>`;
-  const rname = t => `<span class="wrn">${t === 'lock-contents' ? stag('lock-content') : t === 'best-analyst' ? trophy : t === 'flash' ? bolt : ''}삼성전자-풀스텍 내재화의 우위</span>`;
+  const rname = (t, hover) => `<span class="wrn${hover ? ' is-hover' : ''}">${t === 'lock-contents' ? stag('lock-content') : t === 'best-analyst' ? trophy : t === 'flash' ? bolt : ''}<span class="ti">삼성전자-풀스텍 내재화의 우위</span></span>`;
   const author = date => `<span class="wau" style="width:265px"><b>홍길동</b><i></i><span>미래에셋증권</span>${date ? '<span class="d">2026.06.15</span>' : ''}</span>`;
   const house = s => `<span class="whh">${s ? '<span class="wsym" style="width:24px;height:24px;background:#ef8200;font-size:9px">M</span>' : ''}미래에셋증권</span>`;
   const ttp = up => `<span class="wttp ${up ? 'up' : 'dn'}">${tri(up, 10)}90,000</span>`;
@@ -225,7 +225,7 @@
     'membership-blur-area': { rows: ['종류', ['membership-blur-area']], cols: ['모습', ['로그인 전 가림']], card: { 종류: 'membership-blur-area' }, wide: true,
       render: () => `<div class="wbg mem" style="min-width:560px;height:300px">${fake}<div class="veil">${ready('membership-service')}</div></div>` },
     'home-list-item': { rows: ['type', ['report-list', 'symbol-list']], cols: ['state', ['default', 'hover']], card: { type: 'symbol-list', state: 'default' }, minCol: 300, render: p => item(p.type, p.state === 'hover') },
-    'home-report-name': { rows: ['type', ['default', 'lock-contents', 'best-analyst', 'flash']], cols: ['모습', ['기본']], card: { type: 'lock-contents' }, render: p => rname(p.type) },
+    'home-report-name': { rows: ['type', ['default', 'lock-contents', 'best-analyst', 'flash']], cols: ['state', ['default', 'hover']], card: { type: 'lock-contents', state: 'default' }, render: p => rname(p.type, p.state === 'hover') },
     'home-tx-author-area': { rows: ['date', ['false', 'true']], cols: ['모습', ['기본']], card: { date: 'true' }, render: p => author(p.date === 'true') },
     'home-house-list-item': { rows: ['symbol', ['true', 'false']], cols: ['모습', ['기본']], card: { symbol: 'true' }, render: p => house(p.symbol === 'true') },
     'home-tx-target-price': { rows: ['type', ['up', 'down']], cols: ['모습', ['기본']], card: { type: 'up' }, render: p => ttp(p.type === 'up') },
