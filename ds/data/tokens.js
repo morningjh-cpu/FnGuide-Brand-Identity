@@ -550,7 +550,7 @@ s/text/tx-badge|747b8b@gray-400|82899a@gray-400
 s/background/bg-disabled|f2f2f3@gray-100|1f2126@gray-100
 base/neutral/gray-light|fafafb|18181a
 s/text/tx-calendar-holiday|e75279@fn-red-400|e05579@fn-red-400
-s/input/bg-text-selection|e7e4fc@iris-indigo-200|252341@iris-indigo-200
+s/input/bg-text-selection|d0cbf9@iris-indigo-300|6a5dcd@iris-indigo-600
 `;
 
 // 글자 스타일: 이름|글꼴 굵기|크기px|줄간격|자간

@@ -21,9 +21,9 @@
   ];
 
   const FORMAT = [
-    ['기초 색', '`색-단계` (100~1000 10단계, 필요하면 50 단위 사이 단계를 더함)', '`red-500`, `gray-100`, `gray-150`'],
-    ['투명 기초 색', '`색-단계-alpha-불투명도` (0~100%)', '`gray-1000-alpha-4` = 4% 불투명'],
-    ['공통 의미 색', '`부위-[역할]-[강도]-[상태]`', '`tx-primary`, `bg-danger-subtle`, `bd-primary-hover`'],
+    ['기초 색', '`색-단계` (100~1000 10단계, 필요하면 50 단위 사이 단계를 더함). `white` · `black` 은 고유 색이라 단계 없이 씁니다', '`red-500`, `gray-100`, `gray-150`, `white`'],
+    ['투명 기초 색', '`색-단계-alpha-불투명도` (0~100%). `white` · `black` 은 `white-alpha-불투명도`', '`gray-1000-alpha-4` = 4% 불투명, `white-alpha-50`'],
+    ['공통 의미 색', '`부위-[역할]-[강도]-[상태]`. 값을 직접 넣지 않고 기초 색에 연결합니다. 맞는 기초 색이 없으면 기초 색을 먼저 추가합니다', '`tx-primary`, `bg-danger-subtle`, `bd-primary-hover`'],
     ['컴포넌트 전용 색', '`부위-컴포넌트-[부분·종류]-[강도]-[상태]`', '`bg-btn-primary-hover`, `tx-tab-selected`'],
     ['차트 색', '`부위-chart-[종류]-번호` (두 자리)', '`bg-chart-01`, `bd-chart-01`, `bg-chart-legend-01`'],
     ['로고 색', '`ic-logo-{서비스}[-primary·secondary]`', '`ic-logo-wisereport`'],

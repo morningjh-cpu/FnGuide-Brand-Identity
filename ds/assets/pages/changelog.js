@@ -18,6 +18,9 @@
       items: [['Foundations', '10개 페이지 · 색 · 글자 · 모양 · 글쓰기'], ['Components', '부품 46개 · 같음 23 · 비슷함 23'], ['검색', 'FnGuide.com 안에서만 검색']] },
   ];
   const LOG = document.body.dataset.page === 'fn-changelog' ? FN_LOG : [
+    { date: '2026-12-09', title: '글자 끌어 선택한 바탕 색 변경', tag: '색',
+      summary: '입력 칸에서 글자를 끌어 선택했을 때 보이는 바탕 색(bg-text-selection)을 더 잘 보이게 바꿨어요.',
+      items: [['라이트', '#e7e4fc · iris-indigo-200 → #d0cbf9 · iris-indigo-300'], ['다크', '#252341 · iris-indigo-200 → #6a5dcd · iris-indigo-600'], ['부품 연결', 'input-base 의 state=drag']] },
     { date: '2026-12-01', title: 'Data Formatting 쪽 추가', tag: '글',
       summary: '금액 · 비율 · 날짜 같은 금융 숫자 표기를 한 쪽에 모았어요. 피그마 화면 다섯 묶음(리포트 · 시장 시그널 · 기업분석 · 종목 발굴 · ETF)의 실제 표기를 조사해 정리했어요.',
       items: [['새 쪽', 'Foundations > Data Formatting'], ['정한 규칙', '빈 값 「-」 · 기간 물결 띄어 쓰기 · 소수 기본 2자리'], ['재무 음수', '빼기표 + 빨강, 소수 2자리(-939.50), 지표 하락은 파랑']] },
