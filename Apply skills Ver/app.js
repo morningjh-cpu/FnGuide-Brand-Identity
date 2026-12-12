@@ -176,7 +176,7 @@
     { id: "contract", g: 3, bg: "#1C1C3A", logo: "etfglobal", v: "white", name: "B2B 계약상품", hex: "Contract #1C1C3A" },
     { id: "fund", g: 3, bg: "#0C3178", logo: "fundguide", v: "white", name: "펀드", hex: "Fund #0C3178" },
     { id: "index", g: 3, bg: "#45B792", logo: "fnindex", v: "white", name: "지수", hex: "Index #45B792" },
-    { id: "b2c", g: 4, bg: "#F4F2F1", logos: ["retamin", "wisereport", "quantiwise", "fnapi"], name: "B2C 독립 체계", hex: "Retamin #1C1C3A · WiseReport #594FC8 · QuantiWise #007ACC · FnAPI #2457C5", light: true },
+    { id: "b2c", g: 4, bg: "#F4F2F1", logos: ["retamin", "wisereport", "fnapi", "quantiwise"], name: "B2C 독립 체계", hex: "Retamin #1C1C3A · WiseReport #594FC8 · FnAPI #2457C5 · QuantiWise #007ACC", light: true },
   ];
   const BAND_K = 0.78;
   $("#band").innerHTML = BAND.map(b => {
@@ -343,7 +343,7 @@
   }
   function renderGroup(id) {
     const g = G[id], i = INFO[id], items = logos.filter(l => l.group === id);
-    const color = id === "b2c" ? [["Retamin 주", "#1C1C3A"], ["Retamin 보조", "#26C0D2"], ["WiseReport", "#594FC8"], ["QuantiWise", "#007ACC"], ["QuantiWise 배경", "#2D2D30"], ["FnAPI", "#2457C5"]]
+    const color = id === "b2c" ? [["Retamin 주", "#1C1C3A"], ["Retamin 보조", "#26C0D2"], ["WiseReport", "#594FC8"], ["FnAPI", "#2457C5"], ["QuantiWise", "#007ACC"], ["QuantiWise 배경", "#2D2D30"]]
       : id === "ci" ? [["FnWine", "#94243A"], ["FnDarkGray", "#778288"]] : [[g.colorName, g.color]];
     let html = `<nav class="tabs" aria-label="로고타입 그룹">${logoTabs(id)}</nav>
       <div class="g-hero"><h1>${i.h1}</h1><p class="lead">${i.desc}</p>
@@ -351,7 +351,7 @@
         <dt>성격</dt><dd>${i.mood}</dd>${i.extra ? `<dt>의미</dt><dd>${i.extra}</dd>` : ""}
         ${i.ratio ? `<dt>흰 배경 대비</dt><dd>${i.ratio} — ${i.ratio >= 4.5 ? "작은 글자도 잘 보임(4.5 이상)" : "큰 글자·그래픽용(4.5 미만)"}</dd>` : ""}</dl></div>`;
     if (id === "index") html += `<p class="alert"><b>흰 배경 비권장.</b> Index 컬러는 흰 배경에서 명도 대비가 낮으므로(2.49) 어두운 배경과 조합하세요.</p>`;
-    if (id === "b2c") html += `<p class="alert">Retamin은 B2C 독립 체계에 따라 전용서체가 아닌 서비스 고유 로고를 씁니다(주 #1C1C3A, 보조 #26C0D2). 보조 색상은 흰 배경 대비가 낮아(2.20) 흰 배경 글자에는 권장하지 않습니다. WiseReport(#594FC8)·QuantiWise(#007ACC)·FnAPI(#2457C5)는 전용서체 로고타입에 서비스별 독립 컬러를 씁니다. QuantiWise는 서브컬러 #2D2D30 배경에도 컬러 로고(#007ACC)를 그대로 씁니다.</p>`;
+    if (id === "b2c") html += `<p class="alert">Retamin은 B2C 독립 체계에 따라 전용서체가 아닌 서비스 고유 로고를 씁니다(주 #1C1C3A, 보조 #26C0D2). 보조 색상은 흰 배경 대비가 낮아(2.20) 흰 배경 글자에는 권장하지 않습니다. WiseReport(#594FC8)·FnAPI(#2457C5)·QuantiWise(#007ACC)는 전용서체 로고타입에 서비스별 독립 컬러를 씁니다. QuantiWise는 서브컬러 #2D2D30 배경에도 컬러 로고(#007ACC)를 그대로 씁니다.</p>`;
     if (id === "ci") {
       const ci = L["fnguide-ci"], improved = L.fnguide;
       const sys = [["FnWine", "#94243A", "Pantone 704 C", "148 / 36 / 58", "50 / 100 / 80 / 0"], ["FnDarkGray", "#778288", "Pantone 431 C", "119 / 130 / 136", "15 / 0 / 0 / 60"], ["FnLightGray", "#A8B0B6", "Pantone 429 C", "155 / 165 / 165", "5 / 0 / 0 / 35"]];
@@ -675,8 +675,8 @@
     ["B2C · Retamin", "주", ["#1C1C3A"], "16.45", true, "흰 배경 / 주 색상 배경에 흰색 버전"],
     ["B2C · Retamin", "보조", ["#26C0D2"], "2.20", false, "보조 색상은 흰 배경 글자에 쓰지 않음"],
     ["B2C · WiseReport", "WiseReport", ["#594FC8"], "6.22", true, "흰 배경 / WiseReport 배경에 흰색 버전"],
-    ["B2C · QuantiWise", "QuantiWise", ["#007ACC"], "4.51", true, "흰 배경 / 서브컬러 #2D2D30 배경에 컬러 로고"],
     ["B2C · FnAPI", "FnAPI", ["#2457C5"], "6.47", true, "흰 배경 / FnAPI 배경에 흰색 버전"],
+    ["B2C · QuantiWise", "QuantiWise", ["#007ACC"], "4.51", true, "흰 배경 / 서브컬러 #2D2D30 배경에 컬러 로고"],
   ];
   $("#pairs").innerHTML = `<ul class="pair-list">${PAIRS.map(([g, n, [c], r, ok, rec]) => `<li>
     <span class="pair-sw"><span style="background:${c}">Fn</span><span style="color:${c}">Fn</span></span>
