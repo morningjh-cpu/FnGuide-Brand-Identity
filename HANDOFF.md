@@ -1,6 +1,8 @@
 # HANDOFF — 이 파일은 clear 전에 항상 최신으로 덮어쓴다 (이 줄 포함)
 
 ## 현재 상태
+기준: 2026-12-12 (회사 PC) **QuantiWise B2B 대표상품 → B2C 독립 체계(사용자)**: 로고 #007ACC, 서브컬러(=배경) #2D2D30, 그 위에도 컬러 로고 #007ACC, 흰색 버전 대신 「컬러2」 다운로드(배경 #2D2D30 + 로고 #007ACC, app.js COLOR2 · ZIP 은 color2 폴더). build_logotypes.py(B2C 순서 Retamin·WiseReport·QuantiWise·FnAPI) → logos.js·logos/quantiwise.svg, app.js(B2C_COLORS·컬러 띠·B2C 컬러 목록·안내 문구·배경 조합 표, 대비 4.51), index.html 홈 B2B 설명에서 뺌, 불러오기 logos.js ?v=1.34c · app.js ?v=1.34k. 커밋·push 끝. 다음 할 일 없음
+
 기준: 2026-12-09 (회사 PC IMORNING02) ds/ 사본 갱신(DS e224447 Naming Convention 쪽 추가 → 63c72ba, 이어서 DS 23fdf83 기초 색 50 단위 단계 반영), 깃허브·깃랩 push 끝. 다음 할 일 없음. 그 전: 2026-12-07 (회사 PC IMORNING02). 모두 커밋·push 끝 — 깃허브·깃랩 master cfdd028(이 HANDOFF 커밋 전). 깃허브 페이지 https://morningjh-cpu.github.io/FnGuide-Brand-Identity/ 반영 확인
 
 ### 다음 할 일

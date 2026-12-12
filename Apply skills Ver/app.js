@@ -39,7 +39,15 @@
       desc: "FnGuide의 CI는 금융시장을 바라보는 새로운 창이라는 컨셉으로 디자인했습니다." },
   };
   const ORDER = ["b2b", "contract", "fund", "index", "b2c", "ci"];
-  const B2C_COLORS = { retamin: "#1C1C3A", wisereport: "#594FC8", fnapi: "#2457C5" };
+  const B2C_COLORS = { retamin: "#1C1C3A", wisereport: "#594FC8", quantiwise: "#2D2D30", fnapi: "#2457C5" }; // 로고를 얹는 배경색 (QuantiWise 는 서브컬러 #2D2D30 배경에 컬러 로고 #007ACC)
+  // 흰색 버전 대신 「컬러2」(배경색 위 컬러 로고)를 받는 로고 — QuantiWise: 배경 #2D2D30 + 로고 #007ACC (사용자 2026-12-12)
+  const COLOR2 = { quantiwise: "#2D2D30" };
+  // 받는 SVG: 여백을 넣고, 배경색이 있으면 여백까지 덮는 배경 사각형을 맨 아래에
+  const fileSvg = (svg, bg) => {
+    const p = padSvg(svg); if (!bg) return p;
+    const [x, y, w, h] = p.match(/viewBox="([^"]+)"/)[1].split(/[\s,]+/);
+    return p.replace(/(<svg\b[^>]*>)/, `$1<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/>`);
+  };
   const bgOf = l => l.group === "b2c" ? B2C_COLORS[l.id] : l.kind === "improved" ? "#B9023D" : G[l.group].color;
   const dotOf = id => id === "b2c" ? "#2457C5" : G[id].color;
 
@@ -73,13 +81,15 @@
         .replace(/(\sviewBox=")[^"]+/, "$1" + [r(x - px), r(y - py), r(vw + 2 * px), r(vh + 2 * py)].join(" "));
     });
   }
-  function pngBlob(svg, w, h, scale = 4) {
+  function pngBlob(svg, w, h, scale = 4, bg = null) {
     return new Promise(done => {
       const img = new Image();
       img.onload = () => {
         const c = document.createElement("canvas");
         c.width = Math.round(w * scale) + 2 * PAD_PNG; c.height = Math.round(h * scale) + 2 * PAD_PNG;
-        c.getContext("2d").drawImage(img, PAD_PNG, PAD_PNG, Math.round(w * scale), Math.round(h * scale));
+        const x = c.getContext("2d");
+        if (bg) { x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); }
+        x.drawImage(img, PAD_PNG, PAD_PNG, Math.round(w * scale), Math.round(h * scale));
         c.toBlob(done, "image/png");
       };
       img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
@@ -105,11 +115,11 @@
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-dl]"); if (!b) return;
     const l = L[b.dataset.id], v = b.dataset.v;
-    const svg = v === "color" ? l.svg : v === "white" ? l.white : l.variants.find(x => x.key === v).svg;
-    const base = l.id + (v === "color" ? "" : "-" + v);
+    const svg = v === "color" || v === "color2" ? l.svg : v === "white" ? l.white : l.variants.find(x => x.key === v).svg;
+    const base = l.id + (v === "color" ? "" : "-" + v), bg = v === "color2" ? COLOR2[l.id] : null;
     const [w, h] = sizeOf(svg);
-    b.dataset.dl === "svg" ? save(new Blob([padSvg(svg)], { type: "image/svg+xml" }), base + ".svg")
-      : pngBlob(svg, w, h).then(bl => save(bl, `${base}@4x.png`));
+    b.dataset.dl === "svg" ? save(new Blob([fileSvg(svg, bg)], { type: "image/svg+xml" }), base + ".svg")
+      : pngBlob(svg, w, h, 4, bg).then(bl => save(bl, `${base}@4x.png`));
   });
   const dl = (id, v = "color", label = "") => `<span class="btns"><button class="btn" data-dl="svg" data-v="${v}" data-id="${id}">${icon}${label}SVG</button><button class="btn" data-dl="png" data-v="${v}" data-id="${id}">${icon}${label}PNG</button></span>`;
 
@@ -123,12 +133,12 @@
     btns.forEach(x => { x.disabled = true; x.textContent = "파일을 묶는 중…"; });
     try {
       const files = [];
-      for (const l of dlList) for (const [v, svg] of [["color", l.svg], ["white", l.white]]) {
+      for (const l of dlList) for (const [v, svg] of [["color", l.svg], COLOR2[l.id] ? ["color2", l.svg] : ["white", l.white]]) {
         if (!svg) continue;
-        const base = l.id + (v === "color" ? "" : "-white"), dirName = v === "color" ? "color" : "white";
+        const base = l.id + (v === "color" ? "" : "-" + v), dirName = v, bg = v === "color2" ? COLOR2[l.id] : null;
         const [w, h] = sizeOf(svg);
-        files.push({ name: `FnGuide-logotypes/svg/${dirName}/${base}.svg`, blob: new Blob([padSvg(svg)], { type: "image/svg+xml" }) });
-        files.push({ name: `FnGuide-logotypes/png/${dirName}/${base}@4x.png`, blob: await pngBlob(svg, w, h) });
+        files.push({ name: `FnGuide-logotypes/svg/${dirName}/${base}.svg`, blob: new Blob([fileSvg(svg, bg)], { type: "image/svg+xml" }) });
+        files.push({ name: `FnGuide-logotypes/png/${dirName}/${base}@4x.png`, blob: await pngBlob(svg, w, h, 4, bg) });
       }
       save(await makeZip(files), "FnGuide-logotypes.zip");
     } finally { zipping = false; btns.forEach((x, i) => { x.disabled = false; x.innerHTML = labels[i]; }); }
@@ -166,7 +176,7 @@
     { id: "contract", g: 3, bg: "#1C1C3A", logo: "etfglobal", v: "white", name: "B2B 계약상품", hex: "Contract #1C1C3A" },
     { id: "fund", g: 3, bg: "#0C3178", logo: "fundguide", v: "white", name: "펀드", hex: "Fund #0C3178" },
     { id: "index", g: 3, bg: "#45B792", logo: "fnindex", v: "white", name: "지수", hex: "Index #45B792" },
-    { id: "b2c", g: 4, bg: "#F4F2F1", logos: ["retamin", "wisereport", "fnapi"], name: "B2C 독립 체계", hex: "Retamin #1C1C3A · WiseReport #594FC8 · FnAPI #2457C5", light: true },
+    { id: "b2c", g: 4, bg: "#F4F2F1", logos: ["retamin", "wisereport", "quantiwise", "fnapi"], name: "B2C 독립 체계", hex: "Retamin #1C1C3A · WiseReport #594FC8 · QuantiWise #007ACC · FnAPI #2457C5", light: true },
   ];
   const BAND_K = 0.78;
   $("#band").innerHTML = BAND.map(b => {
@@ -326,13 +336,14 @@
       <div class="meta"><div class="name"><strong>${esc(l.name)}${pending(l)}</strong>${site(l)}</div>${dl(l.id)}</div></div>`;
     const second = info.darkBg
       ? `<div class="stage" style="background:#1C1C3A;color:#fff"><small>어두운 배경 · 권장</small>${at(l.svg, l)}</div>`
+      : l.id === "quantiwise" ? `<div class="stage" style="background:${bgOf(l)};color:#fff"><small>서브컬러 배경 · 컬러 로고</small>${at(l.svg, l)}</div>`
       : `<div class="stage" style="background:${bgOf(l)};color:#fff"><small>컬러 배경 · 흰색 버전</small>${at(l.white, l)}</div>`;
     return `<div class="row"><div class="stages">${white}${second}</div>
-      <div class="meta"><div class="name"><strong>${esc(l.name)}${pending(l)}</strong>${site(l)}</div>${dl(l.id)}${dl(l.id, "white", "흰색 ")}</div></div>`;
+      <div class="meta"><div class="name"><strong>${esc(l.name)}${pending(l)}</strong>${site(l)}</div>${dl(l.id)}${COLOR2[l.id] ? dl(l.id, "color2", "컬러2 ") : dl(l.id, "white", "흰색 ")}</div></div>`;
   }
   function renderGroup(id) {
     const g = G[id], i = INFO[id], items = logos.filter(l => l.group === id);
-    const color = id === "b2c" ? [["Retamin 주", "#1C1C3A"], ["Retamin 보조", "#26C0D2"], ["WiseReport", "#594FC8"], ["FnAPI", "#2457C5"]]
+    const color = id === "b2c" ? [["Retamin 주", "#1C1C3A"], ["Retamin 보조", "#26C0D2"], ["WiseReport", "#594FC8"], ["QuantiWise", "#007ACC"], ["QuantiWise 배경", "#2D2D30"], ["FnAPI", "#2457C5"]]
       : id === "ci" ? [["FnWine", "#94243A"], ["FnDarkGray", "#778288"]] : [[g.colorName, g.color]];
     let html = `<nav class="tabs" aria-label="로고타입 그룹">${logoTabs(id)}</nav>
       <div class="g-hero"><h1>${i.h1}</h1><p class="lead">${i.desc}</p>
@@ -340,7 +351,7 @@
         <dt>성격</dt><dd>${i.mood}</dd>${i.extra ? `<dt>의미</dt><dd>${i.extra}</dd>` : ""}
         ${i.ratio ? `<dt>흰 배경 대비</dt><dd>${i.ratio} — ${i.ratio >= 4.5 ? "작은 글자도 잘 보임(4.5 이상)" : "큰 글자·그래픽용(4.5 미만)"}</dd>` : ""}</dl></div>`;
     if (id === "index") html += `<p class="alert"><b>흰 배경 비권장.</b> Index 컬러는 흰 배경에서 명도 대비가 낮으므로(2.49) 어두운 배경과 조합하세요.</p>`;
-    if (id === "b2c") html += `<p class="alert">Retamin은 B2C 독립 체계에 따라 전용서체가 아닌 서비스 고유 로고를 씁니다(주 #1C1C3A, 보조 #26C0D2). 보조 색상은 흰 배경 대비가 낮아(2.20) 흰 배경 글자에는 권장하지 않습니다. WiseReport(#594FC8)와 FnAPI(#2457C5)는 전용서체 로고타입에 서비스별 독립 컬러를 씁니다.</p>`;
+    if (id === "b2c") html += `<p class="alert">Retamin은 B2C 독립 체계에 따라 전용서체가 아닌 서비스 고유 로고를 씁니다(주 #1C1C3A, 보조 #26C0D2). 보조 색상은 흰 배경 대비가 낮아(2.20) 흰 배경 글자에는 권장하지 않습니다. WiseReport(#594FC8)·QuantiWise(#007ACC)·FnAPI(#2457C5)는 전용서체 로고타입에 서비스별 독립 컬러를 씁니다. QuantiWise는 서브컬러 #2D2D30 배경에도 컬러 로고(#007ACC)를 그대로 씁니다.</p>`;
     if (id === "ci") {
       const ci = L["fnguide-ci"], improved = L.fnguide;
       const sys = [["FnWine", "#94243A", "Pantone 704 C", "148 / 36 / 58", "50 / 100 / 80 / 0"], ["FnDarkGray", "#778288", "Pantone 431 C", "119 / 130 / 136", "15 / 0 / 0 / 60"], ["FnLightGray", "#A8B0B6", "Pantone 429 C", "155 / 165 / 165", "5 / 0 / 0 / 35"]];
@@ -391,7 +402,8 @@
         <span class="dl-logo">${sized(l.svg, l.w * DL_SCALE * dlFit(l), l.h * DL_SCALE * dlFit(l))}</span>
         <b>${esc(l.name)}</b>
         <span class="dl-btns"><span class="dl-k">컬러</span>${dl(l.id)}</span>
-        <span class="dl-btns"><span class="dl-k">흰색</span>${l.white ? dl(l.id, "white") : '<span class="dl-none">없음</span>'}</span></li>`).join("")}</ul></div>`;
+        ${COLOR2[l.id] ? `<span class="dl-btns"><span class="dl-k">컬러2</span>${dl(l.id, "color2")}</span>`
+          : `<span class="dl-btns"><span class="dl-k">흰색</span>${l.white ? dl(l.id, "white") : '<span class="dl-none">없음</span>'}</span>`}</li>`).join("")}</ul></div>`;
   }).join("");
 
   // ---------- 디자인 아티클: 파비콘·아이콘·오픈 그래프 (기존 사이트와 같은 결과물) ----------
@@ -663,6 +675,7 @@
     ["B2C · Retamin", "주", ["#1C1C3A"], "16.45", true, "흰 배경 / 주 색상 배경에 흰색 버전"],
     ["B2C · Retamin", "보조", ["#26C0D2"], "2.20", false, "보조 색상은 흰 배경 글자에 쓰지 않음"],
     ["B2C · WiseReport", "WiseReport", ["#594FC8"], "6.22", true, "흰 배경 / WiseReport 배경에 흰색 버전"],
+    ["B2C · QuantiWise", "QuantiWise", ["#007ACC"], "4.51", true, "흰 배경 / 서브컬러 #2D2D30 배경에 컬러 로고"],
     ["B2C · FnAPI", "FnAPI", ["#2457C5"], "6.47", true, "흰 배경 / FnAPI 배경에 흰색 버전"],
   ];
   $("#pairs").innerHTML = `<ul class="pair-list">${PAIRS.map(([g, n, [c], r, ok, rec]) => `<li>
