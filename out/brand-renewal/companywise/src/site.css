@@ -1,0 +1,58 @@
+/* CompanyWise 기업현황 시안 — 만들기: py -I scripts/cw_draft_build.py (이 파일도 같이 빌드) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @font-face { font-family: "FnGuide Logotype"; src: url(fonts/FnGuideLogotype-Regular.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Pretendard"; src: url(fonts/PretendardVariable.woff2) format("woff2-variations"); font-weight: 45 920; font-display: swap; }
+  html { -webkit-text-size-adjust: 100%; }
+  .grid > * { min-width: 0; } /* 좁은 화면에서 표·숫자가 칸을 밀어내지 않게 */
+  body { @apply font-sans text-ink antialiased; font-size: 15px; line-height: 1.5; word-break: keep-all; }
+  a:focus-visible, button:focus-visible, input:focus-visible, th[tabindex]:focus-visible { outline: 2px solid #1C1C3A; outline-offset: 2px; }
+}
+
+@layer components {
+  .num { font-variant-numeric: tabular-nums; }
+  .tbl { @apply w-full border-collapse num; }
+  .tbl th { @apply font-normal text-ink-3 text-[13px] text-left py-2 px-3; }
+  .tbl td { @apply py-2.5 px-3 border-t border-surface-2; }
+  .tbl .r { text-align: right; }
+  .tbl thead th { @apply border-b border-surface-3; }
+  .tbl th[data-sort] { cursor: pointer; }
+  .tbl th[data-sort]:hover { @apply text-ink; }
+  .tbl th[aria-sort] { @apply text-ink font-semibold; }
+  .tbl tbody tr:hover td { @apply bg-surface; }
+  .tbl-tight th, .tbl-tight td { @apply px-2 text-[14px]; }
+  .kv { @apply grid grid-cols-[auto_1fr] gap-x-6 num; }
+  .kv dt { @apply text-ink-3 text-[14px] py-2 border-t border-surface-2; }
+  .kv dd { @apply text-right py-2 border-t border-surface-2; }
+  .note { @apply relative pl-3 text-[12px] text-ink-3 leading-[1.6]; }
+  .note::before { content: "·"; @apply absolute left-0 top-0 font-bold text-ink-3; } /* 주석 앞 블릿: 데이터와 구분 (사용자 12-14) */
+  .note + .note { margin-top: 2px !important; } /* 주석이 이어지면 간격 2px, 따로 넣은 주석도 같게 (사용자 12-14) */
+  .tab { @apply relative px-3 py-3 text-[15px] text-ink-2 whitespace-nowrap transition-colors; }
+  .tab:hover { @apply text-ink; }
+  .tab[aria-current="page"] { @apply text-[#00ADEF] font-semibold; } /* 현재 위치: #00ADEF (사용자 12-13) */
+  .tab[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; background: currentColor; }
+  .subtabs .tab[aria-pressed="true"] { @apply text-[#4771D5] font-semibold; } /* 하위 탭(포괄손익계산서 등) 선택 글자·선 = 카드 제목 색 #4771D5 (사용자 12-13, 앞서 남색) */
+  .subtabs .tab[aria-pressed="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: currentColor; }
+  .seg { @apply inline-flex rounded-full bg-surface p-1 text-[13px]; }
+  .seg button { @apply px-3 py-1 rounded-full text-ink-2 transition-colors; }
+  .seg button[aria-pressed="true"] { @apply bg-ink text-white; }
+  .pend { @apply rounded-lg border border-dashed border-surface-3 text-ink-3 text-[14px] grid place-items-center text-center px-6; }
+}
+
+/* 종목 자동완성 판 — 와이즈리포트 DS .wkr(compact-stock) 크기·간격, 강조색만 CompanyWise #00ADEF (사용자 12-13) */
+.ac { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 280px; padding: 8px; border: 1px solid #D6D8DB; border-radius: 8px; background: #fff; box-shadow: 0 0 10px 2px rgba(0,0,0,.08); text-align: left; }
+.ac .rw { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 6px; border-radius: 4px; font-size: 14px; color: #1C1C3A; cursor: pointer; white-space: nowrap; }
+.ac .rw .k { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.ac .rw b { font-weight: 500; color: #00ADEF; }
+.ac .rw .cd { font-size: 12px; color: #747B8B; }
+.ac .rw:hover, .ac .rw.is-hover { background: #F7F7F8; }
+.ac .no { padding: 12px 6px; }
+.ac .no b { display: block; font-size: 13px; font-weight: 500; color: #1C1C3A; }
+.ac .no span { display: block; margin-top: 8px; font-size: 12px; color: #747B8B; }
+
+/* 재무분석·투자지표 (E) 칸: 처음엔 숨김, 「컨센서스 보기」를 켜면 보임 (plan/phase-3/05) */
+.estc { display: none; }
+.show-est .estc { display: table-cell; }

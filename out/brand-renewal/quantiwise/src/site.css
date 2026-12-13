@@ -1,0 +1,119 @@
+/* QuantiWise 브랜드 사이트 — 고치면 `npm run build` (assets/site.css 로 나옴) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @font-face { font-family: "FnGuide Logotype"; src: url(fonts/FnGuideLogotype-Regular.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Pretendard"; src: url(fonts/PretendardVariable.woff2) format("woff2-variations"); font-weight: 45 920; font-display: swap; }
+  :root { --m: 40px; --g: 24px; }
+  @media (max-width: 900px) { :root { --m: 32px; } }
+  @media (max-width: 767px) { :root { --m: 20px; --g: 16px; } }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply font-sans text-ink bg-white antialiased; font-size: 17px; line-height: 1.55; word-break: keep-all; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid theme('colors.accent.DEFAULT'); outline-offset: 3px; }
+}
+
+@layer components {
+  /* 그리드: 색 면은 화면 끝까지, 내용은 1280 안 (바깥 여백 40/32/20) */
+  .wrap { padding-left: max(var(--m), calc((100% - 1280px) / 2)); padding-right: max(var(--m), calc((100% - 1280px) / 2)); }
+  .grid-page { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g); }
+  @media (min-width: 768px) { .grid-page { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+  @media (min-width: 901px) { .grid-page { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+  .py-section { padding-top: clamp(96px, 11vw, 180px); padding-bottom: clamp(96px, 11vw, 180px); }
+  .h-sec { font-size: clamp(40px, 5.4vw, 72px); /* 사용자 2026-12-13: 섹션 큰 제목 최대 72px */ line-height: 1; letter-spacing: -.03em; font-weight: 600; }
+
+  /* 머리 68px · 지금 쪽 밑줄 */
+  .hdr { @apply sticky top-0 z-20 bg-accent text-white; transition: box-shadow .3s; }
+  .hdr.scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, .18); }
+  .hdr-in { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; padding-top: 12px; }
+  .hdr .brand { line-height: 44px; }
+  .hdr .brand img { height: 22px; width: auto; display: inline-block; vertical-align: middle; }
+  .hdr nav { order: 3; width: 100%; overflow-x: auto; }
+  .hdr nav ul { display: flex; gap: 20px; }
+  .hdr nav a { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; line-height: 38px; white-space: nowrap; border-top: 3px solid transparent; border-bottom: 3px solid transparent; }
+  .hdr nav a:hover { opacity: .75; }
+  .hdr nav a[aria-current=page] { border-bottom-color: currentColor; }
+  .hdr nav svg { width: 14px; height: 14px; }
+  @media (min-width: 901px) {
+    .hdr-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); height: 68px; padding-top: 0; }
+    .hdr .brand { grid-column: 1 / span 2; }
+    .hdr nav { grid-column: 3 / span 5; order: 0; width: auto; overflow: visible; }
+    .hdr nav ul { gap: 28px; }
+    .hdr nav a { line-height: 62px; }
+    .hdr nav.util { grid-column: 8 / span 5; justify-self: end; }
+  }
+
+  /* 버튼 — 직각, 한 가지 채움 */
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; font-size: 16px; font-weight: 700; transition: transform .15s cubic-bezier(.2,.7,.2,1), background-color .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { width: 18px; height: 18px; transition: transform .2s; }
+  .btn:hover svg.arr, .lnk:hover svg.arr { transform: translateX(4px); }
+  .btn-accent { @apply bg-accent text-white; } .btn-accent:hover { @apply bg-accent-press; }
+  .btn-white { @apply bg-white text-accent; } .btn-white:hover { @apply bg-surface; }
+  .btn-ink { @apply bg-ink text-white; } .btn-ink:hover { background: #2B2B52; }
+  .btn-sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
+  .lnk { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+  .lnk:hover { opacity: .75; }
+
+  /* 강점: 이름을 한 문장처럼, 하나씩 밝아짐 */
+  .names { display: flex; flex-wrap: wrap; column-gap: .3em; font-size: clamp(32px, 5vw, 72px); line-height: 1.2; font-weight: 800; letter-spacing: -.03em; @apply text-names; }
+  .names li:not(:last-child)::after { content: ','; }
+  .names li:last-child::after { content: '.'; }
+  .names button { all: unset; cursor: pointer; color: inherit; transition: color .4s; }
+  .names button:hover { @apply text-ink; }
+  .names button[aria-pressed=true] { @apply text-accent; }
+  .names button:focus-visible { outline: 3px solid theme('colors.accent.DEFAULT'); outline-offset: 3px; }
+
+  /* 주요기능 탭 */
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tabs button { font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 14px; background: rgba(255,255,255,.08); color: #fff; transition: background-color .2s; }
+  .tabs button:hover { background: rgba(255,255,255,.16); }
+  .tabs button[aria-selected=true] { @apply bg-accent; }
+  .panel[hidden] { display: none !important; }
+
+  .btn-line { background: #fff; @apply text-ink; box-shadow: inset 0 0 0 1px #CFCBD0; } .btn-line:hover { @apply bg-surface; }
+
+  /* 사용자 인증 및 다운로드 모달 */
+  .dl-modal { width: min(760px, calc(100% - 32px)); max-height: calc(100svh - 48px); padding: 0; border: 0; @apply bg-white text-ink; overflow: auto; overscroll-behavior: contain; }
+  .dl-modal::backdrop { background: rgba(28, 28, 58, .62); }
+  .dl-modal[open] { animation: dl-in .25s cubic-bezier(.2,.7,.2,1); }
+  @keyframes dl-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .dl-modal[open] { animation: none; } }
+  .dl-step { padding: 40px clamp(20px, 5vw, 48px) 44px; }
+  .dl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  .dl-head h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.25; font-weight: 800; letter-spacing: -.02em; outline: none; }
+  .dl-x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; margin: -8px -10px 0 0; } .dl-x:hover { @apply bg-surface; }
+  .dl-x svg { width: 24px; height: 24px; }
+  .dl-notes { list-style: disc; padding-left: 1.1em; font-size: 16px; } .dl-notes li + li { margin-top: 6px; }
+  .dl-notes strong { font-weight: 700; color: #B42318; }
+  .dl-tbl { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+  .dl-tbl th, .dl-tbl td { border: 1px solid #D9D5D3; padding: 10px 12px; vertical-align: top; text-align: left; }
+  .dl-tbl th { @apply bg-surface; font-weight: 700; text-align: center; }
+  .dl-small { margin-top: 10px; font-size: 14px; @apply text-ink-2; } .dl-small li + li { margin-top: 4px; }
+  .fld { margin-top: 20px; }
+  .fld label { display: block; font-weight: 700; margin-bottom: 6px; }
+  .fld .req { color: #B42318; font-weight: 600; } .fld .opt { @apply text-ink-2; font-weight: 500; }
+  .fld input { width: 100%; height: 48px; padding: 0 14px; font-size: 16px; border: 1px solid #CFCBD0; background: #fff; }
+  .fld input:focus { outline: 2px solid theme('colors.accent.DEFAULT'); outline-offset: -1px; border-color: transparent; }
+  .fld .hint { margin-top: 6px; font-size: 14px; @apply text-ink-2; }
+  .fld.err input { border-color: #B42318; } .fld.err .hint { color: #B42318; font-weight: 600; }
+  .dl-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+  /* 첫 화면 올라오기 */
+  .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+  /* 사용자 2026-12-13: 큰 이름 글자 = DS 와이즈리포트 첫 화면 로고와 같은 움직임(두 토막이 가린 줄 아래에서 차례로 올라옴, 0.9초, 둘째 0.11초 뒤) */
+  .wm { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+  .wm > span { display: inline-block; transform: translateY(105%); animation: wm-rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+  .wm > span + span { animation-delay: .11s; }
+  @keyframes wm-rise { to { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .wm > span { animation: none; transform: none; } }
+
+  /* 나타나기 — 스크립트가 없으면 그대로 보임 */
+  .js .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } }
+}
