@@ -118,6 +118,13 @@
   /* 머리 68px · 지금 쪽 밑줄 */
   .hdr { @apply sticky top-0 z-20 bg-accent text-white; transition: box-shadow .3s; }
   .hdr.scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, .18); }
+  /* 히어로 위 투명 머리(12-15 시안 e): 흐림만 · 아래 선 흰 9% · 히어로를 지나면 단색(.solid) */
+  :root { --hdr-h: 100px; }
+  @media (min-width: 1024px) { :root { --hdr-h: 68px; } }
+  .hdr-over { background: transparent; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255, 255, 255, .09); transition: background-color .35s, box-shadow .35s, border-color .35s; }
+  .hdr-over:not(.solid) { box-shadow: none; }
+  .hdr-over.solid { background: theme('colors.accent.DEFAULT'); border-bottom-color: transparent; }
+  section.hero-under { margin-top: calc(-1 * var(--hdr-h)); padding-top: calc(var(--hdr-h) + clamp(40px, 7vh, 96px)); min-height: 88svh; }
   .hdr-in { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; padding-top: 12px; }
   .hdr .brand { line-height: 44px; }
   .hdr .brand img { height: 22px; width: auto; display: inline-block; vertical-align: middle; }
