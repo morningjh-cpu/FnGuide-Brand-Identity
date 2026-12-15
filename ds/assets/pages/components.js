@@ -25,7 +25,7 @@
       ${window.WR_LIVE_UI && WR_LIVE_UI.has(c.merge && !WR_LIVE_UI.has(c.name) ? c.merge[0][0] : c.name)
         ? (n => `<div class="flex h-40 items-center [justify-content:safe_center] overflow-hidden border-b border-bd-light bg-bg-area p-6" inert data-pv>${WR_LIVE_UI.one(n).replace(/<a(\s|>)/g, '<span$1').replace(/<\/a>/g, '</span>')}</div>`)(c.merge && !WR_LIVE_UI.has(c.name) ? c.merge[0][0] : c.name)
         : `<div class="flex h-40 items-center justify-center overflow-hidden border-b border-bd-light p-6" style="background:#faf9fe">
-        <img src="assets/components/thumb--${SLUG(c.name)}.png" alt="${esc(c.name)} 대표 모습" loading="lazy" class="max-h-full max-w-full object-contain">
+        <img src="assets/components/thumb--${SLUG(c.name)}.png?v=20261215a" alt="${esc(c.name)} 대표 모습" loading="lazy" class="max-h-full max-w-full object-contain">
       </div>`}
       <div class="p-4">
         <p class="flex flex-wrap items-center gap-2"><span class="${LBL(c) === c.name ? 'font-mono text-[14px]' : 'text-[17px]'} font-semibold group-hover:text-tx-brand">${esc(LBL(c))}</span>${c.tag ? `<span class="tag-flag">${esc(c.tag)}</span>` : ''}</p>${LBL(c) !== c.name ? `<p class="mt-0.5 font-mono text-[14px] text-tx-tertiary">${esc(c.name)}</p>` : ''}

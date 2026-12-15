@@ -86,7 +86,7 @@
   // 그림 요소를 묶음(grp)으로: 넓은 판(wideImg)은 같은 높이로 옆으로 밀어 보기, 작은 조각은 같은 크기 카드 — 사용자(12-01): 「Side Menu 에 캡춰해서 넣은 이미지가 중구난방이야, 정리」
   function imgGroups(list) {
     const G = []; for (const k of list.filter(k => k.grp)) { let g = G.find(x => x.n === k.grp); if (!g) G.push(g = { n: k.grp, ks: [] }); g.ks.push(k); }
-    const src = k => `assets/components/${SLUG(k.name)}.png?v=20261201c`;
+    const src = k => `assets/components/${SLUG(k.name)}.png?v=20261215a`;
     const nm = k => `<span class="font-mono text-[14px] font-semibold">${esc(k.name)}</span>`; // 링크 없이 이름만
     // 동작하는 요소는 종류마다 작은 견본을 늘어놓음(표 대신)
     const live = k => `<div class="flex items-center justify-center" style="min-height:72px">${WR_LIVE_UI.one(k.name)}</div>`; // 대표 모습 하나만(사용자 12-01: 「복잡하지 않고 쉽고 편하게」)
@@ -114,7 +114,7 @@
     ${!live && mergeLive.length ? `${mergeLive.every(([n]) => WR_LIVE[n].custom) ? '' : '<p class="desc">실제로 동작하는 부품이에요. default 칸은 마우스를 올리거나 눌러 쓰면 실제로 바뀌어요.</p>'}${mergeHtml}` : live && window.WR_LIVE[c.name].custom ? `<p class="desc">피그마 원본 그림을 크기별로, 실제 쓰이는 모습과 함께 보여 줘요.</p><div class="mt-4 overflow-x-auto">${WR_LIVE_UI.matrix(c.name)}</div>` : live ? `<p class="desc">실제로 동작하는 부품이에요. 줄은 ${esc(window.WR_LIVE[c.name].rows[0])}, 칸은 ${esc(window.WR_LIVE[c.name].cols[0])}예요. default 칸은 마우스를 올리거나 눌러 쓰면 실제로 바뀌어요. — 는 피그마에 없는 조합이에요.${window.WR_LIVE[c.name].note ? ' ' + esc(window.WR_LIVE[c.name].note) : ''}</p>
     <div class="mt-4 overflow-x-auto" tabindex="0" aria-label="부품 모습 표, 좁은 화면에서는 옆으로 밀어 볼 수 있어요"><div class="min-w-[560px]">${WR_LIVE_UI.matrix(c.name)}</div></div>` : `<p class="desc">종류(variant)마다 하나씩 놓은 모습이에요. 피그마 라이트 화면 그대로예요.</p>
     <figure class="mt-4 overflow-x-auto rounded-xl border border-bd-light" style="background:#faf9fe" tabindex="0" aria-label="부품 모습 그림, 좁은 화면에서는 옆으로 밀어 볼 수 있어요">
-      <img src="assets/components/${SLUG(c.name)}.png" alt="${esc(c.name)}의 모든 종류 모습" class="mx-auto block h-auto max-w-none md:max-w-full">
+      <img src="assets/components/${SLUG(c.name)}.png?v=20261215a" alt="${esc(c.name)}의 모든 종류 모습" class="mx-auto block h-auto max-w-none md:max-w-full">
     </figure>
     <p class="mt-2 text-[13px] text-tx-tertiary md:hidden">그림이 넓으면 옆으로 밀어 보세요.</p>`}
     ${live && WR_LIVE[c.name].demo ? `<h3 class="mt-10 text-[18px] font-bold">실제 쓰임</h3><p class="desc">실제 서비스 화면처럼 놓았어요.${WR_LIVE[c.name].demoNote ? ' ' + WR_LIVE[c.name].demoNote : ''}</p><div class="lv-demo mt-4 overflow-x-auto rounded-xl border border-bd-light bg-bg-primary p-6">${WR_LIVE[c.name].demo()}</div>` : ''}
