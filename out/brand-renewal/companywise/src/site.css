@@ -111,6 +111,7 @@
   .tbl td { @apply py-2.5 px-3 border-t border-surface-2; }
   .tbl .r { text-align: right; }
   .tbl thead th { @apply border-b border-surface-3; }
+  .tbl { @apply border-b border-surface-2; } /* 표 맨 아래 줄에도 선 — 표 자체에 그어 숨긴 줄(모두 보기)이 있어도 보이게 (사용자 12-15) */
   .tbl th[data-sort] { cursor: pointer; }
   .tbl th[data-sort]:hover { @apply text-ink; }
   .tbl th[aria-sort] { @apply text-ink font-semibold; }
@@ -119,14 +120,20 @@
   .kv { @apply grid grid-cols-[auto_1fr] gap-x-6 num; }
   .kv dt { @apply text-ink-3 text-[14px] py-2 border-t border-surface-2; }
   .kv dd { @apply text-right py-2 border-t border-surface-2; }
+  .kv dt:last-of-type, .kv dd:last-of-type { @apply border-b border-surface-2; } /* 맨 아래 줄 선 (사용자 12-15) */
   .note { @apply relative pl-3 text-[12px] text-ink-3 leading-[1.6]; }
   .note::before { content: "·"; @apply absolute left-0 top-0 font-bold text-ink-3; } /* 주석 앞 블릿: 데이터와 구분 (사용자 12-14) */
   .note + .note { margin-top: 2px !important; } /* 주석이 이어지면 간격 2px, 따로 넣은 주석도 같게 (사용자 12-14) */
   .tab { @apply relative px-3 py-3 text-[15px] text-ink-2 whitespace-nowrap transition-colors; }
   .tab:hover { @apply text-ink; }
   .tab::before, .bh::before { content: attr(data-t); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 600; } /* 굵은 글자 폭 미리 잡기: 현재 메뉴·탭이 굵어져도 옆 메뉴가 안 밀림 (사용자 12-14) */
-  .tab[aria-current="page"] { @apply text-[#00ADEF] font-semibold; } /* 현재 위치: #00ADEF (사용자 12-13) */
+  .tab[aria-current="page"] { @apply text-[#4771D5] font-semibold; } /* 현재 위치: 글자·밑줄 #4771D5 — 선택 메뉴 색 통일 (사용자 12-15, 앞서 #00ADEF) */
   .tab[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; background: currentColor; }
+  .co-bar > nav { position: relative; }
+  .tab-ink { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: #4771D5; pointer-events: none; }
+  .tab-ink.moving { transition: transform .22s cubic-bezier(.2,0,0,1), width .22s cubic-bezier(.2,0,0,1); }
+  .ink-on .tab[aria-current="page"]::after { display: none; } /* 미끄러지는 밑줄이 준비되면 탭 밑줄 숨김 (사용자 12-15) */
+  .co-bar .tab { padding-top: 12px; padding-bottom: 11px; } /* 서브메뉴 줄: 위 11→12(+1) · 아래 11 → 줄 높이 46 (사용자 12-15) */
   .subtabs .tab[aria-pressed="true"] { @apply text-[#4771D5] font-semibold; } /* 하위 탭(포괄손익계산서 등) 선택 글자·선 = 카드 제목 색 #4771D5 (사용자 12-13, 앞서 남색) */
   .subtabs .tab[aria-pressed="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: currentColor; }
   .seg { @apply inline-flex rounded-full bg-surface p-1 text-[13px]; }
@@ -149,3 +156,26 @@
 /* 재무분석·투자지표 (E) 칸: 처음엔 숨김, 「컨센서스 보기」를 켜면 보임 (plan/phase-3/05) */
 .estc { display: none; }
 .show-est .estc { display: table-cell; }
+
+/* 기업 요약 접기·펴기 (사용자 12-15): 펴면 남색 요약 판 + 서브메뉴 왼쪽, 접으면 작은 요약 카드 + 서브메뉴 가운데. 단추는 늘 오른쪽 */
+.co-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.co-sp { display: none; }
+.co-min .co-bar { grid-template-columns: 1fr minmax(0, max-content) 1fr; }
+.co-min .co-sp { display: block; }
+.co-btn { justify-self: end; }
+[data-co-mini] { display: none; }
+.co-min [data-co-full] { display: none; }
+/* 단추 두 자리: 펼침 = 판 안, 접힘 = 줄. 움직이는 동안은 co-fly-dn(줄 단추 보임) · co-fly-up(줄 단추 그대로) · co-fly-none(판 안 단추 보임) */
+.co-btn-bar { visibility: hidden; }
+.co-min .co-btn-bar, .co-fly-dn .co-btn-bar, .co-fly-up .co-btn-bar { visibility: visible; }
+.co-fly-dn .co-btn-hero, .co-fly-up .co-btn-hero { visibility: hidden; }
+.co-fly-none .co-btn-bar { visibility: hidden; }
+.co-min [data-co-mini] { display: block; }
+/* 접힌 상태 서브메뉴 가운데 = 위 메뉴 가운데 (사용자 12-15): 위 줄과 같은 칸 나눔(로고 155px · 메뉴 · 검색 260px, 사이 24px).
+   위 메뉴는 로고와 검색 사이 가운데라 화면 가운데보다 왼쪽에 있음 */
+@media (min-width: 1024px) {
+  .co-min .co-bar { grid-template-columns: 155px minmax(0, 1fr) 260px; column-gap: 24px; }
+  .co-min .co-bar > nav { justify-self: center; width: max-content; max-width: 100%; }
+}
+.co-bar-empty { min-height: 46px; } /* 2depth 없는 쪽 빈 줄: 서브메뉴 줄과 같은 높이 46px · 아래 선 뺌 (사용자 12-15 「A」) */
+html:not(.co-min):not(.co-bar-open) .co-bar-empty { min-height: 0; height: 8px; overflow: hidden; } /* 펼친 상태의 빈 줄은 8px (사용자 12-15) */
