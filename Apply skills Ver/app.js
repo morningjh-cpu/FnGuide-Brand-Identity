@@ -482,12 +482,13 @@
       return [...out, cur];
     });
   }
+  const OG_BG = { quantiwise: "#19181F" }; // 오픈 그래프 배경만 따로: QuantiWise 는 서비스 심볼 바탕색 (사용자 2026-12-18)
   async function drawOg(cv, l, text) {
     const turn = cv === $("#artOg") ? ++ogTurn : 0, W = 1200, H = 630, k = 3 * fit(l), w = l.w * k, h = l.h * k, fs = art.ogSize, lh = fs * 1.48;
     const [img] = await Promise.all([loadImg(l.white), document.fonts.load('600 44px "Pretendard Variable"').catch(() => {})]);
     if (turn && turn !== ogTurn) return;
     const x = cv.getContext("2d");
-    x.fillStyle = bgOf(l); x.fillRect(0, 0, W, H);
+    x.fillStyle = OG_BG[l.id] || bgOf(l); x.fillRect(0, 0, W, H);
     x.font = `600 ${fs}px "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif`;
     const LW = 932, lines = text ? wrapLines(x, text, 1040) : [];
     const gap = h + 40 + 2 + 62, first = gap + fs * 0.81;

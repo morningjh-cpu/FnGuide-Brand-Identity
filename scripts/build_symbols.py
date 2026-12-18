@@ -25,6 +25,8 @@ KEEP = {
     # 웹 아이콘(사용자 디자인 2026-12-02, 📒 공통 컴포넌트/WR-web-icon.svg — 앞선 WR-icon-new2.svg 대신): 그룹 id 대신 "" — 파일 전체를 쓴다
     # (옛 일러스트레이터본 wisereport/WR-White-modify.svg 는 None 으로 쓰던 것)
     "wisereport": ("📒 공통 컴포넌트/WR-web-icon.svg", "", "Wise·Report 이니셜 W·R"),
+    # 퀀티와이즈(사용자 디자인 2026-12-18): 256 크기, 어두운 바탕 #19181F 까지 들어 있는 파일 — 파일 전체를 쓴다
+    "quantiwise": ("quantiwise/QuantiWise-icon.svg", "", "QuantiWise의 Q와 반짝이는 별"),
 }
 
 # 애플 터치 아이콘을 웹 아이콘과 다르게 쓰는 서비스 (없으면 웹 아이콘을 그대로 씀)
@@ -79,7 +81,7 @@ def clean(path, keep_id):
         out.append(next(e for e in root.iter() if e.get("id") == keep_id))
     out.extend(defs)
     for e in out.iter():  # 피그마 레이어 이름(id)은 필요 없음 — 그러데이션 id 만 남김
-        if e.get("id") and not e.tag.endswith("linearGradient") and not e.tag.endswith("clipPath") and not e.tag.endswith("mask"):
+        if e.get("id") and not e.tag.endswith(("linearGradient", "clipPath", "mask", "filter")):
             del e.attrib["id"]
     svg = ET.tostring(out, encoding="unicode")
     return re.sub(r">\s+<", "><", svg)
@@ -90,7 +92,7 @@ def main():
     for sid, (path, keep_id, desc) in KEEP.items():
         svg = clean(path, keep_id)
         # 서비스마다 그러데이션 id 가 같으므로(paint0_linear_4_5306) 한 화면에 함께 그려도 섞이지 않게 바꾼다
-        svg = svg.replace("paint", f"{sid}-paint")
+        svg = svg.replace("paint", f"{sid}-paint").replace('"filter', f'"{sid}-filter').replace("#filter", f"#{sid}-filter")
         for a, b in RECOLOR.get(sid, {}).items():
             svg = svg.replace(a, b)
         data[sid] = {"svg": svg, "desc": desc, "size": int(re.search(r'width="(\d+)', svg).group(1))}
