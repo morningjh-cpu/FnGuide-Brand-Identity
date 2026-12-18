@@ -1,6 +1,8 @@
 # HANDOFF — 이 파일은 clear 전에 항상 최신으로 덮어쓴다 (이 줄 포함)
 
 ## 현재 상태
+2026-12-18 (회사 PC): **깃랩 배포 규칙 바뀜(서버 담당자)** — production 은 develop 에서 MR. 오늘 master → production MR 은 이미 합쳐짐(a848426). 깃랩의 develop 갈래는 지금 없음 → 처음 한 번 `git push gitlab` 으로 만들어야 함(클로드 실행은 자동 검사에서 멈춰 사용자가 직접). 순서 plan/phase-2/12 맨 위
+
 2026-12-18 (회사 PC): **QuantiWise 서비스 심볼 등록(사용자 디자인)** — data/Symbol/quantiwise/QuantiWise-icon.svg(256, 바탕 #19181F, 흰 Q + 파란 별). build_symbols.py KEEP 에 quantiwise 추가, 필터(그림자) id 를 지우지 않고 서비스 이름을 붙이게 고침 → symbols.js(기존 4개 그대로) ?v=12. **오픈 그래프 배경**: QuantiWise 만 #19181F(app.js OG_BG, ?v=1.34m). 로고 페이지 배경 #2D2D30·Fn 아이콘은 그대로. 심볼 설명 "QuantiWise의 Q와 반짝이는 별"은 클로드가 지음 — 사용자 확인 필요. 첫 화면 아이콘 미리보기 칸(DataGuide·WiseReport·Retamin)에 넣을지는 미정
 
 2026-12-14 (회사 PC): 브랜드 서비스 시안 3개를 깃랩에서 볼 수 있게 `out/brand-renewal/` 에 복사(사용자 A) — fnspectrum · quantiwise · companywise. 원본은 Brand-Service-DS `out/brand-renewal/`(fnspectrum · quantiwise · companywise-draft), 거기서 고치고 다시 복사한다. Dockerfile 에 안 넣어 배포되지 않음(코드로만 보임). 저녁에 원본 dc4c6d8 상태로 다시 맞춤(c91644d, 깃랩·깃허브 push 끝). 다음 할 일 없음.
@@ -10,7 +12,7 @@
 기준: 2026-12-09 (회사 PC IMORNING02) ds/ 사본 갱신(DS e224447 Naming Convention 쪽 추가 → 63c72ba, 이어서 DS 23fdf83 기초 색 50 단위 단계 반영), 깃허브·깃랩 push 끝. 다음 할 일 없음. 그 전: 2026-12-07 (회사 PC IMORNING02). 모두 커밋·push 끝 — 깃허브·깃랩 master cfdd028(이 HANDOFF 커밋 전). 깃허브 페이지 https://morningjh-cpu.github.io/FnGuide-Brand-Identity/ 반영 확인
 
 ### 다음 할 일
-- **깃랩 production 반영은 대기(사용자 결정)**: DS 가 완성되면 그때 합치기 요청(순서 plan/phase-2/12)을 한다. 그 전에는 제안하지 않는다
+- **깃랩 production 반영**: 2026-12-18 사용자 요청으로 master → production MR 합쳐짐(a848426, DS 네이밍 컨벤션 포함). 앞으로는 develop → production MR(plan/phase-2/12 맨 위)
   - 반영할 때 회사 사이트에서 확인: /ds/ 열림, 2·3·4차 크리틱 보고서 열림(Dockerfile·.dockerignore 에 새로 넣음, 이 PC 에 docker 가 없어 빌드 시험은 못 함)
 - DS 를 고쳐 공개할 때마다: `py scripts/sync_ds.py` → BIM 커밋. DS 일 자체는 DS 대화에서 한다(사용자, 두 곳에서 동시에 고치지 않기)
 - 전용서체를 다시 업데이트하면 DS 웹폰트도 같이(CLAUDE.md "폰트가 업데이트되면" ④)
@@ -27,7 +29,7 @@
 - **ds/ 사본 갱신(2026-12-07 2차)**: DS 원본 d6d72d2(Screen States 「불러오는 중」·「준비 중」, FN 규칙 「확인 필요」 근거 줄, FN 「복제본」 출처 줄 뺌, ?v=20261207b). 옛 사본 _trash/2026-12-07-113825-ds
 - **쪽 큰 제목 움직임**: DS 첫 화면(FnGuide.com)처럼 단어마다 아래→위로 올라옴(0.9초·단어마다 0.11초). app.js rise() 가 단어를 .rw 로 나눔, style.css 맨 끝
 - **서체 견본 칸**: 처음 보일 때 "FnGuide Brand Identity" 타이핑 → 지움 → "Type anything here" 타이핑 후 커서 깜빡(마우스 화면만). 기본 크기 90px. 불러오기 style.css ?v=1.34m, app.js ?v=1.34c
-- 이 PC 저장소 설정: BIM 받기는 깃허브(origin), 올리기는 그대로 깃허브·깃랩 둘 다(remote.pushDefault=gitlab)
+- 이 PC 저장소 설정(2026-12-18 바꿈): 받기는 깃허브(origin). 올리기는 `git push origin`(깃허브 master) + `git push gitlab`(깃랩 develop). pushDefault 지움
 
 ### 오늘 한 일 (2026-12-04)
 - **ds/ 사본 갱신(2026-12-06 6차)**: DS 원본 221595c(첫 화면 색 띠 어두운 색부터). 옛 사본 _trash/2026-12-06-201406-ds
