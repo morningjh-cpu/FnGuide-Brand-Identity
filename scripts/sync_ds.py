@@ -1,5 +1,5 @@
 """디자인시스템(WiseReport-DS) 사이트 → 이 저장소 ds/ 로 공개용 사본 복사
-원본은 ../WiseReport-DS/site/ 다. ds/ 는 고치지 말고 이 도구로만 갱신한다.
+원본은 ../Design-System/WiseReport-DS/site/ 다. ds/ 는 고치지 말고 이 도구로만 갱신한다.
 옛 ds/ 는 _trash/<날짜>-ds/ 로 옮긴 뒤 새로 복사한다.
 실행: py scripts/sync_ds.py
 """
@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT.parent / "WiseReport-DS" / "site"
+SRC = ROOT.parent / "Design-System" / "WiseReport-DS" / "site"
 DST = ROOT / "ds"
 KEEP_DIRS = ("assets", "data")          # *.html 과 함께 복사
 assert (SRC / "index.html").exists(), f"DS 사이트를 찾지 못함: {SRC}"
