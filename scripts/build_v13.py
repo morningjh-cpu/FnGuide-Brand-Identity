@@ -31,11 +31,12 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 SRC = os.path.join(ROOT, "out/font-update/v1.200/fonts/FnGuideLogotype-Regular.otf")
 FEA = os.path.join(ROOT, "out/font-update/work/kerning.fea")
 CONTROL = "--control" in sys.argv
-V134 = "--v134" in sys.argv
+V135 = "--v135" in sys.argv
+V134 = "--v134" in sys.argv or V135
 V133 = "--v133" in sys.argv or V134
 V132 = "--v132" in sys.argv or V133
 V131 = "--v131" in sys.argv or V132
-VERSION = "1.200" if CONTROL else ("1.34" if V134 else "1.33" if V133 else "1.32" if V132 else ("1.31" if V131 else "1.3"))
+VERSION = "1.200" if CONTROL else ("1.35" if V135 else "1.34" if V134 else "1.33" if V133 else "1.32" if V132 else ("1.31" if V131 else "1.3"))
 OUTDIR = os.path.join(ROOT, "out/font-update", "control" if CONTROL else "v" + VERSION, "fonts")
 FAMILY, STYLE, PS = "FnGuide Logotype", "Regular", "FnGuideLogotype-Regular"
 
@@ -240,6 +241,10 @@ if V134:   # 4차 크리틱 반영 — v1.33 윤곽을 다 만든 뒤 고친다
     E4 = ED4.apply(CS, glyphs, changed, cmap)
     print("v1.34 윤곽 고침:", len(E4), "글자", sorted(E4))
 
+if V135:   # 5차 크리틱 반영 — v1.34 윤곽 위에
+    import v135_edits as ED5
+    print("v1.35 윤곽 고침:", sorted(ED5.apply(CS, glyphs, changed, cmap)))
+
 # ---- 글자 쌍 간격·합자·선택 기능 ----
 fea = open(FEA, encoding="utf-8").read()
 if not CONTROL:
@@ -292,6 +297,16 @@ if not CONTROL:
             fea, n = re.subn(r"(\n\s*pos " + a + " " + b + r") -?\d+;", r"\g<1> " + str(kv) + ";", fea)
             if n == 0: extra.append(f"    pos {a} {b} {kv};")
             else: assert n == 1, (a, b)
+        i = fea.rindex("} kern;")
+    if V135:   # 5차 크리틱: 이미 있는 줄은 fea·extra 어디에 있든 고친다(같은 쌍을 다시 적으면 뒤엣것은 무시됨)
+        add = ["    # v1.35: 5차 크리틱"]
+        for (a, b), kv in ED5.KERN.items():
+            pat, new = r"(?m)^(\s*pos " + re.escape(a) + " " + re.escape(b) + r") -?\d+;", r"\g<1> " + str(kv) + ";"
+            fea, n = re.subn(pat, new, fea); m = 0
+            for j, line in enumerate(extra):
+                extra[j], c = re.subn(pat, new, line); m += c
+            if n + m == 0: add.append(f"    pos {a} {b} {kv};")
+        extra += add
         i = fea.rindex("} kern;")
     fea = fea[:i] + "\n    # v1.3: 이어 쓰기 글자 f_t f_j\n" + "\n".join(extra) + "\n" + fea[i:]
     fea = fea.replace("    sub f i by f_i;", "    sub f i by f_i;\n    sub f t by f_t;\n    sub f j by f_j;")

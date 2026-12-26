@@ -31,6 +31,8 @@
 - **서체 견본 칸**: 처음 보일 때 "FnGuide Brand Identity" 타이핑 → 지움 → "Type anything here" 타이핑 후 커서 깜빡(마우스 화면만). 기본 크기 90px. 불러오기 style.css ?v=1.34m, app.js ?v=1.34c
 - 이 PC 저장소 설정(2026-12-18 바꿈): 받기는 깃허브(origin). 올리기는 `git push origin`(깃허브 master) + `git push gitlab`(깃랩 develop). pushDefault 지움
 - **깃랩은 회사에서만 연결됨**(2026-12-26 사용자 확인). 밖에서는 `git push origin master`(깃허브)만 하고, 깃랩은 회사에서 `git push gitlab`(→ develop) 으로 따로 올린다. 2026-12-26 작업한 PC에도 gitlab 연결과 master:develop 설정을 넣음(올리기는 아직 안 함)
+- **전용서체 사용 범위 결정(2026-12-26 사용자)**: 로고·제목 전용. 표·보고서 본문에는 쓰지 않음. 1차 크리틱부터 미정이던 것(plan/phase-2/05)
+- **5차 디자인 크리틱 끝(2026-12-26)**: v1.34, 로고·제목 기준, 클로드·코덱스·안티그라비티(오르카). 수정 필요 0·개선 권장 4·유지 4, 로고 19종은 고칠 것 없음. 종합 docs/critique5/30-종합.md. 사용자가 T-01~T-04 모두 반영하기로 함. 숫자 1 받침은 90%로 결정. **v1.35 제작·검사 끝, 공개 전**(out/font-update/v1.35/, 전후 비교 out/font-update/v1.35-preview/index.html, 기록 plan/phase-2/16). 다음: 사용자 확인 뒤 공개. 사이트에는 아직 안 올림. 기록 plan/phase-2/15
 
 ### 오늘 한 일 (2026-12-04)
 - **ds/ 사본 갱신(2026-12-06 6차)**: DS 원본 221595c(첫 화면 색 띠 어두운 색부터). 옛 사본 _trash/2026-12-06-201406-ds

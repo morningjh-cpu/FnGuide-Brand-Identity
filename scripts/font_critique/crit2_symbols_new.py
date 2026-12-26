@@ -118,7 +118,8 @@ def to_mpl(p, x0, s=1 / 1000):
     return MPath(V, C) if V else None
 
 
-PRE = lib.F(lib.UF + "Pretendard-Medium.ttf")
+def pre():   # 비교 그림에만 씀 — 글꼴이 없는 PC 에서도 서체는 만들 수 있게 필요할 때 불러온다
+    return lib.F(lib.UF + "Pretendard-Medium.ttf")
 
 
 def draw_line(ax, text, G, mode):
@@ -135,7 +136,7 @@ def draw_line(ax, text, G, mode):
                 adv, p = G[ch]; mp = to_mpl(p, x)
                 ax.add_patch(PathPatch(mp, fc=RED, ec="none")); x += adv / 1000
             else:
-                x += PRE.draw(ax, ch, x, 0, 1.0, color="#6a6f75")
+                x += pre().draw(ax, ch, x, 0, 1.0, color="#6a6f75")
         else:
             run += ch
     flush(); return x
