@@ -30,6 +30,7 @@
 - **쪽 큰 제목 움직임**: DS 첫 화면(FnGuide.com)처럼 단어마다 아래→위로 올라옴(0.9초·단어마다 0.11초). app.js rise() 가 단어를 .rw 로 나눔, style.css 맨 끝
 - **서체 견본 칸**: 처음 보일 때 "FnGuide Brand Identity" 타이핑 → 지움 → "Type anything here" 타이핑 후 커서 깜빡(마우스 화면만). 기본 크기 90px. 불러오기 style.css ?v=1.34m, app.js ?v=1.34c
 - 이 PC 저장소 설정(2026-12-18 바꿈): 받기는 깃허브(origin). 올리기는 `git push origin`(깃허브 master) + `git push gitlab`(깃랩 develop). pushDefault 지움
+- **깃랩은 회사에서만 연결됨**(2026-12-26 사용자 확인). 밖에서는 `git push origin master`(깃허브)만 하고, 깃랩은 회사에서 `git push gitlab`(→ develop) 으로 따로 올린다. 2026-12-26 작업한 PC에도 gitlab 연결과 master:develop 설정을 넣음(올리기는 아직 안 함)
 
 ### 오늘 한 일 (2026-12-04)
 - **ds/ 사본 갱신(2026-12-06 6차)**: DS 원본 221595c(첫 화면 색 띠 어두운 색부터). 옛 사본 _trash/2026-12-06-201406-ds
