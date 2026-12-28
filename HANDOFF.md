@@ -2,10 +2,10 @@
 
 ## 폴더 위치 (2026-12-22 회사 PC 폴더 정리)
 - DS 위치가 `~/my-projects/Design-System/WiseReport-DS` 로 바뀌어 `scripts/sync_ds.py` 원본 경로와 CLAUDE.md 안내를 고침(3de8e68). BIM 자체 위치는 그대로.
-- 3de8e68 과 12-18 배포 규칙 커밋(a5fcd9d)은 깃허브에만 있음. 깃랩에는 올리지 않기로 함(사용자: 올릴 내용 아님).
+- 3de8e68 과 12-18 배포 규칙 커밋(a5fcd9d)은 깃허브에만 있음. 12-28 사용자 요청으로 v1.35 와 함께 깃랩 develop 에 올라감.
 
 ## 현재 상태
-2026-12-28 (회사 PC): **전용서체 v1.35 공개(깃허브)** — out/FnGuideLogotype-v1.35.zip(4개), v1.34 zip 은 out/font-backup/. 사이트 서체·font-data.js, index.html(폰트 업데이트 v1.35 · 5차 크리틱), 공유 문서, DS 웹폰트(?v=1.35) · ds/ 사본. 로고타입은 다시 만들어도 그대로. check_v135.py 닿음 0·겹침 0. 5차 보고서를 Dockerfile·.dockerignore 에 추가. **깃랩에는 아직 안 올림**. 전후 비교 화면은 파일로 바로 열어도 보이게 폰트를 안에 넣음(preview_v135.py). 기록 plan/phase-2/16
+2026-12-28 (회사 PC): **전용서체 v1.35 공개(깃허브)** — out/FnGuideLogotype-v1.35.zip(4개), v1.34 zip 은 out/font-backup/. 사이트 서체·font-data.js, index.html(폰트 업데이트 v1.35 · 5차 크리틱), 공유 문서, DS 웹폰트(?v=1.35) · ds/ 사본. 로고타입은 다시 만들어도 그대로. check_v135.py 닿음 0·겹침 0. 5차 보고서를 Dockerfile·.dockerignore 에 추가. **깃랩 develop 에도 올림**(12-28, develop 새로 만들어짐, 09e8a9f). production MR 은 아직. 이 PC 깃랩 로그인은 토큰 PC-git 으로 저장함. 전후 비교 화면은 파일로 바로 열어도 보이게 폰트를 안에 넣음(preview_v135.py). 기록 plan/phase-2/16
 
 2026-12-18 (회사 PC): **깃랩 배포 규칙 바뀜(서버 담당자)** — production 은 develop 에서 MR. 오늘 master → production MR 은 이미 합쳐짐(a848426). 깃랩의 develop 갈래는 지금 없음 → 처음 한 번 `git push gitlab` 으로 만들어야 함(클로드 실행은 자동 검사에서 멈춰 사용자가 직접). 순서 plan/phase-2/12 맨 위
 
@@ -137,7 +137,7 @@
 - 회사 CI 전용색상 표의 Pantone·CMYK 값은 홈페이지 값 그대로(검증 안 됨)
 
 ## 다음 할 일
-- v1.35 를 회사 배포에 반영하려면 깃랩 develop 에 올린 뒤 production MR(사용자 결정). 그 밖에 서체로 열린 것 없음. 서체를 또 고치면 build_v13.py 에 --v134 처럼 옵션을 더하고(앞 버전 위에 바꿀 것만), 공개 순서는 plan/phase-2/11 그대로(zip·font-backup → brand-site/fonts → build_logotypes.py → index.html ?v= · 폰트 업데이트·크리틱 화면 · 공유 문서)
+- v1.35 회사 배포 반영: 깃랩 develop → production MR(사용자 결정). 그 밖에 서체로 열린 것 없음. 서체를 또 고치면 build_v13.py 에 --v134 처럼 옵션을 더하고(앞 버전 위에 바꿀 것만), 공개 순서는 plan/phase-2/11 그대로(zip·font-backup → brand-site/fonts → build_logotypes.py → index.html ?v= · 폰트 업데이트·크리틱 화면 · 공유 문서)
 - 사용자 결정 대기(2026-11-02): 서체 사용 범위(로고·제목 / 표·보고서까지) · 사용 규칙에 최소 크기(16px) · 버전 확인 안내(받는 곳 한 군데) · 로고 전환 순서(서비스 웹사이트 로고·파비콘·OG 교체) · 사이트 글꼴·웹 예시 코드 대체 서체 serif → Pretendard · 크리틱 단락 아래 AI 안내 2곳 삭제 여부
 - 전역 지시문 원본(~/.claude/skills/공통설정/CLAUDE.md)에 "미리보기는 링크 + 크롬 바로 띄우기(Windows PowerShell Start-Process chrome)" 넣을지 제안함(사용자 답 없음)
 - 열린 제안(사용자 결정 안 됨): 오픈 그래프 문구가 가로선보다 넓을 때 선 폭 안에서 줄 바꿀지 / 문구가 크고 3줄 이상이면 아래로 잘릴 수 있음 / 다운로드 표 순서를 디자인 아티클처럼(개선 로고 먼저) / 깃랩 기본 README 를 프로젝트 소개로 / 깃허브 Pages 끄고 깃랩 Pages
