@@ -1,6 +1,7 @@
 """v1.34 ↔ v1.35 전후 비교 → out/font-update/v1.35-preview/index.html (+png)
 실행: py -B scripts/critique5/preview_v135.py
 """
+import base64
 import json
 import shutil
 import threading
@@ -22,8 +23,14 @@ ROWS = [
 ]
 
 
+def font_data(v):
+    # 파일 주소(file://)로 열면 다른 폴더의 폰트가 막히므로 페이지 안에 넣는다
+    b = (MS.ROOT / f"out/font-update/{v}/fonts/FnGuideLogotype-Regular.woff2").read_bytes()
+    return "data:font/woff2;base64," + base64.b64encode(b).decode()
+
+
 def page():
-    face = "".join(f'@font-face{{font-family:{n};src:url("../{v}/fonts/FnGuideLogotype-Regular.woff2")}}' for n, v in (("A", "v1.34"), ("B", "v1.35")))
+    face = "".join(f'@font-face{{font-family:{n};src:url("{font_data(v)}") format("woff2")}}' for n, v in (("A", "v1.34"), ("B", "v1.35")))
     css = (face + 'body{margin:0;padding:48px;color:#111;font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}h1{font-size:28px;margin:0 0 8px}'
            'p{color:#555;margin:0}h2{font-size:20px;margin:56px 0 4px}.r{display:grid;grid-template-columns:72px 1fr;align-items:center;border-top:1px solid #e5e5e5}'
            '.r span{font-size:14px;color:#555}.g{margin-top:16px}.t{line-height:1.2;white-space:nowrap;font-kerning:normal}.A{font-family:A}.B{font-family:B}')
